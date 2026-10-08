@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asesoría Legal — SEOSEP</title>
+  <meta name="description" content="SEOSEP brinda asesoría legal gratuita a sus afiliados. Defensa en sumarios, reclamos salariales, licencias y representación ante OSEP." />
+
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Consulta', 'ph-chat-circle-text'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>
+        Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="legal-hero">
+      <div class="legal-hero__inner">
+
+        <div class="legal-hero__content">
+          <nav class="legal-hero__breadcrumb">
+            <a href="../index.html">Inicio</a>
+            <i class="ph ph-caret-right"></i>
+            <a href="../index.html#servicios">Servicios</a>
+            <i class="ph ph-caret-right"></i>
+            <span style="color:rgba(255,255,255,0.9)">Asesoría Legal</span>
+          </nav>
+
+          <span class="legal-hero__pretitle">Servicio para afiliados SEOSEP</span>
+          <h1 class="legal-hero__title">
+            Tu defensa es<br />
+            <span>nuestra prioridad</span>
+          </h1>
+          <p class="legal-hero__description">
+            SEOSEP cuenta con un equipo de asesoramiento legal que trabaja para proteger
+            los derechos de todos los trabajadores de OSEP. Consultas, sumarios,
+            reclamos y representación, sin costo para el afiliado.
+          </p>
+          <div class="legal-hero__actions">
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-hero__btn-primary">
+              <i class="ph ph-chat-circle-text"></i>
+              Consultá tu caso
+            </a>
+            <a href="#como-funciona" class="legal-hero__btn-secondary">
+              <i class="ph ph-info"></i>
+              Cómo funciona
+            </a>
+          </div>
+        </div>
+
+        <div class="legal-hero__img-wrap">
+          <img
+            class="legal-hero__img"
+            src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=800&q=80"
+            alt="Asesoría Legal SEOSEP"
+            loading="lazy"
+          />
+          <div class="legal-hero__img-badge">
+            <div class="legal-hero__img-badge-icon">
+              <i class="ph ph-scales"></i>
+            </div>
+            <div class="legal-hero__img-badge-text">
+              <span class="legal-hero__img-badge-number">100%</span>
+              <span class="legal-hero__img-badge-label">Gratuito para afiliados</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== SERVICIOS LEGALES ===================== -->
+    <section class="legal-services" id="servicios">
+      <div class="legal-services__inner">
+
+        <div class="legal-services__header">
+          <span class="legal-services__pretitle">¿En qué te ayudamos?</span>
+          <h2 class="legal-services__title">Servicios de asesoría legal</h2>
+          <p class="legal-services__subtitle">
+            Cubrimos todas las situaciones legales que pueden afectar tu relación laboral
+            con OSEP y el Estado provincial.
+          </p>
+        </div>
+
+        <div class="legal-services__grid">
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-chat-circle-dots"></i>
+            </div>
+            <h3 class="legal-card__title">Consultas Laborales</h3>
+            <p class="legal-card__text">
+              Asesoramiento sobre recibos de sueldo, categorías, jornada laboral,
+              diferencias salariales y dudas sobre tus derechos como empleado de OSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Hacer una consulta <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-gavel"></i>
+            </div>
+            <h3 class="legal-card__title">Sumarios Administrativos</h3>
+            <p class="legal-card__text">
+              Representación y defensa completa en sumarios administrativos iniciados
+              por OSEP. Te acompañamos en cada etapa del proceso hasta su resolución.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Solicitar defensa <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-currency-circle-dollar"></i>
+            </div>
+            <h3 class="legal-card__title">Reclamos Salariales</h3>
+            <p class="legal-card__text">
+              Gestión de reclamos por diferencias de haberes, horas extras no liquidadas,
+              adicionales omitidos y cualquier irregularidad en tu liquidación de sueldo.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Iniciar reclamo <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-calendar-check"></i>
+            </div>
+            <h3 class="legal-card__title">Licencias y Permisos</h3>
+            <p class="legal-card__text">
+              Asesoramiento integral sobre licencias médicas, parentales, por estudio,
+              gremiales y especiales. Te ayudamos a ejercer tus derechos sin complicaciones.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Consultar licencias <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-warning-circle"></i>
+            </div>
+            <h3 class="legal-card__title">Sanciones y Suspensiones</h3>
+            <p class="legal-card__text">
+              Defensa ante apercibimientos, suspensiones y sanciones disciplinarias
+              injustificadas. Analizamos cada caso e impugnamos las medidas que
+              vulneren tus derechos.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Consultar mi caso <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="legal-card">
+            <div class="legal-card__icon">
+              <i class="ph ph-file-text"></i>
+            </div>
+            <h3 class="legal-card__title">Recursos Administrativos</h3>
+            <p class="legal-card__text">
+              Redacción e interposición de recursos de reconsideración y jerárquicos
+              ante resoluciones administrativas de OSEP que afecten tus condiciones
+              laborales o derechos adquiridos.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-card__link">
+              Iniciar recurso <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="legal-pasos" id="como-funciona">
+      <div class="legal-pasos__inner">
+
+        <div class="legal-pasos__header">
+          <span class="legal-pasos__pretitle">Simple y gratuito</span>
+          <h2 class="legal-pasos__title">¿Cómo funciona el servicio legal?</h2>
+        </div>
+
+        <div class="legal-pasos__grid">
+
+          <div class="legal-paso">
+            <div class="legal-paso__numero">1</div>
+            <h3 class="legal-paso__title">Contactás a SEOSEP</h3>
+            <p class="legal-paso__text">
+              Escribinos por mail, WhatsApp o vení a la sede. Contanos brevemente
+              tu situación para que podamos orientarte desde el primer momento.
+            </p>
+          </div>
+
+          <div class="legal-paso">
+            <div class="legal-paso__numero">2</div>
+            <h3 class="legal-paso__title">Evaluamos tu caso</h3>
+            <p class="legal-paso__text">
+              Nuestro equipo de asesoramiento analiza tu situación, revisa
+              la documentación y determina el mejor camino a seguir para defenderte.
+            </p>
+          </div>
+
+          <div class="legal-paso">
+            <div class="legal-paso__numero">3</div>
+            <h3 class="legal-paso__title">Te acompañamos hasta el final</h3>
+            <p class="legal-paso__text">
+              SEOSEP te representa y acompaña en cada instancia del proceso,
+              sin costo alguno para vos como afiliado activo del sindicato.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INFO + HORARIOS ===================== -->
+    <section class="legal-info">
+      <div class="legal-info__inner">
+
+        <div class="legal-info__content">
+          <span class="legal-info__pretitle">Atención personalizada</span>
+          <h2 class="legal-info__title">Estamos disponibles para vos</h2>
+          <p class="legal-info__text">
+            El servicio de asesoría legal de SEOSEP está disponible para todos los
+            afiliados activos sin cargo adicional. Podés consultarnos en persona,
+            por mail o por teléfono en los horarios de atención.
+          </p>
+          <p class="legal-info__text">
+            Para casos urgentes que requieran una respuesta inmediata — como
+            notificaciones de sumarios con plazo — comunicate directamente
+            al teléfono del sindicato.
+          </p>
+
+          <div class="legal-info__horarios">
+            <p class="legal-info__horario-title">
+              <i class="ph ph-clock"></i>
+              Horarios de atención legal
+            </p>
+            <div class="legal-info__horario-item">
+              <span>Lunes a Viernes</span>
+              <span>8:00 a 14:00 hs.</span>
+            </div>
+            <div class="legal-info__horario-item">
+              <span>Consultas urgentes</span>
+              <span>2615-981528</span>
+            </div>
+            <div class="legal-info__horario-item">
+              <span>Mail</span>
+              <span>seosep.gremio@gmail.com</span>
+            </div>
+          </div>
+
+          <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-info__btn">
+            <i class="ph ph-paper-plane-tilt"></i>
+            Escribinos ahora
+          </a>
+        </div>
+
+        <div class="legal-info__img-wrap">
+          <img
+            class="legal-info__img"
+            src="https://images.unsplash.com/photo-1521791055366-0d553872952f?w=800&q=80"
+            alt="Asesoría Legal SEOSEP"
+            loading="lazy"
+          />
+          <div class="legal-info__img-overlay">
+            <i class="ph ph-shield-check"></i>
+            <p>Tu defensa está garantizada como afiliado SEOSEP</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="legal-cta">
+      <div class="legal-cta__inner">
+        <div class="legal-cta__icon">
+          <i class="ph ph-scales"></i>
+        </div>
+        <h2 class="legal-cta__title">¿Tenés un problema laboral?</h2>
+        <p class="legal-cta__text">
+          No lo enfrentés solo. SEOSEP está para defender tus derechos como
+          trabajador de OSEP. Contactanos hoy y te orientamos sin compromiso.
+        </p>
+        <div class="legal-cta__actions">
+          <a href="#" onclick="abrirModalContacto('Consulta Legal', 'ph-scales'); return false;" class="legal-cta__btn-primary">
+            <i class="ph ph-chat-circle-text"></i>
+            Contactar a SEOSEP
+          </a>
+          <a href="tel:2615981528" class="legal-cta__btn-secondary">
+            <i class="ph ph-phone"></i>
+            2615-981528
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL CONTACTO ===== -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon">
+            <i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i>
+          </div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i>
+              <span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos brevemente en qué podemos ayudarte..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>
+              Enviar consulta
+            </button>
+            <p class="modal-contacto__note">
+              <i class="ph ph-lock"></i>
+              Tu información es confidencial y solo será usada para responder tu consulta.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ÉXITO CONTACTO ===== -->
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon">
+        <i class="ph ph-check-circle"></i>
+      </div>
+      <h3 class="modal-contacto-exito__title">¡Consulta enviada!</h3>
+      <p class="modal-contacto-exito__text">
+        Recibimos tu consulta y te responderemos a la brevedad
+        a tu correo electrónico o por teléfono.
+      </p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()">
+        <i class="ph ph-check"></i>
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">
+          Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.
+          Defendemos tus derechos, todos los días.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
+          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/pages.js"></script>
+
+</body>
+</html>

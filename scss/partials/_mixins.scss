@@ -132,9 +132,9 @@
 
 // --- Card base ---
 @mixin card-base {
-  background: $color-white;
+  background: transparent;
   border-radius: $card-border-radius;
-  box-shadow: $shadow-card;
+  box-shadow: none;
   overflow: hidden;
   transition: $transition-base;
 

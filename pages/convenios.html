@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convenios y Descuentos — SEOSEP</title>
+  <meta name="description" content="Accedé a descuentos exclusivos en farmacias, ópticas, comercios y más gracias a los convenios firmados por SEOSEP para los trabajadores de OSEP." />
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Consulta Convenios', 'ph-tag'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="conv-hero">
+      <div class="conv-hero__inner">
+        <div>
+          <nav class="conv-hero__breadcrumb">
+            <a href="../index.html">Inicio</a>
+            <i class="ph ph-caret-right"></i>
+            <a href="../index.html#servicios">Servicios</a>
+            <i class="ph ph-caret-right"></i>
+            <span style="color:rgba(255,255,255,0.9)">Convenios y Descuentos</span>
+          </nav>
+          <span class="conv-hero__pretitle">Beneficios exclusivos para afiliados</span>
+          <h1 class="conv-hero__title">
+            Convenios y descuentos<br />
+            <span>que benefician tu bolsillo</span>
+          </h1>
+          <p class="conv-hero__description">
+            SEOSEP firmó convenios con comercios, farmacias, ópticas y prestadores
+            de servicios de Mendoza para que vos y tu familia accedan a precios
+            preferenciales por ser afiliados al sindicato.
+          </p>
+          <div class="conv-hero__actions">
+            <a href="#categorias" class="conv-hero__btn-primary">
+              <i class="ph ph-tag"></i>Ver todos los convenios
+            </a>
+            <a href="#" onclick="abrirModalContacto('Consulta Convenios', 'ph-tag'); return false;" class="conv-hero__btn-secondary">
+              <i class="ph ph-chat-circle-text"></i>Consultanos
+            </a>
+          </div>
+        </div>
+        <div class="conv-hero__img-wrap">
+          <img class="conv-hero__img" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&q=80" alt="Convenios SEOSEP" loading="lazy" />
+          <div class="conv-hero__img-badge">
+            <div class="conv-hero__img-badge-icon"><i class="ph ph-tag"></i></div>
+            <div class="conv-hero__img-badge-text">
+              <span class="conv-hero__img-badge-number">+20</span>
+              <span class="conv-hero__img-badge-label">Convenios activos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorías -->
+    <section class="conv-categorias" id="categorias">
+      <div class="conv-categorias__inner">
+        <div class="conv-categorias__header">
+          <span class="conv-categorias__pretitle">Descuentos por categoría</span>
+          <h2 class="conv-categorias__title">¿En qué podés ahorrar?</h2>
+          <p class="conv-categorias__subtitle">Presentá tu carnet de afiliado SEOSEP en cualquiera de los comercios adheridos y accedé al descuento.</p>
+        </div>
+        <div class="conv-categorias__grid">
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-pill"></i></div>
+            <h3 class="conv-card__title">Farmacias</h3>
+            <p class="conv-card__text">Descuentos en medicamentos de venta libre y de prescripción en farmacias adheridas de Mendoza. Presentá tu carnet de afiliado al momento de la compra.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">Farmacia del Pueblo</span>
+              <span class="conv-card__empresa">Farmacity</span>
+              <span class="conv-card__empresa">Dr. Ahorro</span>
+            </div>
+          </div>
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-eyeglasses"></i></div>
+            <h3 class="conv-card__title">Ópticas</h3>
+            <p class="conv-card__text">Descuentos en marcos, lentes oftálmicos, lentes de contacto y estudios de la visión en ópticas de Mendoza y Gran Mendoza.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">Óptica Devoto</span>
+              <span class="conv-card__empresa">Multiópticas</span>
+            </div>
+          </div>
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-book-open"></i></div>
+            <h3 class="conv-card__title">Educación y Capacitación</h3>
+            <p class="conv-card__text">Aranceles reducidos en institutos de capacitación, idiomas, universidades privadas y plataformas de educación online para afiliados y sus hijos.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">IUEM</span>
+              <span class="conv-card__empresa">Institutos adheridos</span>
+            </div>
+          </div>
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-car"></i></div>
+            <h3 class="conv-card__title">Automotores y Seguros</h3>
+            <p class="conv-card__text">Tarifas preferenciales en seguros de auto, hogar y vida, y descuentos en lubricentros, mecánicas y autopartes adheridas al convenio SEOSEP.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">Aseguradoras adheridas</span>
+            </div>
+          </div>
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-t-shirt"></i></div>
+            <h3 class="conv-card__title">Indumentaria y Calzado</h3>
+            <p class="conv-card__text">Descuentos en tiendas de ropa, calzado e indumentaria deportiva para afiliados y su grupo familiar en comercios adheridos de Mendoza.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">Comercios adheridos</span>
+            </div>
+          </div>
+
+          <div class="conv-card">
+            <div class="conv-card__icon"><i class="ph ph-fork-knife"></i></div>
+            <h3 class="conv-card__title">Gastronomía y Entretenimiento</h3>
+            <p class="conv-card__text">Precios especiales en restaurantes, cafeterías, cines y espacios de entretenimiento familiar adheridos al programa de beneficios SEOSEP.</p>
+            <div class="conv-card__empresas">
+              <span class="conv-card__empresa">Locales adheridos</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo acceder -->
+    <section class="conv-pasos" id="como-acceder">
+      <div class="conv-pasos__inner">
+        <div class="conv-pasos__header">
+          <span class="conv-pasos__pretitle">Fácil y rápido</span>
+          <h2 class="conv-pasos__title">¿Cómo accedo a los descuentos?</h2>
+        </div>
+        <div class="conv-pasos__grid">
+          <div class="conv-paso">
+            <div class="conv-paso__numero">1</div>
+            <h3 class="conv-paso__title">Afiliarte a SEOSEP</h3>
+            <p class="conv-paso__text">Si todavía no sos afiliado, completá la solicitud de afiliación online o por mail. Es gratuito y rápido.</p>
+          </div>
+          <div class="conv-paso">
+            <div class="conv-paso__numero">2</div>
+            <h3 class="conv-paso__title">Presentá tu carnet</h3>
+            <p class="conv-paso__text">Al momento de la compra o contratación, presentá tu carnet de afiliado SEOSEP en el comercio adherido.</p>
+          </div>
+          <div class="conv-paso">
+            <div class="conv-paso__numero">3</div>
+            <h3 class="conv-paso__title">¡Listo, ahorrás!</h3>
+            <p class="conv-paso__text">El comercio aplica el descuento pactado automáticamente. Sin trámites, sin cupones, sin complicaciones.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner destacado -->
+    <section class="conv-banner">
+      <div class="conv-banner__inner">
+        <div class="conv-banner__content">
+          <span class="conv-banner__pretitle">Beneficio exclusivo</span>
+          <h2 class="conv-banner__title">¿Tu comercio quiere sumarse?</h2>
+          <p class="conv-banner__text">
+            Si tenés un comercio o prestás un servicio y querés ofrecer descuentos a
+            los más de 3.000 afiliados de SEOSEP, contactanos. Firmamos convenios
+            con todo tipo de rubros.
+          </p>
+          <ul class="conv-banner__list">
+            <li class="conv-banner__list-item">
+              <i class="ph ph-check-circle"></i>
+              Más de 3.000 afiliados activos como potenciales clientes
+            </li>
+            <li class="conv-banner__list-item">
+              <i class="ph ph-check-circle"></i>
+              Difusión del convenio entre todos los trabajadores de OSEP
+            </li>
+            <li class="conv-banner__list-item">
+              <i class="ph ph-check-circle"></i>
+              Sin costo de adhesión para el comercio
+            </li>
+          </ul>
+          <a href="#" onclick="abrirModalContacto('Adhesión Convenio Comercial SEOSEP', 'ph-handshake'); return false;" class="conv-banner__btn">
+            <i class="ph ph-handshake"></i>Quiero adherirme
+          </a>
+        </div>
+        <img class="conv-banner__img" src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80" alt="Convenios comerciales SEOSEP" loading="lazy" />
+      </div>
+    </section>
+
+    <section class="conv-cta">
+      <div class="conv-cta__inner">
+        <div class="conv-cta__icon"><i class="ph ph-tag"></i></div>
+        <h2 class="conv-cta__title">¿Querés conocer todos los convenios?</h2>
+        <p class="conv-cta__text">Contactanos y te enviamos la lista completa y actualizada de comercios y servicios adheridos al programa de beneficios SEOSEP.</p>
+        <div class="conv-cta__actions">
+          <a href="#" onclick="abrirModalContacto('Lista de Convenios SEOSEP', 'ph-tag'); return false;" class="conv-cta__btn-primary">
+            <i class="ph ph-list-checks"></i>Pedir lista de convenios
+          </a>
+          <a href="tel:2615981528" class="conv-cta__btn-secondary">
+            <i class="ph ph-phone"></i>2615-981528
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal contacto -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon"><i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i></div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i><span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos en qué podemos ayudarte..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>Enviar consulta
+            </button>
+            <p class="modal-contacto__note"><i class="ph ph-lock"></i>Tu información es confidencial.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon"><i class="ph ph-check-circle"></i></div>
+      <h3 class="modal-contacto-exito__title">¡Consulta enviada!</h3>
+      <p class="modal-contacto-exito__text">Recibimos tu consulta y te responderemos a la brevedad.</p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()"><i class="ph ph-check"></i>Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
+          <li><a href="salud.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Salud y Bienestar</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/modal-contacto.js"></script>
+
+</body>
+</html>

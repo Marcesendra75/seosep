@@ -1,0 +1,277 @@
+// ============================================================
+// _modal-contacto.scss — SEOSEP
+// Modal de contacto compartido para todas las páginas hijas
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+
+.modal-contacto {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba($color-black, 0.78);
+  backdrop-filter: blur(5px);
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+
+  &.open {
+    display: flex;
+  }
+
+  &__box {
+    background: $color-white;
+    border-radius: $border-radius-lg;
+    width: 100%;
+    max-width: 560px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    animation: modalFadeIn 0.25s ease;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  // Header violeta
+  &__header {
+    background: linear-gradient(135deg, $color-violet-dark 0%, $color-violet 100%);
+    padding: $spacing-xl $spacing-2xl;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $spacing-md;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+  }
+
+  &__header-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba($color-white, 0.15);
+    border-radius: $border-radius;
+    @include flex-center;
+    flex-shrink: 0;
+
+    i { font-size: 22px; color: $color-white; }
+  }
+
+  &__header-text {
+    @include flex-column;
+    gap: 2px;
+  }
+
+  &__pretitle {
+    font-size: $font-size-sm;
+    color: $primary-light;
+    font-weight: $font-weight-semibold;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-white;
+    line-height: 1.2;
+  }
+
+  &__close {
+    width: 36px;
+    height: 36px;
+    background: rgba($color-white, 0.12);
+    border: 1px solid rgba($color-white, 0.2);
+    border-radius: 50%;
+    @include flex-center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: $transition-fast;
+
+    i { font-size: 18px; color: $color-white; }
+
+    &:hover {
+      background: rgba($color-white, 0.25);
+    }
+  }
+
+  // Body con formulario
+  &__body {
+    padding: $spacing-2xl;
+  }
+
+  &__form {
+    @include flex-column;
+    gap: $spacing-lg;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-md;
+
+    @include respond-to(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__field {
+    @include flex-column;
+    gap: $spacing-xs;
+
+    label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-medium;
+      color: $text-dark;
+    }
+
+    input,
+    select,
+    textarea {
+      border: 1.5px solid $border-color;
+      border-radius: $border-radius-sm;
+      padding: 0.7rem 1rem;
+      font-family: $font-sans;
+      font-size: $font-size-sm;
+      color: $text-dark;
+      background: $color-white;
+      transition: $transition-fast;
+      outline: none;
+      width: 100%;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba($primary, 0.1);
+      }
+
+      &::placeholder { color: $text-muted; }
+    }
+
+    select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236B6B8A' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      padding-right: 2rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+  }
+
+  // Asunto — badge con el tema pre-cargado
+  &__asunto-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    background: $primary-pale;
+    color: $primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: $spacing-xs;
+
+    i { font-size: 14px; }
+  }
+
+  &__footer {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+  }
+
+  &__submit {
+    @include btn-primary;
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem;
+    font-size: $font-size-base;
+
+    &:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
+    }
+  }
+
+  &__note {
+    font-size: 0.78rem;
+    color: $text-muted;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-xs;
+
+    i { font-size: 14px; }
+  }
+}
+
+// Modal éxito contacto
+.modal-contacto-exito {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  background: rgba($color-black, 0.82);
+  backdrop-filter: blur(5px);
+  @include flex-center;
+  padding: $spacing-lg;
+
+  &.open { display: flex; }
+
+  &__box {
+    background: $color-white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-3xl $spacing-2xl;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    animation: modalFadeIn 0.25s ease;
+  }
+
+  &__icon {
+    width: 68px;
+    height: 68px;
+    background: #dcfce7;
+    border-radius: 50%;
+    @include flex-center;
+    margin: 0 auto $spacing-lg;
+
+    i { font-size: 34px; color: #16a34a; }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $primary;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__text {
+    font-size: $font-size-base;
+    color: $text-medium;
+    line-height: 1.7;
+    margin-bottom: $spacing-2xl;
+  }
+
+  &__btn {
+    @include btn-primary;
+    width: 100%;
+    justify-content: center;
+    padding: 0.875rem;
+  }
+}

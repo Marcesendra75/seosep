@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salud y Bienestar — SEOSEP</title>
+  <meta name="description" content="SEOSEP promueve la salud integral de los trabajadores de OSEP con programas preventivos, actividades deportivas y talleres de bienestar." />
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Consulta Salud y Bienestar', 'ph-heartbeat'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="salud-hero">
+      <div class="salud-hero__inner">
+        <div>
+          <nav class="salud-hero__breadcrumb">
+            <a href="../index.html">Inicio</a>
+            <i class="ph ph-caret-right"></i>
+            <a href="../index.html#servicios">Servicios</a>
+            <i class="ph ph-caret-right"></i>
+            <span style="color:rgba(255,255,255,0.9)">Salud y Bienestar</span>
+          </nav>
+          <span class="salud-hero__pretitle">Cuidamos tu salud integral</span>
+          <h1 class="salud-hero__title">
+            Salud y Bienestar<br />
+            <span>para vos y tu familia</span>
+          </h1>
+          <p class="salud-hero__description">
+            SEOSEP promueve la salud integral de todos los trabajadores de OSEP
+            con programas preventivos, actividades deportivas, talleres de bienestar
+            y apoyo psicológico, sin costo para el afiliado.
+          </p>
+          <div class="salud-hero__actions">
+            <a href="#" onclick="abrirModalContacto('Consulta Salud y Bienestar', 'ph-heartbeat'); return false;" class="salud-hero__btn-primary">
+              <i class="ph ph-heartbeat"></i>Consultar programas
+            </a>
+            <a href="#programas" class="salud-hero__btn-secondary">
+              <i class="ph ph-arrow-down"></i>Ver programas
+            </a>
+          </div>
+        </div>
+        <div class="salud-hero__img-wrap">
+          <img class="salud-hero__img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80" alt="Salud y Bienestar SEOSEP" loading="lazy" />
+          <div class="salud-hero__img-badge">
+            <div class="salud-hero__img-badge-icon"><i class="ph ph-heartbeat"></i></div>
+            <div class="salud-hero__img-badge-text">
+              <span class="salud-hero__img-badge-number">100%</span>
+              <span class="salud-hero__img-badge-label">Gratuito para afiliados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="salud-programas" id="programas">
+      <div class="salud-programas__inner">
+        <div class="salud-programas__header">
+          <span class="salud-programas__pretitle">Programas disponibles</span>
+          <h2 class="salud-programas__title">Cuidamos tu salud en todas sus dimensiones</h2>
+          <p class="salud-programas__subtitle">Acciones concretas para mejorar la calidad de vida de cada trabajador y su familia.</p>
+        </div>
+        <div class="salud-programas__grid">
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-heartbeat"></i></div>
+            <h3 class="salud-card__title">Chequeos Preventivos</h3>
+            <p class="salud-card__text">Coordinamos jornadas de chequeo médico preventivo gratuitas para afiliados, incluyendo análisis de sangre, presión arterial, glucemia y evaluación cardiovascular.</p>
+            <a href="#" onclick="abrirModalContacto('Chequeos Preventivos', 'ph-heartbeat'); return false;" class="salud-card__link">Inscribirme <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-brain"></i></div>
+            <h3 class="salud-card__title">Apoyo Psicológico</h3>
+            <p class="salud-card__text">Acceso a sesiones de orientación psicológica y talleres de manejo del estrés laboral, ansiedad y bienestar emocional para trabajadores de OSEP.</p>
+            <a href="#" onclick="abrirModalContacto('Apoyo Psicológico SEOSEP', 'ph-brain'); return false;" class="salud-card__link">Solicitar turno <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-barbell"></i></div>
+            <h3 class="salud-card__title">Actividad Física</h3>
+            <p class="salud-card__text">Programas de actividad física grupal, clases de yoga, pilates y gimnasia laboral coordinadas para los trabajadores de OSEP durante el horario de trabajo.</p>
+            <a href="#" onclick="abrirModalContacto('Actividad Física SEOSEP', 'ph-barbell'); return false;" class="salud-card__link">Ver actividades <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-apple"></i></div>
+            <h3 class="salud-card__title">Nutrición y Alimentación</h3>
+            <p class="salud-card__text">Talleres de educación alimentaria, asesoramiento nutricional grupal y charlas sobre hábitos saludables para mejorar la calidad de vida del trabajador.</p>
+            <a href="#" onclick="abrirModalContacto('Programa Nutrición SEOSEP', 'ph-apple'); return false;" class="salud-card__link">Consultar <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-first-aid"></i></div>
+            <h3 class="salud-card__title">Prevención de Riesgos Laborales</h3>
+            <p class="salud-card__text">Capacitaciones en prevención de riesgos laborales, ergonomía y seguridad en el trabajo para reducir accidentes y enfermedades profesionales en OSEP.</p>
+            <a href="#" onclick="abrirModalContacto('Prevención Riesgos Laborales', 'ph-first-aid'); return false;" class="salud-card__link">Ver capacitaciones <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+          <div class="salud-card">
+            <div class="salud-card__icon"><i class="ph ph-flower"></i></div>
+            <h3 class="salud-card__title">Talleres de Bienestar</h3>
+            <p class="salud-card__text">Actividades de relajación, mindfulness, meditación y manejo del estrés diseñadas para el personal de salud que trabaja en contextos de alta demanda emocional.</p>
+            <a href="#" onclick="abrirModalContacto('Talleres de Bienestar SEOSEP', 'ph-flower'); return false;" class="salud-card__link">Ver talleres <i class="ph ph-arrow-right"></i></a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Zigzag info -->
+    <section class="salud-info">
+      <div class="salud-info__inner">
+        <img class="salud-info__img" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Salud preventiva" loading="lazy" />
+        <div class="salud-info__content">
+          <span class="salud-info__pretitle">¿Por qué es importante?</span>
+          <h2 class="salud-info__title">El personal de salud también necesita cuidarse</h2>
+          <p class="salud-info__text">
+            Los trabajadores de OSEP están expuestos a altas cargas emocionales y físicas.
+            SEOSEP entiende esa realidad y trabaja activamente para que cada empleado
+            cuente con herramientas concretas para cuidar su salud integral.
+          </p>
+          <ul class="salud-info__list">
+            <li class="salud-info__list-item">
+              <i class="ph ph-check-circle"></i>
+              Programas diseñados para personal de salud
+            </li>
+            <li class="salud-info__list-item">
+              <i class="ph ph-check-circle"></i>
+              Sin costo adicional para el afiliado y su familia
+            </li>
+            <li class="salud-info__list-item">
+              <i class="ph ph-check-circle"></i>
+              Actividades en horario compatible con el trabajo
+            </li>
+          </ul>
+          <a href="#" onclick="abrirModalContacto('Consulta Salud y Bienestar', 'ph-heartbeat'); return false;" class="salud-info__btn">
+            <i class="ph ph-paper-plane-tilt"></i>Consultar disponibilidad
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="salud-cta">
+      <div class="salud-cta__inner">
+        <div class="salud-cta__icon"><i class="ph ph-heartbeat"></i></div>
+        <h2 class="salud-cta__title">Tu salud es nuestra prioridad</h2>
+        <p class="salud-cta__text">Consultanos sobre los programas disponibles y comenzá a cuidarte hoy. Todos los servicios son gratuitos para afiliados activos de SEOSEP.</p>
+        <div class="salud-cta__actions">
+          <a href="#" onclick="abrirModalContacto('Consulta Salud y Bienestar', 'ph-heartbeat'); return false;" class="salud-cta__btn-primary">
+            <i class="ph ph-chat-circle-text"></i>Consultá ahora
+          </a>
+          <a href="tel:2615981528" class="salud-cta__btn-secondary">
+            <i class="ph ph-phone"></i>2615-981528
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal contacto -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon"><i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i></div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()"><i class="ph ph-x"></i></button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i><span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos en qué podemos ayudarte..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>Enviar consulta
+            </button>
+            <p class="modal-contacto__note"><i class="ph ph-lock"></i>Tu información es confidencial.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon"><i class="ph ph-check-circle"></i></div>
+      <h3 class="modal-contacto-exito__title">¡Consulta enviada!</h3>
+      <p class="modal-contacto-exito__text">Recibimos tu consulta y te responderemos a la brevedad.</p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()"><i class="ph ph-check"></i>Cerrar</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
+          <li><a href="salud.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Salud y Bienestar</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/modal-contacto.js"></script>
+
+</body>
+</html>

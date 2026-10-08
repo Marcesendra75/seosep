@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión y Reclamos ante OSEP — SEOSEP</title>
+  <meta name="description" content="SEOSEP te acompaña en trámites, autorizaciones y reclamos ante OSEP Mendoza. Medicamentos, internaciones, autorizaciones y más." />
+
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Reclamo ante OSEP', 'ph-clipboard-text'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>
+        Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="gosep-hero">
+      <div class="gosep-hero__inner">
+
+        <div>
+          <nav class="gosep-hero__breadcrumb">
+            <a href="../index.html">Inicio</a>
+            <i class="ph ph-caret-right"></i>
+            <a href="../index.html#servicios">Servicios</a>
+            <i class="ph ph-caret-right"></i>
+            <span style="color:rgba(255,255,255,0.9)">Gestión ante OSEP</span>
+          </nav>
+          <span class="gosep-hero__pretitle">Servicio para afiliados SEOSEP</span>
+          <h1 class="gosep-hero__title">
+            Reclamos y gestión<br />
+            <span>ante OSEP sin complicaciones</span>
+          </h1>
+          <p class="gosep-hero__description">
+            SEOSEP te acompaña en cada trámite y reclamo ante la obra social.
+            Desde autorizaciones de medicamentos hasta impugnaciones de resoluciones,
+            nuestro equipo gestiona por vos.
+          </p>
+          <div class="gosep-hero__actions">
+            <a href="#" onclick="abrirModalContacto('Reclamo ante OSEP', 'ph-clipboard-text'); return false;" class="gosep-hero__btn-primary">
+              <i class="ph ph-clipboard-text"></i>
+              Iniciar un reclamo
+            </a>
+            <a href="#como-funciona" class="gosep-hero__btn-secondary">
+              <i class="ph ph-info"></i>
+              Cómo funciona
+            </a>
+          </div>
+        </div>
+
+        <div class="gosep-hero__img-wrap">
+          <img
+            class="gosep-hero__img"
+            src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?w=800&q=80"
+            alt="Gestión ante OSEP"
+            loading="lazy"
+          />
+          <div class="gosep-hero__img-badge">
+            <div class="gosep-hero__img-badge-icon">
+              <i class="ph ph-clipboard-text"></i>
+            </div>
+            <div class="gosep-hero__img-badge-text">
+              <span class="gosep-hero__img-badge-number">100%</span>
+              <span class="gosep-hero__img-badge-label">Gratuito para afiliados</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TIPOS DE RECLAMO ===================== -->
+    <section class="gosep-reclamos" id="reclamos">
+      <div class="gosep-reclamos__inner">
+
+        <div class="gosep-reclamos__header">
+          <span class="gosep-reclamos__pretitle">¿En qué te ayudamos?</span>
+          <h2 class="gosep-reclamos__title">Tipos de gestión y reclamo</h2>
+          <p class="gosep-reclamos__subtitle">
+            Gestionamos todo tipo de trámite ante OSEP para que vos no tengas
+            que perder tiempo ni conocer cada procedimiento interno.
+          </p>
+        </div>
+
+        <div class="gosep-reclamos__grid">
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-pill"></i>
+            </div>
+            <h3 class="gosep-card__title">Medicamentos y Coberturas</h3>
+            <p class="gosep-card__text">
+              Reclamos por negativa o demora en la cobertura de medicamentos de alto
+              costo, oncológicos, crónicos y tratamientos especiales que corresponden
+              al plan de cobertura de OSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Reclamo Medicamentos OSEP', 'ph-pill'); return false;" class="gosep-card__link">
+              Iniciar reclamo <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-hospital"></i>
+            </div>
+            <h3 class="gosep-card__title">Internaciones y Cirugías</h3>
+            <p class="gosep-card__text">
+              Gestión de autorizaciones para internaciones programadas, cirugías,
+              estudios de diagnóstico y prácticas médicas que requieren aprobación
+              previa de OSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Autorización Internación/Cirugía OSEP', 'ph-hospital'); return false;" class="gosep-card__link">
+              Gestionar autorización <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-stethoscope"></i>
+            </div>
+            <h3 class="gosep-card__title">Prestadores y Especialistas</h3>
+            <p class="gosep-card__text">
+              Reclamos por falta de prestadores en el padrón, demora en turnos con
+              especialistas, derivaciones negadas o cobertura insuficiente de
+              atención médica especializada.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Reclamo Prestadores OSEP', 'ph-stethoscope'); return false;" class="gosep-card__link">
+              Iniciar reclamo <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-tooth"></i>
+            </div>
+            <h3 class="gosep-card__title">Odontología y Óptica</h3>
+            <p class="gosep-card__text">
+              Gestión de cobertura odontológica, prótesis dentales, anteojos y
+              lentes de contacto. Reclamos por negativa de prestaciones que
+              corresponden al plan de OSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Reclamo Odontología/Óptica OSEP', 'ph-tooth'); return false;" class="gosep-card__link">
+              Gestionar cobertura <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-baby"></i>
+            </div>
+            <h3 class="gosep-card__title">Maternidad y Pediatría</h3>
+            <p class="gosep-card__text">
+              Cobertura de embarazo, parto, puerperio y atención pediátrica.
+              Gestión de vacunas, controles, estudios y tratamientos para
+              los hijos del afiliado incluidos en el plan familiar de OSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Reclamo Maternidad/Pediatría OSEP', 'ph-baby'); return false;" class="gosep-card__link">
+              Consultar cobertura <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+          <div class="gosep-card">
+            <div class="gosep-card__icon">
+              <i class="ph ph-file-x"></i>
+            </div>
+            <h3 class="gosep-card__title">Impugnación de Resoluciones</h3>
+            <p class="gosep-card__text">
+              Presentación de recursos e impugnaciones ante resoluciones administrativas
+              de OSEP que nieguen o limiten prestaciones médicas, con fundamento
+              legal y técnico por parte del equipo de SEOSEP.
+            </p>
+            <a href="#" onclick="abrirModalContacto('Impugnación Resolución OSEP', 'ph-file-x'); return false;" class="gosep-card__link">
+              Iniciar impugnación <i class="ph ph-arrow-right"></i>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CÓMO FUNCIONA ===================== -->
+    <section class="gosep-pasos" id="como-funciona">
+      <div class="gosep-pasos__inner">
+
+        <div class="gosep-pasos__header">
+          <span class="gosep-pasos__pretitle">Proceso simple y transparente</span>
+          <h2 class="gosep-pasos__title">¿Cómo iniciamos tu reclamo?</h2>
+        </div>
+
+        <div class="gosep-pasos__grid">
+
+          <div class="gosep-paso">
+            <div class="gosep-paso__numero">1</div>
+            <h3 class="gosep-paso__title">Nos contactás</h3>
+            <p class="gosep-paso__text">
+              Escribinos por mail, WhatsApp o vení a la sede. Contanos el problema
+              con OSEP y reuní la documentación que tengas.
+            </p>
+          </div>
+
+          <div class="gosep-paso">
+            <div class="gosep-paso__numero">2</div>
+            <h3 class="gosep-paso__title">Analizamos tu caso</h3>
+            <p class="gosep-paso__text">
+              Revisamos la situación, verificamos qué cobertura te corresponde
+              según tu plan y determinamos el tipo de reclamo a presentar.
+            </p>
+          </div>
+
+          <div class="gosep-paso">
+            <div class="gosep-paso__numero">3</div>
+            <h3 class="gosep-paso__title">Presentamos el reclamo</h3>
+            <p class="gosep-paso__text">
+              Redactamos y presentamos el reclamo ante OSEP con todos los
+              fundamentos legales y médicos que correspondan al caso.
+            </p>
+          </div>
+
+          <div class="gosep-paso">
+            <div class="gosep-paso__numero">4</div>
+            <h3 class="gosep-paso__title">Te informamos el resultado</h3>
+            <p class="gosep-paso__text">
+              Hacemos el seguimiento y te avisamos el resultado. Si es necesario,
+              avanzamos con recursos o instancias superiores.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INFO + DOCUMENTACIÓN ===================== -->
+    <section class="gosep-info">
+      <div class="gosep-info__inner">
+
+        <div class="gosep-info__content">
+          <span class="gosep-info__pretitle">Documentación necesaria</span>
+          <h2 class="gosep-info__title">¿Qué necesitás traer?</h2>
+          <p class="gosep-info__text">
+            Para agilizar la gestión de tu reclamo, es importante que reúnas
+            la documentación básica antes de contactarnos. No te preocupes si
+            no tenés todo — igual te orientamos desde el primer momento.
+          </p>
+
+          <div class="gosep-info__docs">
+            <p class="gosep-info__docs-title">
+              <i class="ph ph-folder-open"></i>
+              Documentación habitual
+            </p>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              DNI del afiliado titular
+            </div>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              Carnet de OSEP actualizado
+            </div>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              Receta médica o indicación del profesional
+            </div>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              Resolución o nota de OSEP denegando la cobertura (si la tenés)
+            </div>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              Presupuesto o factura de la prestación (si aplica)
+            </div>
+            <div class="gosep-info__doc-item">
+              <i class="ph ph-check-circle"></i>
+              Historia clínica o estudios relacionados (si los tenés)
+            </div>
+          </div>
+
+          <a href="#" onclick="abrirModalContacto('Reclamo ante OSEP', 'ph-clipboard-text'); return false;" class="gosep-info__btn">
+            <i class="ph ph-paper-plane-tilt"></i>
+            Iniciar mi reclamo ahora
+          </a>
+        </div>
+
+        <div class="gosep-info__img-wrap">
+          <img
+            class="gosep-info__img"
+            src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80"
+            alt="Gestión OSEP"
+            loading="lazy"
+          />
+          <div class="gosep-info__img-overlay">
+            <i class="ph ph-shield-check"></i>
+            <p>Tu derecho a la salud está garantizado. SEOSEP lo defiende.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="gosep-cta">
+      <div class="gosep-cta__inner">
+        <div class="gosep-cta__icon">
+          <i class="ph ph-clipboard-text"></i>
+        </div>
+        <h2 class="gosep-cta__title">¿OSEP te negó una cobertura?</h2>
+        <p class="gosep-cta__text">
+          No lo aceptes sin consultarnos. En muchos casos las negativas de OSEP
+          son revertibles. Contactá a SEOSEP y analizamos tu situación sin costo.
+        </p>
+        <div class="gosep-cta__actions">
+          <a href="#" onclick="abrirModalContacto('Reclamo ante OSEP', 'ph-clipboard-text'); return false;" class="gosep-cta__btn-primary">
+            <i class="ph ph-chat-circle-text"></i>
+            Iniciar reclamo
+          </a>
+          <a href="tel:2615981528" class="gosep-cta__btn-secondary">
+            <i class="ph ph-phone"></i>
+            2615-981528
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL CONTACTO ===== -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon">
+            <i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i>
+          </div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i>
+              <span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos brevemente tu situación con OSEP..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>
+              Enviar consulta
+            </button>
+            <p class="modal-contacto__note">
+              <i class="ph ph-lock"></i>
+              Tu información es confidencial y solo será usada para gestionar tu reclamo.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ÉXITO ===== -->
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon">
+        <i class="ph ph-check-circle"></i>
+      </div>
+      <h3 class="modal-contacto-exito__title">¡Reclamo recibido!</h3>
+      <p class="modal-contacto-exito__text">
+        Recibimos tu consulta. Un asesor de SEOSEP se comunicará con vos
+        a la brevedad para coordinar los pasos a seguir.
+      </p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()">
+        <i class="ph ph-check"></i>
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">
+          Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.
+          Defendemos tus derechos, todos los días.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
+          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS Modal contacto -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      ['modalContacto','modalContactoExito'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      // Navbar mobile
+      var toggle = document.getElementById('menuToggle');
+      var menu   = document.getElementById('mobileMenu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
+        menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+      }
+      // Cerrar con click fuera
+      document.getElementById('modalContacto').addEventListener('click', function(e){ if(e.target===this) cerrarModalContacto(); });
+    });
+
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ cerrarModalContacto(); cerrarModalContactoExito(); } });
+
+    function abrirModalContacto(asunto, icono) {
+      var modal = document.getElementById('modalContacto');
+      if (!modal) return;
+      var ai = document.getElementById('mc-asunto');
+      if (ai && asunto) ai.value = asunto;
+      var badge = document.getElementById('mcAsuntoBadge');
+      var bt    = document.getElementById('mcAsuntoBadgeTexto');
+      if (badge && bt && asunto) { bt.textContent = asunto; badge.style.display = 'inline-flex'; }
+      var hi = document.getElementById('mcHeaderIcon');
+      if (hi && icono) hi.className = 'ph ' + icono;
+      modal.style.removeProperty('display');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var f = modal.querySelector('input[name="mc_nombre"]');
+      if (f) setTimeout(function(){ f.focus(); }, 100);
+    }
+
+    function cerrarModalContacto() {
+      var el = document.getElementById('modalContacto');
+      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalContactoExito() {
+      var el = document.getElementById('modalContactoExito');
+      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function enviarContacto(e) {
+      e.preventDefault();
+      var btn     = document.getElementById('mcBtnEnviar');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
+      var nombre   = document.getElementById('mc-nombre').value;
+      var email    = document.getElementById('mc-email').value;
+      var telefono = document.getElementById('mc-telefono').value;
+      var asunto   = document.getElementById('mc-asunto').value;
+      var mensaje  = document.getElementById('mc-mensaje').value;
+      var ejsOk = typeof emailjs !== 'undefined';
+      if (ejsOk) {
+        emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ADMIN',{
+          to_email:'seosep.gremio@gmail.com', from_name:nombre, from_email:email,
+          mensaje:'Asunto: '+asunto+'\nTeléfono: '+telefono+'\n\n'+mensaje
+        }).then(mostrarExitoContacto).catch(function(){ fallbackMailto(nombre,email,asunto,mensaje); });
+      } else { fallbackMailto(nombre,email,asunto,mensaje); }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
+    }
+
+    function fallbackMailto(nombre,email,asunto,mensaje){
+      var s=encodeURIComponent('SEOSEP — '+asunto+' — '+nombre);
+      var b=encodeURIComponent('Nombre: '+nombre+'\nEmail: '+email+'\n\n'+mensaje);
+      window.open('mailto:seosep.gremio@gmail.com?subject='+s+'&body='+b);
+      mostrarExitoContacto();
+    }
+
+    function mostrarExitoContacto(){
+      cerrarModalContacto();
+      var ex=document.getElementById('modalContactoExito');
+      if(ex){ ex.style.removeProperty('display'); ex.classList.add('open'); document.body.style.overflow='hidden'; }
+      var f=document.getElementById('formContacto'); if(f) f.reset();
+      var b=document.getElementById('mcAsuntoBadge'); if(b) b.style.display='none';
+    }
+  </script>
+
+</body>
+</html>

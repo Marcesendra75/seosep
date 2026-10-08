@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acción Gremial — SEOSEP</title>
+  <meta name="description" content="SEOSEP negocia paritarias, convenios colectivos y defiende las condiciones de trabajo de los empleados de OSEP Mendoza." />
+
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Consulta Gremial', 'ph-handshake'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>
+        Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="gremial-hero">
+      <div class="gremial-hero__inner">
+
+        <div>
+          <nav class="gremial-hero__breadcrumb">
+            <a href="../index.html">Inicio</a>
+            <i class="ph ph-caret-right"></i>
+            <a href="../index.html#servicios">Servicios</a>
+            <i class="ph ph-caret-right"></i>
+            <span style="color:rgba(255,255,255,0.9)">Acción Gremial</span>
+          </nav>
+          <span class="gremial-hero__pretitle">Representación colectiva</span>
+          <h1 class="gremial-hero__title">
+            Negociamos por vos<br />
+            <span>cada año, sin parar</span>
+          </h1>
+          <p class="gremial-hero__description">
+            SEOSEP representa a los trabajadores de OSEP en todas las instancias
+            de negociación colectiva. Paritarias, convenios, condiciones de trabajo
+            y defensa de los derechos laborales de cada afiliado.
+          </p>
+          <div class="gremial-hero__actions">
+            <a href="#" onclick="abrirModalContacto('Consulta Gremial', 'ph-handshake'); return false;" class="gremial-hero__btn-primary">
+              <i class="ph ph-chat-circle-text"></i>
+              Consultá al gremio
+            </a>
+            <a href="#paritarias" class="gremial-hero__btn-secondary">
+              <i class="ph ph-arrow-down"></i>
+              Ver paritarias
+            </a>
+          </div>
+          <div class="gremial-hero__stats">
+            <div class="gremial-hero__stat">
+              <div class="gremial-hero__stat-number">+20</div>
+              <div class="gremial-hero__stat-label">Años de negociación</div>
+            </div>
+            <div class="gremial-hero__stat">
+              <div class="gremial-hero__stat-number">100%</div>
+              <div class="gremial-hero__stat-label">Paritarias cerradas</div>
+            </div>
+            <div class="gremial-hero__stat">
+              <div class="gremial-hero__stat-number">+3.000</div>
+              <div class="gremial-hero__stat-label">Afiliados representados</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gremial-hero__img-wrap">
+          <img
+            class="gremial-hero__img"
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
+            alt="Acción Gremial SEOSEP"
+            loading="lazy"
+          />
+          <div class="gremial-hero__img-badge">
+            <div class="gremial-hero__img-badge-icon">
+              <i class="ph ph-handshake"></i>
+            </div>
+            <div class="gremial-hero__img-badge-text">
+              <span class="gremial-hero__img-badge-number">2026</span>
+              <span class="gremial-hero__img-badge-label">Paritaria cerrada</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== ACCIONES GREMIALES ===================== -->
+    <section class="gremial-acciones" id="acciones">
+      <div class="gremial-acciones__inner">
+
+        <div class="gremial-acciones__header">
+          <span class="gremial-acciones__pretitle">Lo que hacemos por vos</span>
+          <h2 class="gremial-acciones__title">Nuestra acción gremial</h2>
+          <p class="gremial-acciones__subtitle">
+            El trabajo del sindicato no se ve todos los días, pero sus resultados
+            se sienten en cada recibo de sueldo y en cada condición de trabajo.
+          </p>
+        </div>
+
+        <div class="gremial-acciones__grid">
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-currency-dollar"></i>
+            </div>
+            <h3 class="gremial-card__title">Negociación Paritaria</h3>
+            <p class="gremial-card__text">
+              Negociamos cada año el incremento salarial de los trabajadores de OSEP.
+              Participamos en las mesas paritarias provinciales defendiendo el poder
+              adquisitivo de todos los afiliados.
+            </p>
+          </div>
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-file-text"></i>
+            </div>
+            <h3 class="gremial-card__title">Convenios Colectivos</h3>
+            <p class="gremial-card__text">
+              Firmamos y renovamos los convenios colectivos de trabajo que regulan
+              las condiciones laborales, categorías, adicionales y derechos de todos
+              los empleados de OSEP Mendoza.
+            </p>
+          </div>
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-hard-hat"></i>
+            </div>
+            <h3 class="gremial-card__title">Condiciones de Trabajo</h3>
+            <p class="gremial-card__text">
+              Negociamos la mejora de las condiciones físicas y organizacionales
+              del trabajo: ergonomía, carga horaria, descansos, ambientes seguros
+              y saludables en todas las sedes de OSEP.
+            </p>
+          </div>
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-megaphone"></i>
+            </div>
+            <h3 class="gremial-card__title">Representación ante Autoridades</h3>
+            <p class="gremial-card__text">
+              SEOSEP representa a los trabajadores ante la conducción de OSEP,
+              el Gobierno Provincial y cualquier organismo que afecte los derechos
+              laborales de los empleados de la obra social.
+            </p>
+          </div>
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-users-three"></i>
+            </div>
+            <h3 class="gremial-card__title">Asambleas y Participación</h3>
+            <p class="gremial-card__text">
+              Organizamos asambleas periódicas donde todos los afiliados pueden
+              informarse sobre las negociaciones en curso, votar posiciones y
+              participar activamente de la vida sindical.
+            </p>
+          </div>
+
+          <div class="gremial-card">
+            <div class="gremial-card__icon">
+              <i class="ph ph-shield-check"></i>
+            </div>
+            <h3 class="gremial-card__title">Defensa de Derechos Adquiridos</h3>
+            <p class="gremial-card__text">
+              Vigilamos que ningún derecho adquirido por los trabajadores sea
+              vulnerado. Actuamos ante cualquier intento de modificación unilateral
+              de las condiciones laborales pactadas.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PARITARIAS ===================== -->
+    <section class="gremial-paritarias" id="paritarias">
+      <div class="gremial-paritarias__inner">
+
+        <div class="gremial-paritarias__content">
+          <span class="gremial-paritarias__pretitle">Negociación salarial</span>
+          <h2 class="gremial-paritarias__title">Las paritarias que conseguimos para vos</h2>
+          <p class="gremial-paritarias__text">
+            Cada año SEOSEP se sienta a negociar con las autoridades de OSEP y el
+            Gobierno Provincial para lograr aumentos salariales que protejan el
+            poder adquisitivo de todos los trabajadores.
+          </p>
+          <ul class="gremial-paritarias__list">
+            <li class="gremial-paritarias__list-item">
+              <i class="ph ph-check-circle"></i>
+              Actualizaciones salariales por encima de la inflación
+            </li>
+            <li class="gremial-paritarias__list-item">
+              <i class="ph ph-check-circle"></i>
+              Cláusulas de revisión ante variaciones del IPC
+            </li>
+            <li class="gremial-paritarias__list-item">
+              <i class="ph ph-check-circle"></i>
+              Mejora de adicionales y bonificaciones especiales
+            </li>
+            <li class="gremial-paritarias__list-item">
+              <i class="ph ph-check-circle"></i>
+              Negociación de sumas no remunerativas en el corto plazo
+            </li>
+          </ul>
+          <a href="#" onclick="abrirModalContacto('Consulta Paritarias', 'ph-currency-dollar'); return false;" class="gremial-paritarias__btn">
+            <i class="ph ph-chat-circle-text"></i>
+            Consultá sobre paritarias
+          </a>
+        </div>
+
+        <img
+          class="gremial-paritarias__img"
+          src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=800&q=80"
+          alt="Negociación paritaria SEOSEP"
+          loading="lazy"
+        />
+
+      </div>
+    </section>
+
+    <!-- ===================== TIMELINE CONVENIOS ===================== -->
+    <section class="gremial-timeline" id="convenios">
+      <div class="gremial-timeline__inner">
+
+        <div class="gremial-timeline__header">
+          <span class="gremial-timeline__pretitle">Historia de logros</span>
+          <h2 class="gremial-timeline__title">Hitos de nuestra acción gremial</h2>
+        </div>
+
+        <div class="gremial-timeline__list">
+
+          <div class="gremial-timeline-item">
+            <div class="gremial-timeline-item__dot">
+              <i class="ph ph-trophy"></i>
+            </div>
+            <div class="gremial-timeline-item__content">
+              <p class="gremial-timeline-item__year">2026</p>
+              <h4 class="gremial-timeline-item__title">Paritaria 2026 — Acuerdo histórico</h4>
+              <p class="gremial-timeline-item__text">
+                Cierre de paritaria con incremento acumulado superior a la inflación proyectada,
+                más mejoras en adicionales por presentismo y antigüedad.
+              </p>
+            </div>
+          </div>
+
+          <div class="gremial-timeline-item">
+            <div class="gremial-timeline-item__dot">
+              <i class="ph ph-handshake"></i>
+            </div>
+            <div class="gremial-timeline-item__content">
+              <p class="gremial-timeline-item__year">2025</p>
+              <h4 class="gremial-timeline-item__title">Nuevo Convenio Colectivo de Trabajo</h4>
+              <p class="gremial-timeline-item__text">
+                Renovación y mejora del convenio colectivo con incorporación de nuevas
+                categorías, actualización de adicionales y mejora en las condiciones de trabajo.
+              </p>
+            </div>
+          </div>
+
+          <div class="gremial-timeline-item">
+            <div class="gremial-timeline-item__dot">
+              <i class="ph ph-heart"></i>
+            </div>
+            <div class="gremial-timeline-item__content">
+              <p class="gremial-timeline-item__year">2024</p>
+              <h4 class="gremial-timeline-item__title">Mejora en cobertura de salud laboral</h4>
+              <p class="gremial-timeline-item__text">
+                Negociación de programas de prevención de riesgos laborales, licencias
+                especiales por enfermedad y mejoras en los ambientes de trabajo en todas
+                las sedes de OSEP.
+              </p>
+            </div>
+          </div>
+
+          <div class="gremial-timeline-item">
+            <div class="gremial-timeline-item__dot">
+              <i class="ph ph-graduation-cap"></i>
+            </div>
+            <div class="gremial-timeline-item__content">
+              <p class="gremial-timeline-item__year">2023</p>
+              <h4 class="gremial-timeline-item__title">Programa de capacitación gratuita</h4>
+              <p class="gremial-timeline-item__text">
+                Inclusión en el convenio de un programa de capacitación y formación
+                profesional financiado por OSEP para todos los trabajadores afiliados.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="gremial-cta">
+      <div class="gremial-cta__inner">
+        <div class="gremial-cta__icon">
+          <i class="ph ph-handshake"></i>
+        </div>
+        <h2 class="gremial-cta__title">¿Tenés una propuesta o consulta gremial?</h2>
+        <p class="gremial-cta__text">
+          Tu voz importa. Si tenés una propuesta, una inquietud sobre las condiciones
+          laborales o querés participar de la actividad gremial, contactanos.
+        </p>
+        <div class="gremial-cta__actions">
+          <a href="#" onclick="abrirModalContacto('Consulta Gremial', 'ph-handshake'); return false;" class="gremial-cta__btn-primary">
+            <i class="ph ph-chat-circle-text"></i>
+            Contactar al gremio
+          </a>
+          <a href="tel:2615981528" class="gremial-cta__btn-secondary">
+            <i class="ph ph-phone"></i>
+            2615-981528
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL CONTACTO ===== -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon">
+            <i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i>
+          </div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i>
+              <span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos brevemente en qué podemos ayudarte..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>
+              Enviar consulta
+            </button>
+            <p class="modal-contacto__note">
+              <i class="ph ph-lock"></i>
+              Tu información es confidencial y solo será usada para responder tu consulta.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ÉXITO ===== -->
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon">
+        <i class="ph ph-check-circle"></i>
+      </div>
+      <h3 class="modal-contacto-exito__title">¡Consulta enviada!</h3>
+      <p class="modal-contacto-exito__text">
+        Recibimos tu consulta. Un referente gremial de SEOSEP se comunicará con vos a la brevedad.
+      </p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()">
+        <i class="ph ph-check"></i>
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">
+          Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.
+          Defendemos tus derechos, todos los días.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
+          <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
+          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      ['modalContacto','modalContactoExito'].forEach(function(id){
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      var toggle = document.getElementById('menuToggle');
+      var menu   = document.getElementById('mobileMenu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
+        menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+      }
+      document.getElementById('modalContacto').addEventListener('click', function(e){ if(e.target===this) cerrarModalContacto(); });
+    });
+
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ cerrarModalContacto(); cerrarModalContactoExito(); } });
+
+    function abrirModalContacto(asunto, icono) {
+      var modal = document.getElementById('modalContacto');
+      if (!modal) return;
+      var ai = document.getElementById('mc-asunto');
+      if (ai && asunto) ai.value = asunto;
+      var badge = document.getElementById('mcAsuntoBadge');
+      var bt    = document.getElementById('mcAsuntoBadgeTexto');
+      if (badge && bt && asunto) { bt.textContent = asunto; badge.style.display = 'inline-flex'; }
+      var hi = document.getElementById('mcHeaderIcon');
+      if (hi && icono) hi.className = 'ph ' + icono;
+      modal.style.removeProperty('display');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      var f = modal.querySelector('input[name="mc_nombre"]');
+      if (f) setTimeout(function(){ f.focus(); }, 100);
+    }
+
+    function cerrarModalContacto() {
+      var el = document.getElementById('modalContacto');
+      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalContactoExito() {
+      var el = document.getElementById('modalContactoExito');
+      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function enviarContacto(e) {
+      e.preventDefault();
+      var btn = document.getElementById('mcBtnEnviar');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
+      var nombre   = document.getElementById('mc-nombre').value;
+      var email    = document.getElementById('mc-email').value;
+      var telefono = document.getElementById('mc-telefono').value;
+      var asunto   = document.getElementById('mc-asunto').value;
+      var mensaje  = document.getElementById('mc-mensaje').value;
+      var ejsOk = typeof emailjs !== 'undefined';
+      if (ejsOk) {
+        emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ADMIN',{
+          to_email:'seosep.gremio@gmail.com', from_name:nombre, from_email:email,
+          mensaje:'Asunto: '+asunto+'\nTeléfono: '+telefono+'\n\n'+mensaje
+        }).then(mostrarExitoContacto).catch(function(){ fallbackMailto(nombre,email,asunto,mensaje); });
+      } else { fallbackMailto(nombre,email,asunto,mensaje); }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
+    }
+
+    function fallbackMailto(nombre,email,asunto,mensaje){
+      var s=encodeURIComponent('SEOSEP — '+asunto+' — '+nombre);
+      var b=encodeURIComponent('Nombre: '+nombre+'\nEmail: '+email+'\n\n'+mensaje);
+      window.open('mailto:seosep.gremio@gmail.com?subject='+s+'&body='+b);
+      mostrarExitoContacto();
+    }
+
+    function mostrarExitoContacto(){
+      cerrarModalContacto();
+      var ex=document.getElementById('modalContactoExito');
+      if(ex){ ex.style.removeProperty('display'); ex.classList.add('open'); document.body.style.overflow='hidden'; }
+      var f=document.getElementById('formContacto'); if(f) f.reset();
+      var b=document.getElementById('mcAsuntoBadge'); if(b) b.style.display='none';
+    }
+  </script>
+
+</body>
+</html>

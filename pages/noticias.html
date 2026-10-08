@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noticias y Novedades — SEOSEP</title>
+  <meta name="description" content="Últimas noticias y novedades del Sindicato de Empleados de OSEP Mendoza. Paritarias, convenios, actividades y logros gremiales." />
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="noticias.html" class="navbar__link active">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="../index.html#contacto" class="navbar__cta">
+        <i class="ph ph-phone"></i>Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="noticias.html">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="noticias-hero">
+      <div class="noticias-hero__inner">
+        <nav class="noticias-hero__breadcrumb">
+          <a href="../index.html">Inicio</a>
+          <i class="ph ph-caret-right"></i>
+          <span style="color:rgba(255,255,255,0.9)">Noticias</span>
+        </nav>
+        <span class="noticias-hero__pretitle">Siempre informado</span>
+        <h1 class="noticias-hero__title">
+          Últimas <span>novedades</span> de SEOSEP
+        </h1>
+        <p class="noticias-hero__description">
+          Seguí de cerca los avances gremiales, acuerdos paritarios, nuevos convenios
+          y todas las actividades del sindicato de empleados de OSEP Mendoza.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filtros -->
+    <div class="noticias-filtros" id="filtros">
+      <div class="noticias-filtros__inner">
+        <button class="noticias-filtros__btn active" onclick="filtrar('todas', this)">
+          <i class="ph ph-squares-four"></i> Todas
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('paritarias', this)">
+          <i class="ph ph-currency-dollar"></i> Paritarias
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('gremial', this)">
+          <i class="ph ph-handshake"></i> Gremial
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('salud', this)">
+          <i class="ph ph-heartbeat"></i> Salud
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('convenios', this)">
+          <i class="ph ph-tag"></i> Convenios
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('capacitacion', this)">
+          <i class="ph ph-graduation-cap"></i> Capacitación
+        </button>
+        <button class="noticias-filtros__btn" onclick="filtrar('legal', this)">
+          <i class="ph ph-scales"></i> Legal
+        </button>
+      </div>
+    </div>
+
+    <!-- Grid de noticias -->
+    <section class="noticias-grid-section">
+      <div class="noticias-grid-section__inner">
+
+        <p class="noticias-grid-section__count" id="contadorNoticias">Mostrando 9 noticias</p>
+
+        <div class="noticias-grid-section__grid" id="gridNoticias">
+
+          <!-- Noticia 1 — DESTACADA -->
+          <article class="noticia-card noticia-card--featured" data-categoria="paritarias">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--paritarias">Paritarias</span>
+              <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=900&q=80" alt="Paritaria 2026 SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 10 de septiembre, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 3 min</span>
+              </div>
+              <h2 class="noticia-card__title">
+                SEOSEP cerró la paritaria 2026 con un incremento histórico para los trabajadores de OSEP
+              </h2>
+              <p class="noticia-card__excerpt">
+                Tras semanas de negociación, el sindicato logró un acuerdo salarial que supera
+                la inflación proyectada para el año. El convenio incluye además mejoras en
+                adicionales por antigüedad, presentismo y nuevas cláusulas de revisión
+                automática ante variaciones del IPC que protejan el poder adquisitivo de
+                todos los trabajadores.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>Comisión Directiva</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia1')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 2 -->
+          <article class="noticia-card" data-categoria="convenios">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--convenios">Convenios</span>
+              <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=75" alt="Nuevos convenios SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 5 de septiembre, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 2 min</span>
+              </div>
+              <h2 class="noticia-card__title">Nuevos convenios con farmacias y ópticas de Mendoza</h2>
+              <p class="noticia-card__excerpt">
+                SEOSEP firmó acuerdos con tres cadenas de farmacias y dos ópticas de la
+                provincia. Los afiliados acceden a descuentos de hasta el 30% presentando
+                su carnet sindical.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>SEOSEP</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia2')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 3 -->
+          <article class="noticia-card" data-categoria="capacitacion">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--capacitacion">Capacitación</span>
+              <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=75" alt="Capacitación SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 1 de septiembre, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 2 min</span>
+              </div>
+              <h2 class="noticia-card__title">Nuevos talleres de formación gratuita para afiliados</h2>
+              <p class="noticia-card__excerpt">
+                Se abren inscripciones para los talleres de informática, primeros auxilios
+                y comunicación efectiva. Todos los cursos son gratuitos para afiliados
+                activos de SEOSEP y se dictan en horario laboral.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>SEOSEP</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia3')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 4 -->
+          <article class="noticia-card" data-categoria="gremial">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--gremial">Gremial</span>
+              <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=75" alt="Asamblea SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 25 de agosto, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 3 min</span>
+              </div>
+              <h2 class="noticia-card__title">Asamblea general: más de 400 afiliados participaron del encuentro</h2>
+              <p class="noticia-card__excerpt">
+                La asamblea ordinaria de SEOSEP reunió a cientos de trabajadores de todas
+                las sedes de OSEP. Se presentó el balance de gestión y los objetivos para
+                el segundo semestre del año.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>Comisión Directiva</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia4')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 5 -->
+          <article class="noticia-card" data-categoria="salud">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--salud">Salud</span>
+              <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=75" alt="Salud SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 18 de agosto, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 2 min</span>
+              </div>
+              <h2 class="noticia-card__title">Jornada de chequeos preventivos gratuitos para afiliados</h2>
+              <p class="noticia-card__excerpt">
+                SEOSEP organiza una jornada de salud con análisis de sangre, control
+                cardiovascular y evaluación nutricional sin costo. Cupos limitados,
+                inscripción por orden de llegada.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>SEOSEP</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia5')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 6 -->
+          <article class="noticia-card" data-categoria="legal">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--legal">Legal</span>
+              <img src="https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=600&q=75" alt="Asesoría Legal SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 10 de agosto, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 2 min</span>
+              </div>
+              <h2 class="noticia-card__title">SEOSEP ganó un sumario clave: el empleado fue sobreseído</h2>
+              <p class="noticia-card__excerpt">
+                El equipo legal del sindicato logró la absolución de un afiliado que
+                enfrentaba un sumario administrativo con riesgo de cesantía. Un nuevo
+                logro que confirma la importancia de la defensa gremial.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>Área Legal</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia6')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 7 -->
+          <article class="noticia-card" data-categoria="gremial">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--gremial">Gremial</span>
+              <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=600&q=75" alt="SEOSEP gremial" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 28 de julio, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 3 min</span>
+              </div>
+              <h2 class="noticia-card__title">Mejoras en las condiciones de trabajo en el Hospital El Carmen</h2>
+              <p class="noticia-card__excerpt">
+                Tras meses de negociación, SEOSEP logró la remodelación de los vestuarios
+                y la incorporación de nuevos equipos ergonómicos para el personal
+                administrativo y de enfermería de la sede.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>Comisión Directiva</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia7')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 8 -->
+          <article class="noticia-card" data-categoria="paritarias">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--paritarias">Paritarias</span>
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=75" alt="Paritarias SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 15 de julio, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 2 min</span>
+              </div>
+              <h2 class="noticia-card__title">Primer tramo paritario: aumento efectivo desde agosto</h2>
+              <p class="noticia-card__excerpt">
+                Se hizo efectivo el primer tramo del aumento paritario negociado por SEOSEP.
+                Los recibos de sueldo de agosto ya reflejan el incremento acordado para
+                todos los trabajadores de OSEP.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>SEOSEP</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia8')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Noticia 9 -->
+          <article class="noticia-card" data-categoria="convenios">
+            <div class="noticia-card__img-wrap">
+              <span class="noticia-card__tag noticia-card__tag--convenios">Convenios</span>
+              <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=600&q=75" alt="Tu Casa Propia SEOSEP" loading="lazy" />
+            </div>
+            <div class="noticia-card__body">
+              <div class="noticia-card__meta">
+                <span class="noticia-card__date"><i class="ph ph-calendar-blank"></i> 1 de julio, 2026</span>
+                <span class="noticia-card__read-time"><i class="ph ph-clock"></i> 3 min</span>
+              </div>
+              <h2 class="noticia-card__title">Lanzamiento del programa "Tu Casa Propia" para afiliados SEOSEP</h2>
+              <p class="noticia-card__excerpt">
+                SEOSEP lanzó oficialmente el programa de acceso a loteos y viviendas
+                con sistema Steel Frame para los trabajadores de OSEP. Los primeros
+                6 lotes ya están disponibles en distintas localidades de Mendoza.
+              </p>
+              <div class="noticia-card__footer">
+                <div class="noticia-card__author">
+                  <div class="noticia-card__author-avatar">S</div>
+                  <span>Comisión Directiva</span>
+                </div>
+                <button class="noticia-card__link" onclick="abrirNoticia('noticia9')">
+                  Leer más <i class="ph ph-arrow-right"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </div><!-- /grid -->
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="noticias-cta">
+      <div class="noticias-cta__inner">
+        <div class="noticias-cta__icon"><i class="ph ph-bell"></i></div>
+        <h2 class="noticias-cta__title">¿Querés estar siempre informado?</h2>
+        <p class="noticias-cta__text">
+          Seguí a SEOSEP en redes sociales o escribinos para recibir novedades
+          directamente en tu correo electrónico.
+        </p>
+        <a href="../index.html#contacto" class="noticias-cta__btn">
+          <i class="ph ph-envelope"></i>Suscribirme a novedades
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.</p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
+          <li><a href="salud.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Salud y Bienestar</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="noticias.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== MODAL NOTICIA ===== -->
+  <div class="modal-noticia" id="modalNoticia" style="display:none !important">
+    <div class="modal-noticia__box">
+
+      <div class="modal-noticia__img-wrap">
+        <button class="modal-noticia__close" onclick="cerrarNoticia()">
+          <i class="ph ph-x"></i>
+        </button>
+        <span class="modal-noticia__tag" id="mnTag"></span>
+        <img id="mnImg" src="" alt="" />
+        <div class="modal-noticia__title-overlay">
+          <h2 id="mnTitulo"></h2>
+        </div>
+      </div>
+
+      <div class="modal-noticia__body">
+        <div class="modal-noticia__meta">
+          <span><i class="ph ph-calendar-blank"></i> <span id="mnFecha"></span></span>
+          <span><i class="ph ph-clock"></i> <span id="mnReadTime"></span></span>
+          <span><i class="ph ph-user"></i> <span id="mnAutor"></span></span>
+        </div>
+
+        <div class="modal-noticia__content" id="mnContenido"></div>
+
+        <div class="modal-noticia__footer">
+          <div class="modal-noticia__author">
+            <div class="modal-noticia__author-avatar">S</div>
+            <div>
+              <strong id="mnAutorFooter"></strong>
+              <span>SEOSEP — Sindicato empleados OSEP</span>
+            </div>
+          </div>
+          <div class="modal-noticia__share">
+            <span>Compartir:</span>
+            <button class="modal-noticia__share-btn modal-noticia__share-btn--whatsapp" onclick="compartirWA()" title="WhatsApp">
+              <i class="ph ph-whatsapp-logo"></i>
+            </button>
+            <button class="modal-noticia__share-btn" onclick="copiarLink()" title="Copiar enlace">
+              <i class="ph ph-link"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Navbar mobile
+    document.addEventListener('DOMContentLoaded', function () {
+      var toggle = document.getElementById('menuToggle');
+      var menu   = document.getElementById('mobileMenu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
+        menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click', function(){ menu.classList.remove('open'); }); });
+      }
+      // Cerrar modal con click fuera
+      document.getElementById('modalNoticia').addEventListener('click', function(e){
+        if (e.target === this) cerrarNoticia();
+      });
+    });
+
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape') cerrarNoticia();
+    });
+
+    // ── Datos de cada noticia ──
+    var noticias = {
+      noticia1: {
+        tag: 'Paritarias',
+        tagClass: 'noticia-card__tag--paritarias',
+        img: 'https://images.unsplash.com/photo-1557804506-669a67965ba0?w=1200&q=85',
+        titulo: 'SEOSEP cerró la paritaria 2026 con un incremento histórico para los trabajadores de OSEP',
+        fecha: '10 de septiembre, 2026',
+        readTime: '3 min de lectura',
+        autor: 'Comisión Directiva',
+        contenido: `
+          <p>Tras semanas de intensa negociación, el <strong>Sindicato de Empleados de OSEP (SEOSEP)</strong> logró cerrar la paritaria 2026 con un acuerdo salarial que supera la inflación proyectada para el año, consolidando uno de los mayores logros de la gestión actual.</p>
+
+          <p>El convenio fue firmado el 8 de septiembre por la conducción de SEOSEP y las autoridades de la Obra Social de Empleados Públicos de Mendoza, en presencia de representantes del Gobierno Provincial.</p>
+
+          <h3>¿Qué incluye el acuerdo?</h3>
+
+          <ul>
+            <li>Incremento salarial acumulado del XX% para el período septiembre 2026 – agosto 2027</li>
+            <li>Mejora en el adicional por antigüedad, con actualización escalonada</li>
+            <li>Nuevo adicional por presentismo reforzado</li>
+            <li>Cláusula de revisión automática ante variaciones del IPC superiores al X% mensual</li>
+            <li>Suma no remunerativa de pago inmediato para todos los trabajadores</li>
+          </ul>
+
+          <h3>El trabajo detrás del acuerdo</h3>
+
+          <p>La negociación comenzó en julio con una propuesta inicial de OSEP que SEOSEP consideró insuficiente. A lo largo de cuatro rondas de negociación, el sindicato presentó datos comparativos de otras obras sociales provinciales, índices de costo de vida y la evolución del salario real de los últimos dos años.</p>
+
+          <p>"Este acuerdo es el resultado del compromiso de cada afiliado que confió en nuestra conducción y de un equipo de negociación que no cedió ante las primeras propuestas", expresó la Comisión Directiva de SEOSEP en un comunicado emitido tras la firma.</p>
+
+          <h3>Implementación</h3>
+
+          <p>El primer tramo del incremento se verá reflejado en los haberes del mes de octubre. Los trabajadores recibirán además un comunicado formal con el detalle del acuerdo y la proyección de haberes para los próximos meses.</p>
+
+          <p>Para más información o consultas sobre la liquidación de tu sueldo, contactá al sindicato en <strong>seosep.gremio@gmail.com</strong> o al <strong>2615-981528</strong>.</p>
+        `
+      },
+      noticia2: {
+        tag: 'Convenios',
+        tagClass: 'noticia-card__tag--convenios',
+        img: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=85',
+        titulo: 'Nuevos convenios con farmacias y ópticas de Mendoza',
+        fecha: '5 de septiembre, 2026',
+        readTime: '2 min de lectura',
+        autor: 'SEOSEP',
+        contenido: `
+          <p>SEOSEP firmó nuevos acuerdos de descuento con tres cadenas de farmacias y dos ópticas de la provincia de Mendoza. A partir de octubre, todos los afiliados activos podrán acceder a precios preferenciales presentando su carnet sindical en los comercios adheridos.</p>
+
+          <h3>Descuentos disponibles</h3>
+
+          <ul>
+            <li><strong>Farmacias adheridas:</strong> hasta un 30% en medicamentos de venta libre y 15% en productos con receta</li>
+            <li><strong>Ópticas:</strong> 25% en marcos, 20% en lentes oftálmicos y 10% en lentes de contacto</li>
+            <li>Los descuentos aplican también para el grupo familiar directo del afiliado</li>
+          </ul>
+
+          <h3>¿Cómo acceder?</h3>
+
+          <p>Solo tenés que presentar tu <strong>carnet de afiliado SEOSEP</strong> vigente al momento de la compra. No se necesita ningún trámite previo ni autorización especial.</p>
+
+          <p>Si perdiste tu carnet o necesitás actualizar tus datos, comunicate con la sede del sindicato en <strong>seosep.gremio@gmail.com</strong>.</p>
+        `
+      },
+      noticia3: {
+        tag: 'Capacitación',
+        tagClass: 'noticia-card__tag--capacitacion',
+        img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1200&q=85',
+        titulo: 'Nuevos talleres de formación gratuita para afiliados',
+        fecha: '1 de septiembre, 2026',
+        readTime: '2 min de lectura',
+        autor: 'SEOSEP',
+        contenido: `
+          <p>SEOSEP abre las inscripciones para la nueva tanda de <strong>talleres de formación gratuita</strong> para afiliados activos. Los cursos se dictan en horario compatible con la jornada laboral y no requieren conocimientos previos.</p>
+
+          <h3>Talleres disponibles</h3>
+
+          <ul>
+            <li><strong>Informática básica y herramientas digitales</strong> — 8 clases, martes y jueves de 13 a 14 hs.</li>
+            <li><strong>Primeros auxilios y RCP</strong> — 2 jornadas intensivas de 4 horas cada una</li>
+            <li><strong>Comunicación efectiva en el trabajo</strong> — 6 clases, lunes de 13 a 14:30 hs.</li>
+            <li><strong>Excel básico para el trabajo administrativo</strong> — 8 clases, miércoles de 13 a 14 hs.</li>
+          </ul>
+
+          <h3>Inscripción</h3>
+
+          <p>Los cupos son limitados. Para inscribirte, escribinos a <strong>seosep.gremio@gmail.com</strong> indicando tu nombre, legajo y el taller al que querés asistir. Las inscripciones cierran el <strong>30 de septiembre</strong>.</p>
+
+          <p>Al finalizar cada taller se entrega un <strong>certificado de participación</strong> avalado por SEOSEP.</p>
+        `
+      },
+      noticia4: {
+        tag: 'Gremial',
+        tagClass: 'noticia-card__tag--gremial',
+        img: 'https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1200&q=85',
+        titulo: 'Asamblea general: más de 400 afiliados participaron del encuentro',
+        fecha: '25 de agosto, 2026',
+        readTime: '3 min de lectura',
+        autor: 'Comisión Directiva',
+        contenido: `
+          <p>La asamblea ordinaria de SEOSEP reunió a más de <strong>400 trabajadores</strong> de todas las sedes de OSEP en Mendoza. El encuentro se realizó en el Salón de Actos del Hospital El Carmen y contó con la participación de afiliados de todas las delegaciones.</p>
+
+          <h3>Temas tratados</h3>
+
+          <ul>
+            <li>Presentación del balance de gestión del primer semestre 2026</li>
+            <li>Informe sobre el estado de las negociaciones paritarias</li>
+            <li>Presentación del programa Tu Casa Propia</li>
+            <li>Nuevos convenios firmados y beneficios vigentes</li>
+            <li>Propuestas para el segundo semestre</li>
+          </ul>
+
+          <h3>Palabras de la Comisión Directiva</h3>
+
+          <p>"La participación masiva de hoy es una señal clara de que los trabajadores confían en SEOSEP y quieren ser parte activa de las decisiones del sindicato. Seguiremos trabajando con la misma transparencia y compromiso que nos trajo hasta acá."</p>
+
+          <p>La próxima asamblea está prevista para <strong>diciembre de 2026</strong>. Las fechas exactas se comunicarán con anticipación por los canales oficiales del sindicato.</p>
+        `
+      },
+      noticia5: {
+        tag: 'Salud',
+        tagClass: 'noticia-card__tag--salud',
+        img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=1200&q=85',
+        titulo: 'Jornada de chequeos preventivos gratuitos para afiliados',
+        fecha: '18 de agosto, 2026',
+        readTime: '2 min de lectura',
+        autor: 'SEOSEP',
+        contenido: `
+          <p>SEOSEP organiza una <strong>jornada de salud preventiva gratuita</strong> para todos los afiliados activos. La actividad se realizará en la sede del sindicato y contará con profesionales de la salud que atenderán sin turno previo.</p>
+
+          <h3>Prestaciones incluidas</h3>
+
+          <ul>
+            <li>Análisis de sangre básico (glucemia, colesterol, hemograma)</li>
+            <li>Control de presión arterial y frecuencia cardíaca</li>
+            <li>Evaluación nutricional con licenciada en nutrición</li>
+            <li>Orientación en salud mental — consulta breve con psicólogo</li>
+            <li>Control de peso y talla con cálculo de IMC</li>
+          </ul>
+
+          <h3>Fecha y lugar</h3>
+
+          <p>La jornada se realizará el <strong>próximo viernes</strong> de 8 a 13 hs. en la sede de SEOSEP. No es necesario turno previo, pero se recomienda concurrir con el carnet de afiliado y en ayunas para los análisis de sangre.</p>
+
+          <p>Los cupos son limitados. Ante cualquier consulta, escribinos a <strong>seosep.gremio@gmail.com</strong>.</p>
+        `
+      },
+      noticia6: {
+        tag: 'Legal',
+        tagClass: 'noticia-card__tag--legal',
+        img: 'https://images.unsplash.com/photo-1589391886645-d51941baf7fb?w=1200&q=85',
+        titulo: 'SEOSEP ganó un sumario clave: el empleado fue sobreseído',
+        fecha: '10 de agosto, 2026',
+        readTime: '2 min de lectura',
+        autor: 'Área Legal',
+        contenido: `
+          <p>El equipo legal de SEOSEP obtuvo un <strong>fallo favorable</strong> en un sumario administrativo que ponía en riesgo la continuidad laboral de un afiliado con más de 12 años de antigüedad en OSEP.</p>
+
+          <h3>El caso</h3>
+
+          <p>El afiliado fue notificado de un sumario administrativo por supuestas irregularidades en el manejo de documentación. La acusación preveía como sanción máxima la cesantía. SEOSEP intervino desde el primer día, designando un abogado del sindicato como defensor en el expediente.</p>
+
+          <h3>La defensa de SEOSEP</h3>
+
+          <ul>
+            <li>Revisión completa del expediente administrativo</li>
+            <li>Identificación de vicios procedimentales en la instrucción del sumario</li>
+            <li>Presentación de prueba documental y testimonial a favor del afiliado</li>
+            <li>Recursos ante la resolución de primera instancia</li>
+          </ul>
+
+          <p>Tras meses de proceso, la autoridad de aplicación dictó el <strong>sobreseimiento total</strong> del afiliado, quien continuará en su cargo sin ninguna sanción.</p>
+
+          <h3>Mensaje del sindicato</h3>
+
+          <p>"Ningún trabajador de OSEP debe enfrentar un sumario solo. Para eso existe SEOSEP. Si recibís una notificación de sumario, comunicáte con nosotros de inmediato."</p>
+
+          <p>Contacto legal: <strong>seosep.gremio@gmail.com</strong> — <strong>2615-981528</strong></p>
+        `
+      },
+      noticia7: {
+        tag: 'Gremial',
+        tagClass: 'noticia-card__tag--gremial',
+        img: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1200&q=85',
+        titulo: 'Mejoras en las condiciones de trabajo en el Hospital El Carmen',
+        fecha: '28 de julio, 2026',
+        readTime: '3 min de lectura',
+        autor: 'Comisión Directiva',
+        contenido: `
+          <p>Tras meses de reclamos y negociación con las autoridades de OSEP, <strong>SEOSEP logró que se concrete la remodelación de los vestuarios y la incorporación de equipamiento ergonómico</strong> para el personal del Hospital El Carmen.</p>
+
+          <h3>Mejoras concretadas</h3>
+
+          <ul>
+            <li>Remodelación completa de los vestuarios de personal de enfermería</li>
+            <li>Incorporación de 24 sillas ergonómicas para el área administrativa</li>
+            <li>Mejora en la iluminación de los puestos de trabajo</li>
+            <li>Instalación de dispensadores de agua en todos los pisos</li>
+            <li>Habilitación de un espacio de descanso para el personal de guardia</li>
+          </ul>
+
+          <h3>Un logro de todos</h3>
+
+          <p>Esta mejora fue posible gracias a la <strong>presentación formal de SEOSEP</strong> ante la Dirección del Hospital, respaldada por un informe técnico de condiciones de trabajo que elaboró el sindicato junto con especialistas en salud laboral.</p>
+
+          <p>"Sabemos que falta mucho por mejorar, pero este es un paso concreto que demuestra que la organización y la presión gremial dan resultados. Seguiremos trabajando sede por sede", señalaron desde la Comisión Directiva.</p>
+
+          <p>Si detectás condiciones inadecuadas en tu lugar de trabajo, comunicate con SEOSEP al <strong>2615-981528</strong>.</p>
+        `
+      },
+      noticia8: {
+        tag: 'Paritarias',
+        tagClass: 'noticia-card__tag--paritarias',
+        img: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1200&q=85',
+        titulo: 'Primer tramo paritario: aumento efectivo desde agosto',
+        fecha: '15 de julio, 2026',
+        readTime: '2 min de lectura',
+        autor: 'SEOSEP',
+        contenido: `
+          <p>Se hizo efectivo el <strong>primer tramo del aumento paritario</strong> negociado por SEOSEP para los trabajadores de OSEP Mendoza. Los recibos de sueldo del mes de agosto ya reflejan el incremento acordado.</p>
+
+          <h3>Detalle del primer tramo</h3>
+
+          <ul>
+            <li>Incremento del XX% sobre el salario básico</li>
+            <li>Aplicación inmediata sobre todos los adicionales remunerativos</li>
+            <li>Suma no remunerativa de $XXXXX para todos los trabajadores</li>
+            <li>Retroactividad al 1° de julio para quienes aún no la percibieron</li>
+          </ul>
+
+          <h3>Próximos tramos</h3>
+
+          <p>El acuerdo paritario contempla dos tramos adicionales que se aplicarán en octubre y enero del año próximo, con cláusulas de revisión en caso de que la inflación supere los índices proyectados.</p>
+
+          <p>Si tu recibo de agosto no refleja el incremento correspondiente, comunicate de inmediato con SEOSEP para iniciar el reclamo correspondiente: <strong>seosep.gremio@gmail.com</strong></p>
+        `
+      },
+      noticia9: {
+        tag: 'Convenios',
+        tagClass: 'noticia-card__tag--convenios',
+        img: 'https://images.unsplash.com/photo-1582407947304-fd86f028f716?w=1200&q=85',
+        titulo: 'Lanzamiento del programa "Tu Casa Propia" para afiliados SEOSEP',
+        fecha: '1 de julio, 2026',
+        readTime: '3 min de lectura',
+        autor: 'Comisión Directiva',
+        contenido: `
+          <p>SEOSEP lanzó oficialmente el programa <strong>"Tu Casa Propia"</strong>, una iniciativa que permite a los afiliados acceder a loteos exclusivos y viviendas construidas con sistema Steel Frame a precios accesibles y con financiación adaptada al salario.</p>
+
+          <h3>¿Qué ofrece el programa?</h3>
+
+          <ul>
+            <li><strong>Loteos:</strong> 6 lotes disponibles en Luján de Cuyo, Maipú, Godoy Cruz, Guaymallén y Rivadavia — entre 300 y 500 m² con servicios incluidos</li>
+            <li><strong>Viviendas Steel Frame:</strong> 3 modelos disponibles (60, 80 y 100 m²) con plazos de construcción de 90 a 120 días</li>
+            <li><strong>Financiación:</strong> cuotas indexadas al salario del afiliado, sin acceso a crédito bancario</li>
+          </ul>
+
+          <h3>¿Por qué Steel Frame?</h3>
+
+          <p>El sistema de construcción en seco con estructura de acero galvanizado permite reducir los tiempos de obra hasta un 31% frente a la construcción tradicional, con presupuesto cerrado y sin sorpresas.</p>
+
+          <h3>Cómo inscribirse</h3>
+
+          <p>Para conocer los detalles, visitar los loteos o consultar por un modelo de vivienda, contactate con SEOSEP en <strong>seosep.gremio@gmail.com</strong> o al <strong>2615-981528</strong>. También podés ver toda la información en la <a href="tu-casa-propia.html" style="color:#3B2082;font-weight:600;">página del programa</a>.</p>
+        `
+      }
+    };
+
+    var noticiaActual = null;
+
+    function abrirNoticia(id) {
+      var n = noticias[id];
+      if (!n) return;
+      noticiaActual = n;
+
+      document.getElementById('mnImg').src = n.img;
+      document.getElementById('mnImg').alt = n.titulo;
+      document.getElementById('mnTitulo').textContent = n.titulo;
+      document.getElementById('mnFecha').textContent = n.fecha;
+      document.getElementById('mnReadTime').textContent = n.readTime;
+      document.getElementById('mnAutor').textContent = n.autor;
+      document.getElementById('mnAutorFooter').textContent = n.autor;
+      document.getElementById('mnContenido').innerHTML = n.contenido;
+
+      var tag = document.getElementById('mnTag');
+      tag.textContent = n.tag;
+      tag.className = 'modal-noticia__tag ' + n.tagClass;
+
+      var modal = document.getElementById('modalNoticia');
+      modal.style.removeProperty('display');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+
+      // Scroll al inicio del modal
+      modal.scrollTop = 0;
+    }
+
+    function cerrarNoticia() {
+      var modal = document.getElementById('modalNoticia');
+      modal.classList.remove('open');
+      modal.style.display = 'none';
+      document.body.style.overflow = '';
+      noticiaActual = null;
+    }
+
+    function compartirWA() {
+      if (!noticiaActual) return;
+      var texto = encodeURIComponent('📰 ' + noticiaActual.titulo + ' — SEOSEP Mendoza\n\nLeé más en: ' + window.location.href);
+      window.open('https://wa.me/?text=' + texto, '_blank');
+    }
+
+    function copiarLink() {
+      navigator.clipboard.writeText(window.location.href).then(function() {
+        var btn = document.querySelector('.modal-noticia__share-btn:not(.modal-noticia__share-btn--whatsapp)');
+        var icon = btn.querySelector('i');
+        icon.className = 'ph ph-check';
+        setTimeout(function(){ icon.className = 'ph ph-link'; }, 2000);
+      });
+    }
+
+    // Filtro por categoría
+    function filtrar(categoria, btn) {
+      document.querySelectorAll('.noticias-filtros__btn').forEach(function(b){
+        b.classList.remove('active');
+      });
+      btn.classList.add('active');
+
+      var cards = document.querySelectorAll('.noticia-card');
+      var visibles = 0;
+
+      cards.forEach(function(card) {
+        if (categoria === 'todas' || card.dataset.categoria === categoria) {
+          card.style.display = '';
+          visibles++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('contadorNoticias').textContent =
+        'Mostrando ' + visibles + ' noticia' + (visibles !== 1 ? 's' : '');
+    }
+  </script>
+
+</body>
+</html>

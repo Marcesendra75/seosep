@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tu Casa Propia — SEOSEP</title>
+  <meta name="description" content="SEOSEP te ayuda a cumplir el sueño de tu casa propia. Accedé a loteos exclusivos y viviendas con sistema Steel Frame con financiación accesible para afiliados." />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="../imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="../imagenes/favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Phosphor Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- CSS compilado -->
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="navbar__inner">
+      <a href="../index.html" class="navbar__logo">
+        <img src="../imagenes/logoindex.png" alt="SEOSEP" class="navbar__logo-img" />
+      </a>
+      <nav class="navbar__nav">
+        <a href="../index.html" class="navbar__link">Inicio</a>
+        <a href="../index.html#servicios" class="navbar__link">Servicios</a>
+        <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
+        <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#contacto" class="navbar__link">Contacto</a>
+      </nav>
+      <a href="#" onclick="abrirModalContacto('Consulta', 'ph-chat-circle-text'); return false;" class="navbar__cta">
+        <i class="ph ph-phone"></i>
+        Contactanos
+      </a>
+      <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../index.html">Inicio</a>
+      <a href="../index.html#servicios">Servicios</a>
+      <a href="../index.html#nosotros">Nosotros</a>
+      <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="tcp-hero">
+      <p class="tcp-hero__pretitle">Beneficio para afiliados SEOSEP</p>
+      <h1 class="tcp-hero__title">Tu <span>Casa Propia</span></h1>
+      <p class="tcp-hero__description">
+        SEOSEP gestiona el acceso a loteos exclusivos y la construcción de viviendas
+        con sistema Steel Frame para que los empleados de OSEP puedan cumplir
+        el sueño de tener su propio hogar con financiación accesible.
+      </p>
+    </section>
+
+    <!-- ===================== SECCIÓN LOTEOS ===================== -->
+    <section class="tcp-section" id="loteos">
+      <div class="tcp-section__inner">
+
+        <div class="tcp-section__header">
+          <span class="tcp-section__pretitle">Disponibles para afiliados</span>
+          <h2 class="tcp-section__title">Loteos disponibles</h2>
+          <p class="tcp-section__subtitle">
+            Lotes urbanizados con todos los servicios en distintas localidades de Mendoza.
+            Hacé click en cada lote para ver la descripción completa.
+          </p>
+        </div>
+
+        <div class="lotes-grid">
+
+          <!-- Lote 1 -->
+          <article class="lote-card" onclick="abrirModalLote('lote1')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=75" alt="Lote Luján de Cuyo" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--disponible">Disponible</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 350 m² — Solares de Gabrielli</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Luján de Cuyo, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 350 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lote 2 -->
+          <article class="lote-card" onclick="abrirModalLote('lote2')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=600&q=75" alt="Lote Maipú" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--disponible">Disponible</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 420 m² — Barrio El Vergel</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Maipú, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 420 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+                <span class="lote-card__spec"><i class="ph ph-waves"></i> Cloaca</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lote 3 -->
+          <article class="lote-card" onclick="abrirModalLote('lote3')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&q=75" alt="Lote Las Heras" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--reservado">Reservado</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 300 m² — Los Aromos</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Las Heras, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 300 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lote 4 -->
+          <article class="lote-card" onclick="abrirModalLote('lote4')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600&q=75" alt="Lote Godoy Cruz" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--disponible">Disponible</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 500 m² — Villa Nueva</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Godoy Cruz, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 500 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+                <span class="lote-card__spec"><i class="ph ph-waves"></i> Cloaca</span>
+                <span class="lote-card__spec"><i class="ph ph-fire"></i> Gas</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lote 5 -->
+          <article class="lote-card" onclick="abrirModalLote('lote5')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=600&q=75" alt="Lote Guaymallén" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--disponible">Disponible</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 380 m² — San Martín Norte</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Guaymallén, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 380 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Lote 6 -->
+          <article class="lote-card" onclick="abrirModalLote('lote6')">
+            <div class="lote-card__img-wrap">
+              <img src="https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=600&q=75" alt="Lote Rivadavia" loading="lazy" />
+              <span class="lote-card__badge lote-card__badge--disponible">Disponible</span>
+              <div class="lote-card__zoom-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+            </div>
+            <div class="lote-card__body">
+              <h3 class="lote-card__title">Lote 450 m² — Los Olivos</h3>
+              <p class="lote-card__location"><i class="ph ph-map-pin"></i> Rivadavia, Mendoza</p>
+              <div class="lote-card__specs">
+                <span class="lote-card__spec"><i class="ph ph-ruler"></i> 450 m²</span>
+                <span class="lote-card__spec"><i class="ph ph-drop"></i> Agua</span>
+                <span class="lote-card__spec"><i class="ph ph-lightning"></i> Luz</span>
+                <span class="lote-card__spec"><i class="ph ph-waves"></i> Cloaca</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODALES LOTES ===================== -->
+    <!-- Los datos de cada lote están en el JS al final -->
+    <div class="modal-lote" id="modalLote">
+      <div class="modal-lote__box">
+        <div class="modal-lote__img-wrap">
+          <button class="modal-lote__close" onclick="cerrarModalLote()">
+            <i class="ph ph-x"></i>
+          </button>
+          <img id="modalLoteImg" src="" alt="" />
+        </div>
+        <div class="modal-lote__content">
+          <span class="modal-lote__badge" id="modalLoteBadge"></span>
+          <h2 class="modal-lote__title" id="modalLoteTitulo"></h2>
+          <p class="modal-lote__location"><i class="ph ph-map-pin"></i> <span id="modalLoteUbicacion"></span></p>
+          <div class="modal-lote__specs" id="modalLoteSpecs"></div>
+          <p class="modal-lote__description" id="modalLoteDescripcion"></p>
+          <a href="#" onclick="cerrarModalLote(); setTimeout(function(){ abrirModalContacto('Consulta Loteo', 'ph-map-pin'); }, 200); return false;" class="modal-lote__btn">
+            <i class="ph ph-chat-circle-text"></i>
+            Consultar por este lote
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== SECCIÓN CASAS ===================== -->
+    <section class="tcp-section tcp-section--gray" id="viviendas">
+      <div class="tcp-section__inner">
+
+        <div class="tcp-section__header">
+          <span class="tcp-section__pretitle">Sistema Steel Frame</span>
+          <h2 class="tcp-section__title">Modelos de viviendas</h2>
+          <p class="tcp-section__subtitle">
+            Casas construidas en seco con estructura de acero galvanizado.
+            Listas en 90 a 120 días con terminaciones de calidad.
+          </p>
+        </div>
+
+        <div class="casas-grid">
+
+          <!-- Casa 1 -->
+          <article class="casa-card">
+            <div class="casa-card__carousel" data-casa="casa1">
+              <div class="casa-card__slides">
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa1', 0)">
+                  <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=75" alt="Casa Modelo A" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa1', 1)">
+                  <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=75" alt="Interior Casa A" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa1', 2)">
+                  <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=75" alt="Cocina Casa A" loading="lazy" />
+                </div>
+              </div>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--prev"><i class="ph ph-caret-left"></i></button>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--next"><i class="ph ph-caret-right"></i></button>
+              <div class="casa-card__dots">
+                <button class="casa-card__dot active"></button>
+                <button class="casa-card__dot"></button>
+                <button class="casa-card__dot"></button>
+              </div>
+              <div class="casa-card__zoom-hint"><i class="ph ph-arrows-out"></i> Ver detalle</div>
+            </div>
+            <div class="casa-card__body">
+              <h3 class="casa-card__title">Modelo A — 2 ambientes</h3>
+              <p class="casa-card__price">Desde u$s 32.000 <span>/ financiable</span></p>
+              <div class="casa-card__specs-mini">
+                <span class="casa-card__spec-mini"><i class="ph ph-ruler"></i> 60 m²</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bed"></i> 1 dorm.</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bathtub"></i> 1 baño</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-clock"></i> 90 días</span>
+              </div>
+              <button class="casa-card__btn" onclick="abrirModalCasa('casa1', 0)">
+                <i class="ph ph-eye"></i> Ver ficha completa
+              </button>
+            </div>
+          </article>
+
+          <!-- Casa 2 -->
+          <article class="casa-card">
+            <div class="casa-card__carousel" data-casa="casa2">
+              <div class="casa-card__slides">
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa2', 0)">
+                  <img src="https://images.unsplash.com/photo-1598228723793-52759bba239c?w=600&q=75" alt="Casa Modelo B" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa2', 1)">
+                  <img src="https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=600&q=75" alt="Living Casa B" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa2', 2)">
+                  <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=75" alt="Cocina Casa B" loading="lazy" />
+                </div>
+              </div>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--prev"><i class="ph ph-caret-left"></i></button>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--next"><i class="ph ph-caret-right"></i></button>
+              <div class="casa-card__dots">
+                <button class="casa-card__dot active"></button>
+                <button class="casa-card__dot"></button>
+                <button class="casa-card__dot"></button>
+              </div>
+              <div class="casa-card__zoom-hint"><i class="ph ph-arrows-out"></i> Ver detalle</div>
+            </div>
+            <div class="casa-card__body">
+              <h3 class="casa-card__title">Modelo B — 3 ambientes</h3>
+              <p class="casa-card__price">Desde u$s 48.000 <span>/ financiable</span></p>
+              <div class="casa-card__specs-mini">
+                <span class="casa-card__spec-mini"><i class="ph ph-ruler"></i> 80 m²</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bed"></i> 2 dorm.</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bathtub"></i> 1 baño</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-clock"></i> 100 días</span>
+              </div>
+              <button class="casa-card__btn" onclick="abrirModalCasa('casa2', 0)">
+                <i class="ph ph-eye"></i> Ver ficha completa
+              </button>
+            </div>
+          </article>
+
+          <!-- Casa 3 -->
+          <article class="casa-card">
+            <div class="casa-card__carousel" data-casa="casa3">
+              <div class="casa-card__slides">
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa3', 0)">
+                  <img src="https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=600&q=75" alt="Casa Modelo C" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa3', 1)">
+                  <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=600&q=75" alt="Dormitorio Casa C" loading="lazy" />
+                </div>
+                <div class="casa-card__slide" onclick="abrirModalCasa('casa3', 2)">
+                  <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=600&q=75" alt="Baño Casa C" loading="lazy" />
+                </div>
+              </div>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--prev"><i class="ph ph-caret-left"></i></button>
+              <button class="casa-card__carousel-btn casa-card__carousel-btn--next"><i class="ph ph-caret-right"></i></button>
+              <div class="casa-card__dots">
+                <button class="casa-card__dot active"></button>
+                <button class="casa-card__dot"></button>
+                <button class="casa-card__dot"></button>
+              </div>
+              <div class="casa-card__zoom-hint"><i class="ph ph-arrows-out"></i> Ver detalle</div>
+            </div>
+            <div class="casa-card__body">
+              <h3 class="casa-card__title">Modelo C — 4 ambientes</h3>
+              <p class="casa-card__price">Desde u$s 65.000 <span>/ financiable</span></p>
+              <div class="casa-card__specs-mini">
+                <span class="casa-card__spec-mini"><i class="ph ph-ruler"></i> 100 m²</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bed"></i> 3 dorm.</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-bathtub"></i> 2 baños</span>
+                <span class="casa-card__spec-mini"><i class="ph ph-clock"></i> 120 días</span>
+              </div>
+              <button class="casa-card__btn" onclick="abrirModalCasa('casa3', 0)">
+                <i class="ph ph-eye"></i> Ver ficha completa
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== MODAL CASAS ===================== -->
+    <div class="modal-casa" id="modalCasa">
+      <div class="modal-casa__box">
+        <!-- Galería -->
+        <div class="modal-casa__gallery">
+          <button class="modal-casa__close" onclick="cerrarModalCasa()">
+            <i class="ph ph-x"></i>
+          </button>
+          <div class="modal-casa__gallery-slides" id="modalCasaSlides"></div>
+          <button class="modal-casa__gallery-btn modal-casa__gallery-btn--prev" id="modalGalleryPrev">
+            <i class="ph ph-caret-left"></i>
+          </button>
+          <button class="modal-casa__gallery-btn modal-casa__gallery-btn--next" id="modalGalleryNext">
+            <i class="ph ph-caret-right"></i>
+          </button>
+          <div class="modal-casa__gallery-counter" id="modalGalleryCounter">1 / 3</div>
+        </div>
+
+        <!-- Ficha técnica -->
+        <div class="modal-casa__content">
+          <span class="modal-casa__tag" id="modalCasaTag"></span>
+          <h2 class="modal-casa__title" id="modalCasaTitulo"></h2>
+          <p class="modal-casa__price" id="modalCasaPrecio"></p>
+          <p class="modal-casa__financing">
+            <i class="ph ph-check-circle"></i>
+            <span id="modalCasaFinanciacion"></span>
+          </p>
+
+          <div class="modal-casa__ficha">
+            <p class="modal-casa__ficha-title">Ficha técnica</p>
+            <div class="modal-casa__ficha-grid" id="modalCasaFicha"></div>
+          </div>
+
+          <div class="modal-casa__includes">
+            <p class="modal-casa__includes-title">Incluye</p>
+            <div class="modal-casa__includes-list" id="modalCasaIncluye"></div>
+          </div>
+
+          <a href="#" onclick="cerrarModalCasa(); setTimeout(function(){ abrirModalContacto('Consulta Vivienda Steel Frame', 'ph-house'); }, 200); return false;" class="modal-casa__btn">
+            <i class="ph ph-chat-circle-text"></i>
+            Consultar por este modelo
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== VENTAJAS STEEL FRAME ===================== -->
+    <section class="tcp-ventajas" id="steel-frame">
+      <div class="tcp-ventajas__inner">
+
+        <div class="tcp-section__header" style="margin-bottom: 4rem;">
+          <span class="tcp-section__pretitle">¿Por qué Steel Frame?</span>
+          <h2 class="tcp-section__title">La tecnología que hace realidad tu casa</h2>
+        </div>
+
+        <!-- Fila 1 -->
+        <div class="tcp-ventajas__row">
+          <img
+            class="tcp-ventajas__img"
+            src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800&q=80"
+            alt="Construcción Steel Frame"
+            loading="lazy"
+          />
+          <div class="tcp-ventajas__content">
+            <span class="tcp-ventajas__pretitle">Rapidez y eficiencia</span>
+            <h3 class="tcp-ventajas__title">Tu casa lista en 90 a 120 días</h3>
+            <p class="tcp-ventajas__text">
+              El sistema Steel Frame reduce los tiempos de obra hasta un 31% frente a la
+              construcción tradicional. Los componentes se fabrican en planta y se montan
+              en el terreno, lo que elimina demoras por clima o escasez de materiales.
+            </p>
+            <ul class="tcp-ventajas__list">
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Estructura de perfiles de acero galvanizado
+              </li>
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Sin agua en el proceso constructivo
+              </li>
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Presupuesto cerrado sin sorpresas
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Fila 2 -->
+        <div class="tcp-ventajas__row tcp-ventajas__row--reverse">
+          <img
+            class="tcp-ventajas__img"
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+            alt="Aislación térmica Steel Frame"
+            loading="lazy"
+          />
+          <div class="tcp-ventajas__content">
+            <span class="tcp-ventajas__pretitle">Confort y sustentabilidad</span>
+            <h3 class="tcp-ventajas__title">Aislación superior y hogar saludable</h3>
+            <p class="tcp-ventajas__text">
+              Gracias a la lana de vidrio y la barrera de vapor integrada en los paneles,
+              estas viviendas mantienen una temperatura interior uniforme durante todo el año,
+              reduciendo el consumo energético y evitando la aparición de humedad.
+            </p>
+            <ul class="tcp-ventajas__list">
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Excelente aislación termoacústica
+              </li>
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Sin moho ni humedad estructural
+              </li>
+              <li class="tcp-ventajas__list-item">
+                <i class="ph ph-check-circle"></i> Menor consumo de calefacción y refrigeración
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== CTA FINAL ===================== -->
+    <section class="tcp-cta">
+      <div class="tcp-cta__inner">
+        <h2 class="tcp-cta__title">¿Querés tu lote o tu casa?</h2>
+        <p class="tcp-cta__text">
+          Completá el formulario de contacto y un asesor de SEOSEP se comunicará con vos
+          para contarte todos los detalles, requisitos y opciones de financiación disponibles.
+        </p>
+        <a href="#" onclick="abrirModalContacto('Tu Casa Propia', 'ph-house-line'); return false;" class="tcp-cta__btn">
+          <i class="ph ph-paper-plane-tilt"></i>
+          Quiero inscribirme
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== MODAL CONTACTO ===== -->
+  <div class="modal-contacto" id="modalContacto" style="display:none !important">
+    <div class="modal-contacto__box">
+      <div class="modal-contacto__header">
+        <div class="modal-contacto__header-left">
+          <div class="modal-contacto__header-icon">
+            <i class="ph ph-chat-circle-text" id="mcHeaderIcon"></i>
+          </div>
+          <div class="modal-contacto__header-text">
+            <span class="modal-contacto__pretitle">SEOSEP — Sindicato empleados OSEP</span>
+            <h3 class="modal-contacto__title">Hacenos tu consulta</h3>
+          </div>
+        </div>
+        <button class="modal-contacto__close" onclick="cerrarModalContacto()">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <div class="modal-contacto__body">
+        <form class="modal-contacto__form" id="formContacto" onsubmit="enviarContacto(event)">
+          <div class="modal-contacto__row">
+            <div class="modal-contacto__field">
+              <label>Nombre y apellido *</label>
+              <input type="text" id="mc-nombre" name="mc_nombre" placeholder="García, Juan" required />
+            </div>
+            <div class="modal-contacto__field">
+              <label>Teléfono</label>
+              <input type="tel" id="mc-telefono" name="mc_telefono" placeholder="2615-000000" />
+            </div>
+          </div>
+          <div class="modal-contacto__field">
+            <label>Correo electrónico *</label>
+            <input type="email" id="mc-email" name="mc_email" placeholder="tunombre@correo.com" required />
+          </div>
+          <div class="modal-contacto__field">
+            <span class="modal-contacto__asunto-badge" id="mcAsuntoBadge" style="display:none">
+              <i class="ph ph-tag"></i>
+              <span id="mcAsuntoBadgeTexto"></span>
+            </span>
+            <label>Asunto *</label>
+            <input type="text" id="mc-asunto" name="mc_asunto" placeholder="Tema de tu consulta" required />
+          </div>
+          <div class="modal-contacto__field">
+            <label>Tu consulta *</label>
+            <textarea id="mc-mensaje" name="mc_mensaje" placeholder="Contanos brevemente en qué podemos ayudarte..." required></textarea>
+          </div>
+          <div class="modal-contacto__footer">
+            <button type="submit" class="modal-contacto__submit" id="mcBtnEnviar">
+              <i class="ph ph-paper-plane-tilt"></i>
+              Enviar consulta
+            </button>
+            <p class="modal-contacto__note">
+              <i class="ph ph-lock"></i>
+              Tu información es confidencial y solo será usada para responder tu consulta.
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MODAL ÉXITO CONTACTO ===== -->
+  <div class="modal-contacto-exito" id="modalContactoExito" style="display:none !important">
+    <div class="modal-contacto-exito__box">
+      <div class="modal-contacto-exito__icon">
+        <i class="ph ph-check-circle"></i>
+      </div>
+      <h3 class="modal-contacto-exito__title">¡Consulta enviada!</h3>
+      <p class="modal-contacto-exito__text">
+        Recibimos tu consulta y te responderemos a la brevedad a tu correo electrónico o por teléfono.
+      </p>
+      <button class="modal-contacto-exito__btn" onclick="cerrarModalContactoExito()">
+        <i class="ph ph-check"></i>
+        Cerrar
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="footer__main">
+      <div class="footer__brand">
+        <a href="../index.html" class="footer__logo">
+          <img src="../imagenes/logoindex.png" alt="SEOSEP" class="footer__logo-img" />
+        </a>
+        <p class="footer__description">
+          Sindicato de empleados de la Obra Social de Empleados Públicos de Mendoza.
+          Defendemos tus derechos, todos los días.
+        </p>
+        <div class="footer__social">
+          <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Servicios</h4>
+        <ul class="footer__list">
+          <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
+          <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
+          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Institución</h4>
+        <ul class="footer__list">
+          <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
+          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4 class="footer__col-title">Contacto</h4>
+        <ul class="footer__list">
+          <li><a href="tel:02610000000" class="footer__list-link"><i class="ph ph-phone"></i>0261 XXX-XXXX</a></li>
+          <li><a href="mailto:contacto@seosep.org.ar" class="footer__list-link"><i class="ph ph-envelope"></i>contacto@seosep.org.ar</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__bottom-inner">
+        <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    // -------------------------------------------------------
+    // DATOS DE LOTES
+    // -------------------------------------------------------
+    const lotesData = {
+      lote1: {
+        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        estado: 'disponible',
+        titulo: 'Lote 350 m² — Solares de Gabrielli',
+        ubicacion: 'Luján de Cuyo, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '350 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+          { icon: 'ph-road-horizon', label: 'Calle pavimentada' },
+        ],
+        descripcion: 'Lote ubicado en el barrio Solares de Gabrielli, Luján de Cuyo. Zona residencial tranquila con excelente acceso vial. El lote cuenta con 350 m² totales, frente de 14 m y fondo de 25 m, ideal para construir una vivienda de hasta 150 m² con jardín. Servicios de agua y electricidad en la parcela. A 10 minutos del centro de Luján de Cuyo y a 25 minutos de Ciudad de Mendoza.'
+      },
+      lote2: {
+        img: 'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=900&q=80',
+        estado: 'disponible',
+        titulo: 'Lote 420 m² — Barrio El Vergel',
+        ubicacion: 'Maipú, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '420 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+          { icon: 'ph-waves', label: 'Red cloacal' },
+        ],
+        descripcion: 'Excelente lote en el barrio El Vergel, Maipú. 420 m² con frente de 15 m. Barrio consolidado con todos los servicios urbanos incluyendo red cloacal. Rodeado de arboleda y con espacios verdes públicos cercanos. Ideal para construcción con Steel Frame. A 15 minutos del acceso a Ciudad de Mendoza por Ruta 60.'
+      },
+      lote3: {
+        img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900&q=80',
+        estado: 'reservado',
+        titulo: 'Lote 300 m² — Los Aromos',
+        ubicacion: 'Las Heras, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '300 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+        ],
+        descripcion: 'Lote de 300 m² en barrio Los Aromos, Las Heras. Actualmente RESERVADO — podés anotarte en lista de espera. Zona en crecimiento con acceso a todos los servicios básicos. Excelente conectividad con el centro mendocino a través de Acceso Norte.'
+      },
+      lote4: {
+        img: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&q=80',
+        estado: 'disponible',
+        titulo: 'Lote 500 m² — Villa Nueva',
+        ubicacion: 'Godoy Cruz, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '500 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+          { icon: 'ph-waves', label: 'Red cloacal' },
+          { icon: 'ph-fire', label: 'Gas natural' },
+        ],
+        descripcion: 'El lote más completo de la oferta: 500 m² con todos los servicios urbanos en Godoy Cruz. Gas natural, cloaca, agua y electricidad disponibles en la parcela. Frente de 20 m, excelente para proyectar una casa grande o un dúplex. Zona residencial consolidada a minutos del centro de Godoy Cruz.'
+      },
+      lote5: {
+        img: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=900&q=80',
+        estado: 'disponible',
+        titulo: 'Lote 380 m² — San Martín Norte',
+        ubicacion: 'Guaymallén, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '380 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+        ],
+        descripcion: 'Lote de 380 m² en sector San Martín Norte, Guaymallén. Ubicación estratégica con acceso rápido a rutas provinciales. Excelente para construcción de vivienda familiar. Barrio tranquilo con servicios de agua y electricidad.'
+      },
+      lote6: {
+        img: 'https://images.unsplash.com/photo-1416331108676-a22ccb276e35?w=900&q=80',
+        estado: 'disponible',
+        titulo: 'Lote 450 m² — Los Olivos',
+        ubicacion: 'Rivadavia, Mendoza',
+        specs: [
+          { icon: 'ph-ruler', label: '450 m²' },
+          { icon: 'ph-drop', label: 'Agua corriente' },
+          { icon: 'ph-lightning', label: 'Energía eléctrica' },
+          { icon: 'ph-waves', label: 'Red cloacal' },
+        ],
+        descripcion: 'Amplio lote de 450 m² en barrio Los Olivos, Rivadavia. Zona vitivinícola con paisaje inmejorable y ambiente tranquilo. Con red cloacal disponible. Ideal para quien busca alejarse del ruido urbano sin perder acceso a los servicios. A 40 minutos de Ciudad de Mendoza.'
+      },
+    };
+
+    // -------------------------------------------------------
+    // DATOS DE CASAS
+    // -------------------------------------------------------
+    const casasData = {
+      casa1: {
+        tag: 'Modelo A — Starter',
+        titulo: 'Vivienda 60 m² — 2 ambientes',
+        precio: 'Desde u$s 32.000',
+        financiacion: 'Cuotas indexadas al salario del afiliado SEOSEP',
+        fotos: [
+          'https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=900&q=80',
+          'https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=900&q=80',
+          'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=80',
+        ],
+        ficha: [
+          { label: 'Sistema', value: 'Steel Frame', icon: 'ph-wrench' },
+          { label: 'Superficie', value: '60 m²', icon: 'ph-ruler' },
+          { label: 'Dormitorios', value: '1 dormitorio', icon: 'ph-bed' },
+          { label: 'Baños', value: '1 baño completo', icon: 'ph-bathtub' },
+          { label: 'Plazo obra', value: '90 días', icon: 'ph-clock' },
+          { label: 'Estructura', value: 'Acero galvanizado', icon: 'ph-intersect' },
+          { label: 'Revestimiento', value: 'Placa de yeso', icon: 'ph-squares-four' },
+          { label: 'Aislación', value: 'Lana de vidrio', icon: 'ph-thermometer' },
+        ],
+        incluye: [
+          'Aberturas de aluminio',
+          'Pisos cerámicos',
+          'Inst. eléctrica completa',
+          'Inst. sanitaria completa',
+          'Baño con grifería',
+          'Cocina integrada',
+          'Cubierta metálica',
+          'Pintura interior',
+        ]
+      },
+      casa2: {
+        tag: 'Modelo B — Familiar',
+        titulo: 'Vivienda 80 m² — 3 ambientes',
+        precio: 'Desde u$s 48.000',
+        financiacion: 'Cuotas indexadas al salario del afiliado SEOSEP',
+        fotos: [
+          'https://images.unsplash.com/photo-1598228723793-52759bba239c?w=900&q=80',
+          'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?w=900&q=80',
+          'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=80',
+        ],
+        ficha: [
+          { label: 'Sistema', value: 'Steel Frame', icon: 'ph-wrench' },
+          { label: 'Superficie', value: '80 m²', icon: 'ph-ruler' },
+          { label: 'Dormitorios', value: '2 dormitorios', icon: 'ph-bed' },
+          { label: 'Baños', value: '1 baño completo', icon: 'ph-bathtub' },
+          { label: 'Plazo obra', value: '100 días', icon: 'ph-clock' },
+          { label: 'Estructura', value: 'Acero galvanizado', icon: 'ph-intersect' },
+          { label: 'Revestimiento', value: 'Placa de yeso', icon: 'ph-squares-four' },
+          { label: 'Aislación', value: 'Lana de vidrio', icon: 'ph-thermometer' },
+        ],
+        incluye: [
+          'Aberturas de aluminio',
+          'Pisos SPC (flotante)',
+          'Inst. eléctrica completa',
+          'Inst. sanitaria completa',
+          'Baño con grifería',
+          'Cocina con muebles bajos',
+          'Cubierta metálica',
+          'Garaje para 1 auto',
+        ]
+      },
+      casa3: {
+        tag: 'Modelo C — Premium',
+        titulo: 'Vivienda 100 m² — 4 ambientes',
+        precio: 'Desde u$s 65.000',
+        financiacion: 'Cuotas indexadas al salario del afiliado SEOSEP',
+        fotos: [
+          'https://images.unsplash.com/photo-1523217582562-09d0def993a6?w=900&q=80',
+          'https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=900&q=80',
+          'https://images.unsplash.com/photo-1484154218962-a197022b5858?w=900&q=80',
+        ],
+        ficha: [
+          { label: 'Sistema', value: 'Steel Frame', icon: 'ph-wrench' },
+          { label: 'Superficie', value: '100 m²', icon: 'ph-ruler' },
+          { label: 'Dormitorios', value: '3 dormitorios', icon: 'ph-bed' },
+          { label: 'Baños', value: '2 baños completos', icon: 'ph-bathtub' },
+          { label: 'Plazo obra', value: '120 días', icon: 'ph-clock' },
+          { label: 'Estructura', value: 'Acero galvanizado', icon: 'ph-intersect' },
+          { label: 'Revestimiento', value: 'Placa de yeso / exterior OSB', icon: 'ph-squares-four' },
+          { label: 'Aislación', value: 'Lana de vidrio + barrera vapor', icon: 'ph-thermometer' },
+        ],
+        incluye: [
+          'Aberturas aluminio premium',
+          'Pisos SPC en living/dorm.',
+          'Inst. eléctrica completa',
+          'Inst. sanitaria completa',
+          '2 baños con grifería',
+          'Cocina con isla',
+          'Cubierta metálica',
+          'Garaje doble',
+        ]
+      },
+    };
+
+    // -------------------------------------------------------
+    // MODAL LOTES
+    // -------------------------------------------------------
+    function abrirModalLote(id) {
+      const d = lotesData[id];
+      if (!d) return;
+
+      document.getElementById('modalLoteImg').src = d.img;
+      document.getElementById('modalLoteImg').alt = d.titulo;
+      document.getElementById('modalLoteTitulo').textContent = d.titulo;
+      document.getElementById('modalLoteUbicacion').textContent = d.ubicacion;
+
+      const badge = document.getElementById('modalLoteBadge');
+      badge.textContent = d.estado === 'disponible' ? 'Disponible' : 'Reservado';
+      badge.className = `modal-lote__badge modal-lote__badge--${d.estado}`;
+
+      const specsEl = document.getElementById('modalLoteSpecs');
+      specsEl.innerHTML = d.specs.map(s =>
+        `<div class="modal-lote__spec">
+          <div class="modal-lote__spec-label">${s.label.split(' ')[0] === 'Red' ? s.label : ''}</div>
+          <div class="modal-lote__spec-value"><i class="ph ${s.icon}"></i>${s.label}</div>
+        </div>`
+      ).join('');
+
+      document.getElementById('modalLoteDescripcion').textContent = d.descripcion;
+      document.getElementById('modalLote').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModalLote() {
+      document.getElementById('modalLote').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalLote').addEventListener('click', function(e) {
+      if (e.target === this) cerrarModalLote();
+    });
+
+    // -------------------------------------------------------
+    // MODAL CASAS
+    // -------------------------------------------------------
+    let modalGalleryIndex = 0;
+    let modalGalleryFotos = [];
+
+    function abrirModalCasa(id, fotoIndex = 0) {
+      const d = casasData[id];
+      if (!d) return;
+
+      modalGalleryFotos = d.fotos;
+      modalGalleryIndex = fotoIndex;
+
+      // Slides
+      const slidesEl = document.getElementById('modalCasaSlides');
+      slidesEl.innerHTML = d.fotos.map(f =>
+        `<div class="modal-casa__gallery-slide"><img src="${f}" alt="${d.titulo}" loading="lazy" /></div>`
+      ).join('');
+      actualizarGaleriaModal();
+
+      document.getElementById('modalCasaTag').textContent = d.tag;
+      document.getElementById('modalCasaTitulo').textContent = d.titulo;
+      document.getElementById('modalCasaPrecio').innerHTML = `${d.precio} <span>/ precio orientativo</span>`;
+      document.getElementById('modalCasaFinanciacion').textContent = d.financiacion;
+
+      const fichaEl = document.getElementById('modalCasaFicha');
+      fichaEl.innerHTML = d.ficha.map(f =>
+        `<div class="modal-casa__ficha-item">
+          <div class="modal-casa__ficha-item-label">${f.label}</div>
+          <div class="modal-casa__ficha-item-value"><i class="ph ${f.icon}"></i>${f.value}</div>
+        </div>`
+      ).join('');
+
+      const incluyeEl = document.getElementById('modalCasaIncluye');
+      incluyeEl.innerHTML = d.incluye.map(i =>
+        `<div class="modal-casa__includes-item"><i class="ph ph-check-circle"></i>${i}</div>`
+      ).join('');
+
+      document.getElementById('modalCasa').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function actualizarGaleriaModal() {
+      const slides = document.getElementById('modalCasaSlides');
+      slides.style.transform = `translateX(-${modalGalleryIndex * 100}%)`;
+      document.getElementById('modalGalleryCounter').textContent =
+        `${modalGalleryIndex + 1} / ${modalGalleryFotos.length}`;
+    }
+
+    document.getElementById('modalGalleryPrev').addEventListener('click', () => {
+      modalGalleryIndex = (modalGalleryIndex - 1 + modalGalleryFotos.length) % modalGalleryFotos.length;
+      actualizarGaleriaModal();
+    });
+
+    document.getElementById('modalGalleryNext').addEventListener('click', () => {
+      modalGalleryIndex = (modalGalleryIndex + 1) % modalGalleryFotos.length;
+      actualizarGaleriaModal();
+    });
+
+    function cerrarModalCasa() {
+      document.getElementById('modalCasa').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('modalCasa').addEventListener('click', function(e) {
+      if (e.target === this) cerrarModalCasa();
+    });
+
+    // Cerrar con ESC
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { cerrarModalLote(); cerrarModalCasa(); }
+    });
+
+    // -------------------------------------------------------
+    // CARRUSEL DE CARDS DE CASAS
+    // -------------------------------------------------------
+    document.querySelectorAll('.casa-card__carousel').forEach(carousel => {
+      const slides = carousel.querySelector('.casa-card__slides');
+      const dots = carousel.querySelectorAll('.casa-card__dot');
+      let current = 0;
+      const total = carousel.querySelectorAll('.casa-card__slide').length;
+
+      function goTo(n) {
+        current = (n + total) % total;
+        slides.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === current));
+      }
+
+      carousel.querySelector('.casa-card__carousel-btn--prev').addEventListener('click', e => {
+        e.stopPropagation();
+        goTo(current - 1);
+      });
+      carousel.querySelector('.casa-card__carousel-btn--next').addEventListener('click', e => {
+        e.stopPropagation();
+        goTo(current + 1);
+      });
+      dots.forEach((dot, i) => dot.addEventListener('click', e => {
+        e.stopPropagation();
+        goTo(i);
+      }));
+    });
+
+    // -------------------------------------------------------
+    // NAVBAR MOBILE
+    // -------------------------------------------------------
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('mobileMenu');
+    toggle.addEventListener('click', () => menu.classList.toggle('open'));
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.classList.remove('open')));
+  </script>
+
+  <!-- EmailJS -->
+  <script>
+    (function () {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+      s.onload = function () {
+        try { emailjs.init('YOUR_PUBLIC_KEY'); } catch (e) {}
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+
+  <!-- Modal contacto -->
+  <script>
+    // Asegurar modales de contacto cerrados al cargar
+    document.addEventListener('DOMContentLoaded', function () {
+      ['modalContacto', 'modalContactoExito'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+    });
+
+    // Cerrar con ESC y click fuera
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { cerrarModalContacto(); cerrarModalContactoExito(); }
+    });
+    document.addEventListener('click', function (e) {
+      var mc = document.getElementById('modalContacto');
+      var me = document.getElementById('modalContactoExito');
+      if (mc && e.target === mc) cerrarModalContacto();
+      if (me && e.target === me) cerrarModalContactoExito();
+    });
+
+    function abrirModalContacto(asunto, icono) {
+      var modal = document.getElementById('modalContacto');
+      if (!modal) return;
+
+      // Pre-cargar asunto
+      var asuntoInput = document.getElementById('mc-asunto');
+      if (asuntoInput && asunto) asuntoInput.value = asunto;
+
+      // Badge
+      var badge = document.getElementById('mcAsuntoBadge');
+      var badgeTexto = document.getElementById('mcAsuntoBadgeTexto');
+      if (badge && badgeTexto && asunto) {
+        badgeTexto.textContent = asunto;
+        badge.style.display = 'inline-flex';
+      }
+
+      // Ícono
+      var headerIcon = document.getElementById('mcHeaderIcon');
+      if (headerIcon && icono) headerIcon.className = 'ph ' + icono;
+
+      modal.style.removeProperty('display');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function cerrarModalContacto() {
+      var modal = document.getElementById('modalContacto');
+      if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function cerrarModalContactoExito() {
+      var modal = document.getElementById('modalContactoExito');
+      if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
+      document.body.style.overflow = '';
+    }
+
+    function enviarContacto(e) {
+      e.preventDefault();
+      var btn = document.getElementById('mcBtnEnviar');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
+
+      var nombre   = document.getElementById('mc-nombre').value;
+      var email    = document.getElementById('mc-email').value;
+      var telefono = document.getElementById('mc-telefono').value;
+      var asunto   = document.getElementById('mc-asunto').value;
+      var mensaje  = document.getElementById('mc-mensaje').value;
+
+      var emailJSDisponible = typeof emailjs !== 'undefined';
+
+      if (emailJSDisponible) {
+        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ADMIN', {
+          to_email   : 'seosep.gremio@gmail.com',
+          from_name  : nombre,
+          from_email : email,
+          mensaje    : 'Asunto: ' + asunto + '\nTeléfono: ' + telefono + '\n\n' + mensaje,
+        })
+        .then(function () { mostrarExitoContacto(); })
+        .catch(function () { usarFallbackMailto(nombre, email, asunto, mensaje); });
+      } else {
+        usarFallbackMailto(nombre, email, asunto, mensaje);
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
+    }
+
+    function usarFallbackMailto(nombre, email, asunto, mensaje) {
+      var subject = encodeURIComponent('SEOSEP — ' + asunto + ' — ' + nombre);
+      var body    = encodeURIComponent('Nombre: ' + nombre + '\nEmail: ' + email + '\n\n' + mensaje);
+      window.open('mailto:seosep.gremio@gmail.com?subject=' + subject + '&body=' + body);
+      mostrarExitoContacto();
+    }
+
+    function mostrarExitoContacto() {
+      cerrarModalContacto();
+      var exito = document.getElementById('modalContactoExito');
+      if (exito) {
+        exito.style.removeProperty('display');
+        exito.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+      var form = document.getElementById('formContacto');
+      if (form) form.reset();
+      var badge = document.getElementById('mcAsuntoBadge');
+      if (badge) badge.style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

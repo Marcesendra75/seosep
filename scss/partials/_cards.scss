@@ -61,24 +61,22 @@
 
   &__img-wrap {
     position: relative;
-    overflow: hidden;
+    overflow: visible;
     height: $card-img-height;
     flex-shrink: 0;
 
     img {
       @include card-img;
       transition: transform 0.4s ease;
+      overflow: hidden;
+      border-radius: $border-radius $border-radius 0 0;
     }
 
     &::after {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        to bottom,
-        transparent 40%,
-        rgba($primary, 0.35) 100%
-      );
+      background: transparent;
     }
   }
 
