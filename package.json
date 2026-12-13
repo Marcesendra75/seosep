@@ -1,0 +1,17 @@
+{
+  "name": "seosep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sitio web de SEOSEP: HTML, SASS y JavaScript sin frameworks.",
+  "scripts": {
+    "dev": "concurrently -k -n sass,web -c magenta,green \"npm run sass\" \"npm run web\"",
+    "sass": "sass --watch scss/main.scss:css/main.css",
+    "web": "vite --open",
+    "css": "sass scss/main.scss css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "sass": "^1.108.2",
+    "vite": "^8.4.1"
+  }
+}
