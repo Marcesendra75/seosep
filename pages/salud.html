@@ -31,11 +31,17 @@
       <a href="#" onclick="abrirModalContacto('Consulta Salud y Bienestar', 'ph-heartbeat'); return false;" class="navbar__cta">
         <i class="ph ph-phone"></i>Contactanos
       </a>
+      <a href="../credencial.html" class="navbar__cred" aria-label="Mi credencial">
+        <i class="ph ph-identification-card"></i>
+        <span>Mi credencial</span>
+      </a>
+
       <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../credencial.html" class="navbar__mobile-cred"><i class="ph ph-identification-card"></i> Mi credencial</a>
       <a href="../index.html">Inicio</a>
       <a href="../index.html#servicios">Servicios</a>
       <a href="../index.html#nosotros">Nosotros</a>
@@ -304,6 +310,8 @@
   </footer>
 
   <script src="../js/modal-contacto.js"></script>
+
+  <script src="../js/acceso-panel.js"></script>
 
 </body>
 </html>

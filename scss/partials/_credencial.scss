@@ -1,0 +1,613 @@
+// ============================================================
+// _credencial.scss — SEOSEP
+// Credencial digital (credencial.html) y validación (validar.html)
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+$verde: #1E8449;
+$verde-pale: #E8F6EE;
+$rojo: #B03A2E;
+$rojo-pale: #FDECEA;
+
+.cred-body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg-light;
+  font-family: $font-sans;
+  color: $text-dark;
+
+  [hidden] { display: none !important; }
+}
+
+.cred-spin { display: inline-block; animation: cred-girar 0.8s linear infinite; }
+@keyframes cred-girar { to { transform: rotate(360deg); } }
+
+// --- Cabecera simple ---
+.cred-top {
+  background: $color-white;
+  border-bottom: 1px solid $border-color;
+  padding: 0.75rem $spacing-md;
+  @include flex-between;
+  gap: $spacing-md;
+
+  &__logo { height: 34px; width: auto; display: block; }
+
+  &__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-muted;
+    text-decoration: none;
+    &:hover { color: $primary; }
+  }
+
+  &__etiqueta {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $text-muted;
+  }
+}
+
+.cred-main {
+  flex: 1;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+  padding: $spacing-lg $spacing-md $spacing-2xl;
+  @include flex-column;
+  gap: $spacing-md;
+}
+
+.cred-footer {
+  text-align: center;
+  padding: $spacing-md;
+  font-size: 0.78rem;
+  color: $text-muted;
+
+  .footer__copy { color: $text-muted; font-size: 0.78rem; }
+}
+
+// --- Botones ---
+.cred-btn {
+  @include btn-base;
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem 1.25rem;
+  font-family: $font-sans;
+  font-size: $font-size-base;
+
+  i { font-size: 20px; }
+  &:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  &--primary {
+    background: $primary;
+    color: $color-white;
+    border-color: $primary;
+    &:hover:not(:disabled) { background: $primary-mid; border-color: $primary-mid; }
+  }
+
+  &--ghost {
+    background: $color-white;
+    color: $primary;
+    border-color: $border-color;
+    &:hover:not(:disabled) { border-color: $primary; }
+  }
+}
+
+// --- Formulario ---
+.cred-card-form {
+  background: $color-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl $spacing-lg;
+  @include flex-column;
+  gap: $spacing-md;
+  box-shadow: $shadow-sm;
+
+  &__icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: $primary-pale;
+    @include flex-center;
+    align-self: center;
+    i { font-size: 30px; color: $primary; }
+  }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $primary;
+    text-align: center;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $text-medium;
+    text-align: center;
+    line-height: 1.6;
+  }
+}
+
+.cred-form {
+  @include flex-column;
+  gap: $spacing-md;
+  margin-top: $spacing-sm;
+}
+
+.cred-field {
+  @include flex-column;
+  gap: 6px;
+
+  label { font-size: $font-size-sm; font-weight: $font-weight-medium; }
+
+  input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-family: $font-sans;
+    font-size: 1.05rem; // >=16px evita el zoom automático en iPhone
+    color: $text-dark;
+    background: $color-white;
+    outline: none;
+    transition: $transition-fast;
+
+    &:focus { border-color: $primary; box-shadow: 0 0 0 3px rgba($primary, 0.12); }
+  }
+}
+
+.cred-check {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-size: $font-size-sm;
+  color: $text-medium;
+  cursor: pointer;
+
+  input { width: 18px; height: 18px; accent-color: $primary; }
+}
+
+.cred-msg {
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  padding: 0.75rem 0.9rem;
+  border-radius: $border-radius-sm;
+  background: $rojo-pale;
+  color: $rojo;
+}
+
+.cred-ayuda {
+  font-size: 0.8rem;
+  color: $text-muted;
+  text-align: center;
+  line-height: 1.6;
+
+  a { color: $primary; font-weight: $font-weight-medium; }
+}
+
+// --- Tarjeta de credencial ---
+.cred-tarjeta {
+  position: relative;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  background: linear-gradient(160deg, $color-violet-dark 0%, $color-violet 100%);
+  color: $color-white;
+  box-shadow: $shadow-lg;
+
+  &__head {
+    background: $color-white;
+    padding: 0.9rem 1.1rem;
+    @include flex-between;
+    gap: $spacing-sm;
+  }
+
+  &__logo { height: 30px; width: auto; }
+
+  &__tipo {
+    font-size: 0.68rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: $primary;
+    text-align: right;
+    line-height: 1.3;
+    max-width: 120px;
+  }
+
+  &__body {
+    padding: 1.1rem 1.25rem 1.35rem;
+    @include flex-column;
+    gap: 0.35rem;
+  }
+
+  &__estado {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    background: $verde-pale;
+    color: $verde;
+    font-size: 0.78rem;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+
+    i { font-size: 16px; }
+  }
+
+  &__apellido {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.15;
+    text-transform: uppercase;
+    word-break: break-word;
+  }
+
+  &__nombre {
+    font-size: 1.1rem;
+    font-weight: $font-weight-medium;
+    color: $color-violet-light;
+  }
+
+  &__datos, &__tiempos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-sm;
+    margin-top: 0.6rem;
+
+    dt {
+      font-size: 0.68rem;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: $color-violet-light;
+    }
+
+    dd {
+      font-size: 1.15rem;
+      font-weight: $font-weight-bold;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  &__tiempos dd { font-size: 0.95rem; }
+
+  &__qr {
+    align-self: center;
+    width: 220px;
+    max-width: 100%;
+    margin-top: $spacing-md;
+    padding: 12px;
+    background: $color-white;
+    border-radius: $border-radius;
+
+    svg { display: block; width: 100%; height: auto; }
+  }
+
+  &__vencida {
+    position: absolute;
+    inset: 0;
+    background: rgba($color-black, 0.82);
+    @include flex-column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+
+    i { font-size: 48px; color: #F5B7B1; }
+    strong { font-size: $font-size-xl; }
+    span { color: $color-violet-light; }
+  }
+
+  &--vencida { filter: grayscale(0.6); }
+}
+
+.cred-countdown {
+  @include flex-center;
+  gap: 6px;
+  padding: 0.7rem;
+  border-radius: $border-radius;
+  background: $color-white;
+  border: 1px solid $border-color;
+  font-size: $font-size-base;
+  color: $text-medium;
+
+  i { font-size: 20px; color: $primary; }
+  strong { font-variant-numeric: tabular-nums; color: $primary; font-size: 1.15rem; }
+
+  &--poco { border-color: #F5D9A0; background: #FEF5E7; strong, i { color: #9A6400; } }
+  &--vencida { border-color: #F5B7B1; background: $rojo-pale; color: $rojo; i { color: $rojo; } }
+}
+
+.cred-instruccion {
+  font-size: $font-size-sm;
+  color: $text-muted;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.cred-acciones {
+  @include flex-column;
+  gap: $spacing-sm;
+}
+
+// --- Página de validación (comercio) ---
+.val-estado {
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl $spacing-lg;
+  text-align: center;
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-sm;
+  border: 2px solid transparent;
+
+  &__icono i { font-size: 84px; display: block; }
+  &__titulo { font-size: 1.75rem; font-weight: 800; line-height: 1.2; }
+  &__texto { font-size: $font-size-base; line-height: 1.5; }
+
+  &--cargando {
+    background: $color-white;
+    border-color: $border-color;
+    color: $text-medium;
+    .val-estado__icono i { color: $primary; font-size: 56px; }
+  }
+
+  &--ok {
+    background: $verde-pale;
+    border-color: #B7E1C8;
+    color: #145A32;
+    .val-estado__icono i { color: $verde; }
+  }
+
+  &--error {
+    background: $rojo-pale;
+    border-color: #F5B7B1;
+    color: #78281F;
+    .val-estado__icono i { color: $rojo; }
+  }
+}
+
+.val-datos {
+  background: $color-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+
+  &__apellido { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; line-height: 1.2; word-break: break-word; }
+  &__nombre { font-size: 1.1rem; color: $text-medium; margin-bottom: $spacing-md; }
+
+  &__lista {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-md;
+    padding-top: $spacing-md;
+    border-top: 1px solid $border-color;
+
+    dt {
+      font-size: 0.72rem;
+      font-weight: $font-weight-semibold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: $text-muted;
+    }
+
+    dd { font-size: 1.1rem; font-weight: $font-weight-bold; font-variant-numeric: tabular-nums; }
+  }
+}
+
+.val-consulta {
+  font-size: 0.8rem;
+  color: $text-muted;
+  text-align: center;
+}
+
+.val-aviso {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border-radius: $border-radius;
+  background: $primary-pale;
+  color: $primary;
+  font-size: $font-size-sm;
+  line-height: 1.5;
+
+  i { font-size: 22px; flex-shrink: 0; }
+}
+
+// ============================================================
+// Sección "Tu credencial digital" (index) y aviso en convenios
+// ============================================================
+.cred-promo {
+  @include section-padding;
+  background: $bg-light;
+
+  &__inner {
+    @include container;
+    display: grid;
+    gap: $spacing-2xl;
+    align-items: center;
+
+    @include respond-to(lg) { grid-template-columns: 1.2fr 1fr; }
+  }
+
+  &__content {
+    @include flex-column;
+    gap: $spacing-md;
+  }
+
+  &__pretitle {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $accent;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__title { @include section-title; }
+
+  &__text {
+    font-size: $font-size-lg;
+    color: $text-medium;
+    line-height: 1.7;
+  }
+
+  &__pasos {
+    @include flex-column;
+    gap: $spacing-md;
+    margin-block: $spacing-sm;
+
+    li {
+      display: flex;
+      align-items: flex-start;
+      gap: $spacing-md;
+    }
+
+    i {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: $border-radius;
+      background: $primary-pale;
+      color: $primary;
+      font-size: 22px;
+      @include flex-center;
+    }
+
+    span {
+      @include flex-column;
+      font-size: $font-size-sm;
+      color: $text-muted;
+      line-height: 1.5;
+      padding-top: 2px;
+    }
+
+    strong {
+      font-size: $font-size-base;
+      color: $text-dark;
+    }
+  }
+
+  &__btn {
+    @include btn-primary;
+    align-self: flex-start;
+    padding: 0.85rem 1.75rem;
+    font-size: $font-size-base;
+
+    i { font-size: 20px; }
+
+    @include respond-below(sm) {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+
+  // Credencial ilustrativa
+  &__mock {
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    background: linear-gradient(160deg, $color-violet-dark 0%, $color-violet 100%);
+    box-shadow: $shadow-lg;
+    transform: rotate(-3deg);
+
+    @include respond-below(lg) { display: none; }
+
+    &-head {
+      background: $color-white;
+      padding: 0.8rem 1rem;
+
+      img { height: 26px; width: auto; display: block; }
+    }
+
+    &-body {
+      padding: 1.1rem 1.25rem 1.5rem;
+      @include flex-column;
+      gap: 0.6rem;
+    }
+
+    &-estado {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 100px;
+      background: $verde-pale;
+      color: $verde;
+      font-size: 0.7rem;
+      font-weight: $font-weight-bold;
+      text-transform: uppercase;
+    }
+
+    &-linea {
+      height: 10px;
+      width: 55%;
+      border-radius: 5px;
+      background: rgba($color-white, 0.35);
+
+      &--lg { height: 16px; width: 80%; background: rgba($color-white, 0.85); }
+    }
+
+    &-qr {
+      align-self: center;
+      margin-top: $spacing-sm;
+      width: 150px;
+      height: 150px;
+      border-radius: $border-radius;
+      background: $color-white;
+      @include flex-center;
+
+      i { font-size: 120px; color: $color-black; }
+    }
+  }
+}
+
+.cred-aviso {
+  background: $primary-pale;
+  border-bottom: 1px solid $border-color;
+
+  &__inner {
+    @include container;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-md;
+    padding-block: $spacing-lg;
+  }
+
+  &__icono {
+    font-size: 36px;
+    color: $primary;
+    flex-shrink: 0;
+  }
+
+  &__texto {
+    flex: 1 1 320px;
+    font-size: $font-size-sm;
+    color: $text-medium;
+    line-height: 1.6;
+
+    strong {
+      display: block;
+      font-size: $font-size-base;
+      color: $text-dark;
+    }
+  }
+
+  &__btn {
+    @include btn-primary;
+    padding: 0.7rem 1.4rem;
+
+    i { font-size: 18px; }
+  }
+}

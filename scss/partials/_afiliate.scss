@@ -13,6 +13,7 @@
   background: linear-gradient(135deg, #1a3a5c 0%, #1e4d7b 60%, #1a6fa8 100%);
   position: relative;
   overflow: visible;
+  overflow-x: clip; // recorta el círculo decorativo sin cortar nada en vertical
 
   // Decoración de fondo
   &::before {

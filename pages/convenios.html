@@ -31,11 +31,17 @@
       <a href="#" onclick="abrirModalContacto('Consulta Convenios', 'ph-tag'); return false;" class="navbar__cta">
         <i class="ph ph-phone"></i>Contactanos
       </a>
+      <a href="../credencial.html" class="navbar__cred" aria-label="Mi credencial">
+        <i class="ph ph-identification-card"></i>
+        <span>Mi credencial</span>
+      </a>
+
       <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
     </div>
     <nav class="navbar__mobile" id="mobileMenu">
+      <a href="../credencial.html" class="navbar__mobile-cred"><i class="ph ph-identification-card"></i> Mi credencial</a>
       <a href="../index.html">Inicio</a>
       <a href="../index.html#servicios">Servicios</a>
       <a href="../index.html#nosotros">Nosotros</a>
@@ -89,20 +95,34 @@
       </div>
     </section>
 
+    <!-- Aviso credencial -->
+    <div class="cred-aviso">
+      <div class="cred-aviso__inner">
+        <i class="ph ph-identification-card cred-aviso__icono"></i>
+        <p class="cred-aviso__texto">
+          <strong>Para usar los descuentos, mostrá tu credencial digital.</strong>
+          La generás desde el celular en segundos y el comercio la valida con el código QR.
+        </p>
+        <a href="../credencial.html" class="cred-aviso__btn">
+          <i class="ph ph-qr-code"></i> Generar mi credencial
+        </a>
+      </div>
+    </div>
+
     <!-- Categorías -->
     <section class="conv-categorias" id="categorias">
       <div class="conv-categorias__inner">
         <div class="conv-categorias__header">
           <span class="conv-categorias__pretitle">Descuentos por categoría</span>
           <h2 class="conv-categorias__title">¿En qué podés ahorrar?</h2>
-          <p class="conv-categorias__subtitle">Presentá tu carnet de afiliado SEOSEP en cualquiera de los comercios adheridos y accedé al descuento.</p>
+          <p class="conv-categorias__subtitle">Mostrá tu credencial digital de SEOSEP en cualquiera de los comercios adheridos y accedé al descuento.</p>
         </div>
         <div class="conv-categorias__grid">
 
           <div class="conv-card">
             <div class="conv-card__icon"><i class="ph ph-pill"></i></div>
             <h3 class="conv-card__title">Farmacias</h3>
-            <p class="conv-card__text">Descuentos en medicamentos de venta libre y de prescripción en farmacias adheridas de Mendoza. Presentá tu carnet de afiliado al momento de la compra.</p>
+            <p class="conv-card__text">Descuentos en medicamentos de venta libre y de prescripción en farmacias adheridas de Mendoza. Mostrá tu credencial digital al momento de la compra.</p>
             <div class="conv-card__empresas">
               <span class="conv-card__empresa">Farmacia del Pueblo</span>
               <span class="conv-card__empresa">Farmacity</span>
@@ -176,8 +196,8 @@
           </div>
           <div class="conv-paso">
             <div class="conv-paso__numero">2</div>
-            <h3 class="conv-paso__title">Presentá tu carnet</h3>
-            <p class="conv-paso__text">Al momento de la compra o contratación, presentá tu carnet de afiliado SEOSEP en el comercio adherido.</p>
+            <h3 class="conv-paso__title">Mostrá tu credencial</h3>
+            <p class="conv-paso__text">Generá tu credencial digital desde el celular y mostrala en el comercio adherido. La validan escaneando el código QR.</p>
           </div>
           <div class="conv-paso">
             <div class="conv-paso__numero">3</div>
@@ -348,6 +368,8 @@
   </footer>
 
   <script src="../js/modal-contacto.js"></script>
+
+  <script src="../js/acceso-panel.js"></script>
 
 </body>
 </html>

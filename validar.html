@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Validar credencial — SEOSEP</title>
+  <meta name="theme-color" content="#3B2082" />
+
+  <link rel="icon" type="image/png" href="imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="cred-body">
+
+  <header class="cred-top">
+    <a href="index.html" class="cred-top__logo-link" aria-label="Ir al inicio de SEOSEP">
+      <img src="imagenes/logoindex.png" alt="SEOSEP" class="cred-top__logo" />
+    </a>
+    <span class="cred-top__etiqueta">Validación de credencial</span>
+  </header>
+
+  <main class="cred-main">
+
+    <section class="val-estado val-estado--cargando" id="estado">
+      <div class="val-estado__icono" id="estadoIcono"><i class="ph ph-circle-notch cred-spin"></i></div>
+      <h1 class="val-estado__titulo" id="estadoTitulo">Verificando...</h1>
+      <p class="val-estado__texto" id="estadoTexto">Consultando el padrón de SEOSEP.</p>
+    </section>
+
+    <section class="val-datos" id="datos" hidden>
+      <p class="val-datos__apellido" id="vApellido"></p>
+      <p class="val-datos__nombre" id="vNombre"></p>
+      <dl class="val-datos__lista">
+        <div><dt>N° de socio</dt><dd id="vNro"></dd></div>
+        <div><dt>DNI</dt><dd id="vDni"></dd></div>
+        <div><dt>Emitida</dt><dd id="vEmitida"></dd></div>
+        <div><dt>Válida hasta</dt><dd id="vVence"></dd></div>
+      </dl>
+    </section>
+
+    <p class="val-consulta" id="consulta" hidden></p>
+
+    <div class="val-aviso" id="aviso" hidden>
+      <i class="ph ph-identification-badge"></i>
+      <span>Para confirmar que es la misma persona, pedí el DNI y comprobá que el nombre y los últimos números coincidan.</span>
+    </div>
+
+    <button type="button" class="cred-btn cred-btn--ghost" id="btnReverificar" hidden>
+      <i class="ph ph-arrow-clockwise"></i> Volver a verificar
+    </button>
+
+  </main>
+
+  <footer class="cred-footer">
+    <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/validar.js"></script>
+  <script src="js/acceso-panel.js"></script>
+</body>
+</html>

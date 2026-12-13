@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi credencial — SEOSEP</title>
+  <meta name="description" content="Generá tu credencial digital de afiliado a SEOSEP para acceder a los beneficios y convenios." />
+  <meta name="theme-color" content="#3B2082" />
+
+  <link rel="icon" type="image/png" href="imagenes/favicon.png" />
+  <link rel="apple-touch-icon" href="imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="cred-body">
+
+  <header class="cred-top">
+    <a href="index.html" class="cred-top__logo-link" aria-label="Ir al inicio de SEOSEP">
+      <img src="imagenes/logoindex.png" alt="SEOSEP" class="cred-top__logo" />
+    </a>
+    <a href="index.html" class="cred-top__volver">
+      <i class="ph ph-arrow-left"></i> Volver al sitio
+    </a>
+  </header>
+
+  <main class="cred-main">
+
+    <!-- ===== FORMULARIO ===== -->
+    <section class="cred-card-form" id="vistaForm">
+      <div class="cred-card-form__icon"><i class="ph ph-identification-card"></i></div>
+      <h1 class="cred-card-form__title">Mi credencial digital</h1>
+      <p class="cred-card-form__text">
+        Ingresá tus datos para generar tu credencial de afiliado.
+        Vale <strong>1 hora</strong>: generala cuando la vayas a usar en el comercio.
+      </p>
+
+      <form class="cred-form" id="formCredencial" novalidate>
+        <div class="cred-field">
+          <label for="credDni">DNI</label>
+          <input type="text" id="credDni" inputmode="numeric" autocomplete="off" placeholder="Sin puntos" required />
+        </div>
+        <div class="cred-field">
+          <label for="credApellido">Apellido</label>
+          <input type="text" id="credApellido" autocomplete="family-name" required />
+        </div>
+        <div class="cred-field">
+          <label for="credNombre">Nombre</label>
+          <input type="text" id="credNombre" autocomplete="given-name" required />
+        </div>
+
+        <label class="cred-check">
+          <input type="checkbox" id="credRecordar" />
+          <span>Recordar mis datos en este celular</span>
+        </label>
+
+        <p class="cred-msg" id="credError" role="alert" hidden></p>
+
+        <button type="submit" class="cred-btn cred-btn--primary" id="btnGenerar">
+          <i class="ph ph-qr-code"></i> Generar credencial
+        </button>
+      </form>
+
+      <p class="cred-ayuda">
+        ¿No podés generarla? Comunicate con el gremio:
+        <a href="mailto:seosep.gremio@gmail.com">seosep.gremio@gmail.com</a> ·
+        <a href="tel:2615981528">2615-981528</a>
+      </p>
+    </section>
+
+    <!-- ===== CREDENCIAL ===== -->
+    <section class="cred-resultado" id="vistaCredencial" hidden>
+
+      <article class="cred-tarjeta" id="tarjeta" aria-label="Credencial de afiliado">
+        <div class="cred-tarjeta__head">
+          <img src="imagenes/logoindex.png" alt="SEOSEP" class="cred-tarjeta__logo" />
+          <span class="cred-tarjeta__tipo">Credencial digital de afiliado</span>
+        </div>
+
+        <div class="cred-tarjeta__body">
+          <div class="cred-tarjeta__estado" id="tEstado">
+            <i class="ph-fill ph-check-circle"></i> <span>Afiliado activo</span>
+          </div>
+
+          <p class="cred-tarjeta__apellido" id="tApellido"></p>
+          <p class="cred-tarjeta__nombre" id="tNombre"></p>
+
+          <dl class="cred-tarjeta__datos">
+            <div><dt>DNI</dt><dd id="tDni"></dd></div>
+            <div><dt>N° de socio</dt><dd id="tNro"></dd></div>
+          </dl>
+
+          <div class="cred-tarjeta__qr" id="tQr" role="img" aria-label="Código QR para validar la credencial"></div>
+
+          <dl class="cred-tarjeta__tiempos">
+            <div><dt>Emitida</dt><dd id="tEmitida"></dd></div>
+            <div><dt>Válida hasta</dt><dd id="tVence"></dd></div>
+          </dl>
+        </div>
+
+        <div class="cred-tarjeta__vencida" id="tVencida" hidden>
+          <i class="ph ph-clock-countdown"></i>
+          <strong>Credencial vencida</strong>
+          <span>Generá una nueva</span>
+        </div>
+      </article>
+
+      <div class="cred-countdown" id="countdown">
+        <i class="ph ph-timer"></i> Vence en <strong id="countdownTiempo">60:00</strong>
+      </div>
+
+      <p class="cred-instruccion">
+        Mostrale esta pantalla al comercio. Van a escanear el código QR
+        para confirmar que tu afiliación está activa.
+      </p>
+
+      <div class="cred-acciones">
+        <button type="button" class="cred-btn cred-btn--primary" id="btnGuardar">
+          <i class="ph ph-download-simple"></i> Guardar imagen
+        </button>
+        <button type="button" class="cred-btn cred-btn--ghost" id="btnOtra">
+          <i class="ph ph-arrow-clockwise"></i> Generar una nueva
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="cred-footer">
+    <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/credencial.js"></script>
+  <script src="js/acceso-panel.js"></script>
+</body>
+</html>

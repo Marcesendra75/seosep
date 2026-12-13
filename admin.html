@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Panel del gremio — SEOSEP</title>
+
+  <link rel="icon" type="image/png" href="imagenes/favicon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body class="admin-body">
+
+  <!-- ===================== CARGANDO ===================== -->
+  <div class="admin-cargando" id="vistaCargando">
+    <i class="ph ph-circle-notch"></i>
+  </div>
+
+  <!-- ===================== LOGIN ===================== -->
+  <main class="admin-login" id="vistaLogin" hidden>
+    <div class="admin-login__card">
+      <img src="imagenes/logoindex.png" alt="SEOSEP" class="admin-login__logo" />
+      <h1 class="admin-login__title">Panel del gremio</h1>
+      <p class="admin-login__text">Ingresá con tu usuario para gestionar el padrón de afiliados.</p>
+
+      <form class="admin-form" id="formLogin" novalidate>
+        <div class="admin-field">
+          <label for="loginEmail">Correo electrónico</label>
+          <input type="email" id="loginEmail" autocomplete="username" required />
+        </div>
+        <div class="admin-field">
+          <label for="loginPass">Contraseña</label>
+          <input type="password" id="loginPass" autocomplete="current-password" required />
+        </div>
+        <p class="admin-msg admin-msg--error" id="loginError" hidden></p>
+        <button type="submit" class="admin-btn admin-btn--primary admin-btn--full" id="btnLogin">
+          <i class="ph ph-sign-in"></i> Ingresar
+        </button>
+      </form>
+
+      <a href="index.html" class="admin-login__volver">
+        <i class="ph ph-arrow-left"></i> Volver al sitio
+      </a>
+    </div>
+  </main>
+
+  <!-- ===================== PANEL ===================== -->
+  <div class="admin-app" id="vistaPanel" hidden>
+
+    <header class="admin-top">
+      <div class="admin-top__inner">
+        <div class="admin-top__brand">
+          <img src="imagenes/logoindex.png" alt="SEOSEP" class="admin-top__logo" />
+          <span class="admin-top__title">Panel del gremio</span>
+        </div>
+        <div class="admin-top__user">
+          <span class="admin-top__email" id="usuarioEmail"></span>
+          <span class="admin-badge" id="usuarioRol"></span>
+          <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="btnSalir">
+            <i class="ph ph-sign-out"></i> <span>Salir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-main">
+
+      <!-- Estadísticas -->
+      <section class="admin-stats" aria-label="Resumen">
+        <div class="admin-stat">
+          <span class="admin-stat__label">Afiliados activos</span>
+          <span class="admin-stat__value" id="statActivos">—</span>
+        </div>
+        <div class="admin-stat">
+          <span class="admin-stat__label">Dados de baja</span>
+          <span class="admin-stat__value" id="statInactivos">—</span>
+        </div>
+        <div class="admin-stat">
+          <span class="admin-stat__label">Credenciales hoy</span>
+          <span class="admin-stat__value" id="statHoy">—</span>
+        </div>
+        <div class="admin-stat">
+          <span class="admin-stat__label">Últimos 7 días</span>
+          <span class="admin-stat__value" id="stat7d">—</span>
+        </div>
+      </section>
+
+      <!-- Pestañas -->
+      <nav class="admin-tabs" role="tablist">
+        <button type="button" class="admin-tab active" data-tab="padron" role="tab">
+          <i class="ph ph-users"></i> Padrón
+        </button>
+        <button type="button" class="admin-tab" data-tab="importar" role="tab">
+          <i class="ph ph-file-arrow-up"></i> Importar Excel
+        </button>
+        <button type="button" class="admin-tab" data-tab="usuarios" role="tab" id="tabUsuarios" hidden>
+          <i class="ph ph-user-gear"></i> Usuarios del panel
+        </button>
+      </nav>
+
+      <!-- ===== PADRÓN ===== -->
+      <section class="admin-panel" id="tab-padron">
+        <div class="admin-toolbar">
+          <div class="admin-search">
+            <i class="ph ph-magnifying-glass"></i>
+            <input type="search" id="buscar" placeholder="Buscar por apellido, nombre, DNI o N° de socio" />
+          </div>
+          <select id="filtroEstado" class="admin-select" aria-label="Filtrar por estado">
+            <option value="todos">Todos</option>
+            <option value="activos">Activos</option>
+            <option value="inactivos">Dados de baja</option>
+          </select>
+          <button type="button" class="admin-btn admin-btn--primary" id="btnNuevo">
+            <i class="ph ph-user-plus"></i> Agregar afiliado
+          </button>
+        </div>
+
+        <p class="admin-count" id="contador"></p>
+
+        <div class="admin-table-wrap">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>N° socio</th>
+                <th>Apellido</th>
+                <th>Nombre</th>
+                <th>DNI</th>
+                <th>Estado</th>
+                <th class="admin-table__acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tablaAfiliados"></tbody>
+          </table>
+          <div class="admin-empty" id="padronVacio" hidden>
+            <i class="ph ph-users-three"></i>
+            <p id="padronVacioTexto">Todavía no hay afiliados cargados. Empezá importando el Excel del padrón.</p>
+          </div>
+        </div>
+
+        <div class="admin-pager" id="paginador" hidden>
+          <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="pagAnterior">
+            <i class="ph ph-caret-left"></i> Anterior
+          </button>
+          <span id="pagInfo"></span>
+          <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="pagSiguiente">
+            Siguiente <i class="ph ph-caret-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- ===== IMPORTAR ===== -->
+      <section class="admin-panel" id="tab-importar" hidden>
+        <div class="admin-card">
+          <h2 class="admin-card__title">Importar padrón desde Excel</h2>
+          <p class="admin-card__text">
+            El archivo tiene que tener una fila de títulos con las columnas <strong>DNI</strong>,
+            <strong>Apellido</strong> y <strong>Nombre</strong>. Si trae una columna con el
+            <strong>N° de socio</strong>, se usa ese número; si no, se genera automáticamente.
+            Los afiliados que ya están cargados no se duplican: se actualizan sus datos.
+          </p>
+
+          <label class="admin-drop" id="zonaArchivo">
+            <input type="file" id="inputExcel" accept=".xls,.xlsx,.csv" hidden />
+            <i class="ph ph-file-xls"></i>
+            <span class="admin-drop__text" id="zonaTexto">Tocá para elegir el archivo, o arrastralo acá</span>
+            <span class="admin-drop__hint">.xls, .xlsx o .csv</span>
+          </label>
+          <p class="admin-msg admin-msg--error" id="importError" hidden></p>
+        </div>
+
+        <div class="admin-card" id="importPreview" hidden>
+          <h2 class="admin-card__title">Revisá antes de importar</h2>
+          <div class="admin-chips" id="importResumen"></div>
+          <p class="admin-card__text admin-card__text--sm" id="importColumnas"></p>
+
+          <div class="admin-problemas" id="importProblemas" hidden>
+            <p class="admin-problemas__title"><i class="ph ph-warning"></i> Filas que no se van a importar</p>
+            <ul id="importProblemasLista"></ul>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table admin-table--compacta">
+              <thead>
+                <tr><th>Fila</th><th>N° socio</th><th>Apellido</th><th>Nombre</th><th>DNI</th></tr>
+              </thead>
+              <tbody id="importTabla"></tbody>
+            </table>
+          </div>
+          <p class="admin-card__text admin-card__text--sm" id="importMas"></p>
+
+          <label class="admin-check">
+            <input type="checkbox" id="padronCompleto" />
+            <span>
+              <strong>Este archivo es el padrón completo.</strong>
+              Los que figuran quedan activos y los afiliados cargados que <em>no</em> figuran se dan de baja.
+            </span>
+          </label>
+
+          <div class="admin-actions">
+            <button type="button" class="admin-btn admin-btn--ghost" id="btnCancelarImport">Cancelar</button>
+            <button type="button" class="admin-btn admin-btn--primary" id="btnImportar">
+              <i class="ph ph-upload-simple"></i> <span id="btnImportarTexto">Importar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="admin-card admin-card--ok" id="importResultado" hidden>
+          <h2 class="admin-card__title"><i class="ph ph-check-circle"></i> Importación terminada</h2>
+          <div class="admin-chips" id="importResultadoChips"></div>
+          <div class="admin-problemas" id="importResultadoErrores" hidden>
+            <p class="admin-problemas__title"><i class="ph ph-warning"></i> No se pudieron importar</p>
+            <ul id="importResultadoErroresLista"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== USUARIOS ===== -->
+      <section class="admin-panel" id="tab-usuarios" hidden>
+        <div class="admin-card">
+          <h2 class="admin-card__title">Dar acceso al panel</h2>
+          <p class="admin-card__text">
+            Primero creá el usuario en <strong>Supabase → Authentication → Users → Add user</strong>
+            (con <em>Auto Confirm User</em> tildado). Después escribí su mail acá y elegí el rol.
+          </p>
+          <form class="admin-form admin-form--inline" id="formUsuario" novalidate>
+            <div class="admin-field">
+              <label for="usuarioNuevoEmail">Correo del usuario</label>
+              <input type="email" id="usuarioNuevoEmail" required />
+            </div>
+            <div class="admin-field">
+              <label for="usuarioNuevoRol">Rol</label>
+              <select id="usuarioNuevoRol" class="admin-select">
+                <option value="admin">Admin (personal del gremio)</option>
+                <option value="superadmin">Superadmin</option>
+              </select>
+            </div>
+            <button type="submit" class="admin-btn admin-btn--primary">
+              <i class="ph ph-user-plus"></i> Dar acceso
+            </button>
+          </form>
+          <p class="admin-msg" id="usuarioMsg" hidden></p>
+        </div>
+
+        <div class="admin-card">
+          <h2 class="admin-card__title">Usuarios con acceso</h2>
+          <ul class="admin-users" id="listaUsuarios"></ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===================== MODAL AFILIADO ===================== -->
+  <div class="admin-modal" id="modalAfiliado" hidden>
+    <div class="admin-modal__box" role="dialog" aria-modal="true" aria-labelledby="modalAfiliadoTitulo">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title" id="modalAfiliadoTitulo">Agregar afiliado</h3>
+        <button type="button" class="admin-modal__close" data-cerrar aria-label="Cerrar"><i class="ph ph-x"></i></button>
+      </div>
+      <form class="admin-form" id="formAfiliado" novalidate>
+        <div class="admin-form__row">
+          <div class="admin-field">
+            <label for="afApellido">Apellido *</label>
+            <input type="text" id="afApellido" required />
+          </div>
+          <div class="admin-field">
+            <label for="afNombre">Nombre *</label>
+            <input type="text" id="afNombre" required />
+          </div>
+        </div>
+        <div class="admin-form__row">
+          <div class="admin-field">
+            <label for="afDni">DNI *</label>
+            <input type="text" id="afDni" inputmode="numeric" placeholder="Sin puntos" required />
+          </div>
+          <div class="admin-field">
+            <label for="afNro">N° de socio</label>
+            <input type="text" id="afNro" inputmode="numeric" placeholder="Automático" />
+          </div>
+        </div>
+        <p class="admin-msg admin-msg--error" id="afError" hidden></p>
+        <div class="admin-actions">
+          <button type="button" class="admin-btn admin-btn--ghost" data-cerrar>Cancelar</button>
+          <button type="submit" class="admin-btn admin-btn--primary" id="btnGuardarAf">
+            <i class="ph ph-floppy-disk"></i> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL CONFIRMAR ===================== -->
+  <div class="admin-modal" id="modalConfirmar" hidden>
+    <div class="admin-modal__box admin-modal__box--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmarTitulo">
+      <h3 class="admin-modal__title" id="confirmarTitulo"></h3>
+      <p class="admin-modal__text" id="confirmarTexto"></p>
+      <div class="admin-actions">
+        <button type="button" class="admin-btn admin-btn--ghost" data-cerrar>Cancelar</button>
+        <button type="button" class="admin-btn admin-btn--primary" id="confirmarSi"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-toast" id="toast" role="status" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

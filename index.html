@@ -45,6 +45,15 @@
         Contactanos
       </a>
 
+      <a href="credencial.html" class="navbar__cred" aria-label="Mi credencial">
+
+        <i class="ph ph-identification-card"></i>
+
+        <span>Mi credencial</span>
+
+      </a>
+
+
       <button class="navbar__hamburger" id="menuToggle" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
@@ -52,6 +61,7 @@
 
     <!-- Menú mobile -->
     <nav class="navbar__mobile" id="mobileMenu">
+      <a href="credencial.html" class="navbar__mobile-cred"><i class="ph ph-identification-card"></i> Mi credencial</a>
       <a href="#inicio">Inicio</a>
       <a href="#servicios">Servicios</a>
       <a href="#nosotros">Nosotros</a>
@@ -440,6 +450,53 @@
             <i class="ph ph-chat-circle-text"></i>
             Realizá tu consulta
           </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================== TU CREDENCIAL DIGITAL ===================== -->
+    <section class="cred-promo" id="credencial">
+      <div class="cred-promo__inner">
+
+        <div class="cred-promo__content">
+          <span class="cred-promo__pretitle">Beneficio para afiliados</span>
+          <h2 class="cred-promo__title">Tu credencial digital, siempre en el celular</h2>
+          <p class="cred-promo__text">
+            Generala en segundos y mostrala en los comercios adheridos para acceder
+            a los descuentos de los convenios de SEOSEP.
+          </p>
+
+          <ul class="cred-promo__pasos">
+            <li>
+              <i class="ph ph-identification-card"></i>
+              <span><strong>Ingresá tus datos</strong>DNI, apellido y nombre.</span>
+            </li>
+            <li>
+              <i class="ph ph-qr-code"></i>
+              <span><strong>Mostrá el código QR</strong>El comercio lo escanea y confirma que estás activo.</span>
+            </li>
+            <li>
+              <i class="ph ph-timer"></i>
+              <span><strong>Vale 1 hora</strong>Generala cuando la vayas a usar.</span>
+            </li>
+          </ul>
+
+          <a href="credencial.html" class="cred-promo__btn">
+            <i class="ph ph-qr-code"></i> Generar mi credencial
+          </a>
+        </div>
+
+        <div class="cred-promo__mock" aria-hidden="true">
+          <div class="cred-promo__mock-head">
+            <img src="imagenes/logoindex.png" alt="" />
+          </div>
+          <div class="cred-promo__mock-body">
+            <span class="cred-promo__mock-estado"><i class="ph-fill ph-check-circle"></i> Afiliado activo</span>
+            <span class="cred-promo__mock-linea cred-promo__mock-linea--lg"></span>
+            <span class="cred-promo__mock-linea"></span>
+            <div class="cred-promo__mock-qr"><i class="ph ph-qr-code"></i></div>
+          </div>
         </div>
 
       </div>
@@ -1179,6 +1236,8 @@
       var b=document.getElementById('mciAsuntoBadge'); if(b) b.style.display='none';
     }
   </script>
+
+  <script src="js/acceso-panel.js"></script>
 
 </body>
 </html>

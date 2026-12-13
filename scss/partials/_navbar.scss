@@ -30,6 +30,8 @@
       height: 44px;
       width: auto;
       display: block;
+
+      @include respond-below(sm) { height: 36px; }
       // El logo tiene fondo blanco, se ve bien sobre la navbar violeta
     }
   }
@@ -40,8 +42,11 @@
     @include respond-to(lg) {
       display: flex;
       align-items: center;
-      gap: $spacing-xl;
+      gap: $spacing-lg;
+      margin-inline: auto;
     }
+
+    @include respond-to(xl) { gap: $spacing-xl; }
   }
 
   &__link {
@@ -67,8 +72,44 @@
     font-size: $font-size-sm;
     display: none;
 
-    @include respond-to(lg) {
+    @include respond-to(xl) {
       display: inline-flex;
+    }
+  }
+
+  // Botón "Mi credencial": visible también en el celular
+  &__cred {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    margin-right: $spacing-sm;
+    padding: 0.45rem 0.9rem;
+    border-radius: $border-radius;
+    background: $primary-light;
+    color: $primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: $transition-fast;
+
+    i { font-size: 18px; }
+
+    &:hover {
+      background: $color-white;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 379px) {
+      padding: 0.45rem 0.6rem;
+      span { display: none; }
+    }
+
+    @include respond-to(lg) {
+      margin-left: $spacing-sm;
+      margin-right: 0;
+      padding: 0.5rem 1.1rem;
     }
   }
 
@@ -118,6 +159,21 @@
       &:hover {
         color: $color-white;
         padding-left: $spacing-sm;
+      }
+
+      &.navbar__mobile-cred {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm $spacing-md;
+        border-radius: $border-radius-sm;
+        border-bottom: none;
+        background: $primary-light;
+        color: $primary;
+        font-weight: $font-weight-semibold;
+
+        i { font-size: 20px; }
+        &:hover { padding-left: $spacing-md; background: $color-white; }
       }
     }
   }

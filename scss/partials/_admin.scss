@@ -1,0 +1,635 @@
+// ============================================================
+// _admin.scss — SEOSEP
+// Panel del gremio (admin.html)
+// ============================================================
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.admin-body {
+  min-height: 100vh;
+  background: $bg-light;
+  font-family: $font-sans;
+  color: $text-dark;
+
+  [hidden] { display: none !important; }
+}
+
+.admin-spin { animation: admin-girar 0.8s linear infinite; display: inline-block; }
+@keyframes admin-girar { to { transform: rotate(360deg); } }
+
+// --- Cargando ---
+.admin-cargando {
+  min-height: 100vh;
+  @include flex-center;
+
+  i {
+    font-size: 40px;
+    color: $primary;
+    animation: admin-girar 0.8s linear infinite;
+  }
+}
+
+// --- Botones ---
+.admin-btn {
+  @include btn-base;
+  padding: 0.6rem 1.15rem;
+  font-family: $font-sans;
+  white-space: nowrap;
+
+  i { font-size: 18px; }
+
+  &:disabled { opacity: 0.6; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+
+  &--primary {
+    background: $primary;
+    color: $color-white;
+    border-color: $primary;
+    &:hover:not(:disabled) { background: $primary-mid; border-color: $primary-mid; }
+  }
+
+  &--ghost {
+    background: $color-white;
+    color: $text-medium;
+    border-color: $border-color;
+    &:hover:not(:disabled) { border-color: $primary; color: $primary; }
+  }
+
+  &--danger {
+    background: #c0392b;
+    color: $color-white;
+    border-color: #c0392b;
+    &:hover:not(:disabled) { background: #a93226; border-color: #a93226; }
+  }
+
+  &--sm { padding: 0.4rem 0.85rem; }
+  &--full { width: 100%; justify-content: center; }
+}
+
+.admin-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: $border-radius-sm;
+  border: 1.5px solid $border-color;
+  background: $color-white;
+  color: $text-medium;
+  @include flex-center;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  i { font-size: 17px; }
+
+  &:hover { border-color: $primary; color: $primary; }
+  &--ok:hover { border-color: #1e8449; color: #1e8449; }
+  &--danger:hover { border-color: #c0392b; color: #c0392b; }
+}
+
+// --- Formularios ---
+.admin-form {
+  @include flex-column;
+  gap: $spacing-md;
+
+  &__row {
+    display: grid;
+    gap: $spacing-md;
+    @include respond-to(sm) { grid-template-columns: 1fr 1fr; }
+  }
+
+  &--inline {
+    @include respond-to(md) {
+      flex-direction: row;
+      align-items: flex-end;
+
+      .admin-field { flex: 1; }
+    }
+  }
+}
+
+.admin-field {
+  @include flex-column;
+  gap: 6px;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-dark;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-family: $font-sans;
+    font-size: $font-size-base;
+    color: $text-dark;
+    background: $color-white;
+    outline: none;
+    transition: $transition-fast;
+
+    &:focus { border-color: $primary; box-shadow: 0 0 0 3px rgba($primary, 0.12); }
+  }
+}
+
+.admin-select {
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid $border-color;
+  border-radius: $border-radius-sm;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  color: $text-dark;
+  background: $color-white;
+  cursor: pointer;
+  outline: none;
+
+  &:focus { border-color: $primary; }
+}
+
+.admin-msg {
+  font-size: $font-size-sm;
+  padding: 0.7rem 0.9rem;
+  border-radius: $border-radius-sm;
+  background: $primary-pale;
+  color: $primary;
+
+  &--error { background: #fdecea; color: #a93226; }
+  &--ok { background: #e8f6ee; color: #1e8449; }
+}
+
+.admin-check {
+  display: flex;
+  align-items: flex-start;
+  gap: $spacing-sm;
+  padding: $spacing-md;
+  border: 1.5px solid $border-color;
+  border-radius: $border-radius-sm;
+  background: $bg-light;
+  font-size: $font-size-sm;
+  color: $text-medium;
+  line-height: 1.5;
+  cursor: pointer;
+
+  input { margin-top: 3px; width: 17px; height: 17px; accent-color: $primary; flex-shrink: 0; }
+  strong { color: $text-dark; }
+}
+
+.admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+// --- Login ---
+.admin-login {
+  min-height: 100vh;
+  @include flex-center;
+  padding: $spacing-lg $spacing-md;
+  background: linear-gradient(135deg, $color-violet-dark 0%, $color-violet 100%);
+
+  &__card {
+    width: 100%;
+    max-width: 400px;
+    background: $color-white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-2xl $spacing-xl;
+    box-shadow: $shadow-lg;
+    @include flex-column;
+    gap: $spacing-md;
+  }
+
+  &__logo { height: 44px; width: auto; align-self: center; }
+
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    text-align: center;
+    color: $primary;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $text-muted;
+    text-align: center;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+    font-size: $font-size-sm;
+    color: $text-muted;
+    text-decoration: none;
+    margin-top: $spacing-sm;
+    &:hover { color: $primary; }
+  }
+}
+
+// --- Barra superior ---
+.admin-top {
+  background: $color-white;
+  border-bottom: 1px solid $border-color;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  &__inner {
+    @include container;
+    @include flex-between;
+    gap: $spacing-md;
+    min-height: 64px;
+  }
+
+  &__brand { display: flex; align-items: center; gap: $spacing-sm; }
+  &__logo { height: 30px; width: auto; }
+
+  &__title {
+    font-weight: $font-weight-semibold;
+    color: $text-medium;
+    padding-left: $spacing-sm;
+    border-left: 1px solid $border-color;
+    @include respond-below(sm) { display: none; }
+  }
+
+  &__user { display: flex; align-items: center; gap: $spacing-sm; }
+
+  &__email {
+    font-size: $font-size-sm;
+    color: $text-muted;
+    @include respond-below(md) { display: none; }
+  }
+
+  .admin-btn span { @include respond-below(sm) { display: none; } }
+}
+
+.admin-badge {
+  font-size: 0.72rem;
+  font-weight: $font-weight-bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  background: $primary-pale;
+  color: $primary;
+  white-space: nowrap;
+
+  &--super { background: $primary; color: $color-white; }
+}
+
+// --- Contenido ---
+.admin-main {
+  @include container;
+  padding-block: $spacing-xl $spacing-3xl;
+  @include flex-column;
+  gap: $spacing-lg;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-md;
+  @include respond-to(md) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.admin-stat {
+  background: $color-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-md $spacing-lg;
+  @include flex-column;
+  gap: 4px;
+
+  &__label { font-size: $font-size-sm; color: $text-muted; }
+
+  &__value {
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    color: $primary;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.admin-tabs {
+  display: flex;
+  gap: $spacing-xs;
+  border-bottom: 1px solid $border-color;
+  overflow-x: auto;
+}
+
+.admin-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.7rem 1rem;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: none;
+  font-family: $font-sans;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $text-muted;
+  cursor: pointer;
+  white-space: nowrap;
+  margin-bottom: -1px;
+
+  i { font-size: 18px; }
+
+  &:hover { color: $primary; }
+  &.active { color: $primary; border-bottom-color: $primary; }
+}
+
+.admin-panel {
+  @include flex-column;
+  gap: $spacing-md;
+}
+
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+
+  .admin-btn { @include respond-to(md) { margin-left: auto; } }
+}
+
+.admin-search {
+  position: relative;
+  flex: 1 1 280px;
+
+  i {
+    position: absolute;
+    left: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $text-muted;
+    font-size: 18px;
+  }
+
+  input {
+    width: 100%;
+    padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+    border: 1.5px solid $border-color;
+    border-radius: $border-radius-sm;
+    font-family: $font-sans;
+    font-size: $font-size-sm;
+    background: $color-white;
+    outline: none;
+
+    &:focus { border-color: $primary; }
+  }
+}
+
+.admin-count { font-size: $font-size-sm; color: $text-muted; }
+
+// --- Tablas ---
+.admin-table-wrap {
+  background: $color-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+
+  th {
+    text-align: left;
+    font-weight: $font-weight-semibold;
+    color: $text-muted;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.75rem 1rem;
+    background: $bg-light;
+    border-bottom: 1px solid $border-color;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid $border-color;
+    white-space: nowrap;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: rgba($primary-pale, 0.5); }
+
+  &__nro { font-variant-numeric: tabular-nums; font-weight: $font-weight-semibold; color: $primary; }
+
+  &__acciones {
+    text-align: right;
+    width: 1%;
+
+    .admin-icon-btn { display: inline-flex; margin-left: 6px; }
+  }
+
+  &__row--baja td { color: $text-muted; }
+
+  &--compacta td, &--compacta th { padding: 0.5rem 0.85rem; }
+}
+
+.admin-estado {
+  font-size: 0.75rem;
+  font-weight: $font-weight-semibold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+
+  &--activo { background: #e8f6ee; color: #1e8449; }
+  &--baja { background: #f2f2f5; color: $text-muted; }
+}
+
+.admin-empty {
+  @include flex-column;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-2xl $spacing-lg;
+  color: $text-muted;
+  text-align: center;
+
+  i { font-size: 40px; color: $primary-light; }
+}
+
+.admin-pager {
+  @include flex-center;
+  gap: $spacing-md;
+  font-size: $font-size-sm;
+  color: $text-muted;
+}
+
+// --- Tarjetas ---
+.admin-card {
+  background: $color-white;
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  padding: $spacing-lg;
+  @include flex-column;
+  gap: $spacing-md;
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $text-dark;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    color: $text-medium;
+    line-height: 1.6;
+
+    &--sm { font-size: 0.82rem; color: $text-muted; }
+  }
+
+  &--ok {
+    border-color: #b7e1c8;
+    .admin-card__title { color: #1e8449; }
+  }
+}
+
+.admin-drop {
+  @include flex-column;
+  align-items: center;
+  gap: 6px;
+  padding: $spacing-xl $spacing-lg;
+  border: 2px dashed $primary-light;
+  border-radius: $border-radius;
+  background: $primary-pale;
+  text-align: center;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  i { font-size: 40px; color: $primary; }
+
+  &__text { font-weight: $font-weight-semibold; color: $primary; }
+  &__hint { font-size: 0.8rem; color: $text-muted; }
+
+  &:hover, &--over { border-color: $primary; background: #E9DFF7; }
+}
+
+.admin-chips { display: flex; flex-wrap: wrap; gap: $spacing-sm; }
+
+.admin-chip {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  background: $bg-light;
+  color: $text-medium;
+  border: 1px solid $border-color;
+
+  &--ok { background: #e8f6ee; color: #1e8449; border-color: #b7e1c8; }
+  &--warn { background: #fef5e7; color: #9a6400; border-color: #f5d9a0; }
+}
+
+.admin-problemas {
+  background: #fef5e7;
+  border: 1px solid #f5d9a0;
+  border-radius: $border-radius-sm;
+  padding: $spacing-md;
+  font-size: $font-size-sm;
+  color: #7a5000;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-sm;
+  }
+
+  ul { padding-left: $spacing-lg; @include flex-column; gap: 2px; }
+  li { list-style: disc; }
+}
+
+// --- Usuarios ---
+.admin-users {
+  @include flex-column;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid $border-color;
+
+    &:last-child { border-bottom: none; }
+  }
+
+  &__email {
+    flex: 1;
+    font-size: $font-size-sm;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    em { color: $text-muted; font-style: normal; }
+  }
+
+  &__vacio { font-size: $font-size-sm; color: $text-muted; }
+}
+
+// --- Modales ---
+.admin-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba($color-black, 0.6);
+  @include flex-center;
+  padding: $spacing-md;
+
+  &__box {
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: $color-white;
+    border-radius: $border-radius-lg;
+    padding: $spacing-lg;
+    box-shadow: $shadow-lg;
+    @include flex-column;
+    gap: $spacing-md;
+
+    &--sm { max-width: 420px; }
+  }
+
+  &__header { @include flex-between; }
+
+  &__title { font-size: $font-size-lg; font-weight: $font-weight-bold; color: $text-dark; }
+
+  &__text { font-size: $font-size-sm; color: $text-medium; line-height: 1.6; }
+
+  &__close {
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: $bg-light;
+    color: $text-medium;
+    @include flex-center;
+    cursor: pointer;
+    i { font-size: 18px; }
+    &:hover { background: $primary-pale; color: $primary; }
+  }
+}
+
+// --- Aviso flotante ---
+.admin-toast {
+  position: fixed;
+  left: 50%;
+  bottom: $spacing-lg;
+  transform: translateX(-50%);
+  z-index: 300;
+  max-width: calc(100% - 2rem);
+  padding: 0.75rem 1.25rem;
+  border-radius: $border-radius-sm;
+  background: $color-black;
+  color: $color-white;
+  font-size: $font-size-sm;
+  box-shadow: $shadow-lg;
+
+  &--ok { background: #1e8449; }
+  &--error { background: #a93226; }
+}
