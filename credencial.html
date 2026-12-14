@@ -83,19 +83,12 @@
         </div>
 
         <div class="cred-tarjeta__body">
-          <div class="cred-tarjeta__estado" id="tEstado">
-            <i class="ph-fill ph-check-circle"></i> <span>Afiliado activo</span>
-          </div>
-
-          <p class="cred-tarjeta__apellido" id="tApellido"></p>
-          <p class="cred-tarjeta__nombre" id="tNombre"></p>
-
-          <dl class="cred-tarjeta__datos">
-            <div><dt>DNI</dt><dd id="tDni"></dd></div>
-            <div><dt>N° de socio</dt><dd id="tNro"></dd></div>
-          </dl>
-
           <div class="cred-tarjeta__qr" id="tQr" role="img" aria-label="Código QR para validar la credencial"></div>
+
+          <p class="cred-tarjeta__privado">
+            <i class="ph ph-lock-simple"></i>
+            Tus datos solo los ve el comercio al escanear el código.
+          </p>
 
           <dl class="cred-tarjeta__tiempos">
             <div><dt>Emitida</dt><dd id="tEmitida"></dd></div>
@@ -115,8 +108,8 @@
       </div>
 
       <p class="cred-instruccion">
-        Mostrale esta pantalla al comercio. Van a escanear el código QR
-        para confirmar que tu afiliación está activa.
+        Mostrale esta pantalla al comercio. Al escanear el código QR van a ver
+        tu nombre y tu N° de socio, y confirmar que tu afiliación está activa.
       </p>
 
       <div class="cred-acciones">

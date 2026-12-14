@@ -16,10 +16,6 @@
   var reloj = null;
 
   // ── Utilidades ────────────────────────────────────────────
-  function formatoDni(dni) {
-    return String(dni || '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-  }
-
   function fechaHora(iso) {
     return new Intl.DateTimeFormat('es-AR', {
       timeZone: ZONA, day: '2-digit', month: '2-digit', year: 'numeric',
@@ -116,10 +112,6 @@
     credencial = c;
     credencial.url = urlValidacion(c.credencial);
 
-    $('tApellido').textContent = c.apellido;
-    $('tNombre').textContent = c.nombre;
-    $('tDni').textContent = formatoDni(c.dni);
-    $('tNro').textContent = c.nro_socio;
     $('tEmitida').textContent = fechaHora(c.emitida);
     $('tVence').textContent = hora(c.vence);
     credencial.qr = dibujarQr($('tQr'), credencial.url);
@@ -193,7 +185,7 @@
   }
 
   async function generarImagen() {
-    var W = 1080, H = 1640, M = 72;
+    var W = 1080, H = 1560, M = 72;
     var canvas = document.createElement('canvas');
     canvas.width = W;
     canvas.height = H;
@@ -223,33 +215,10 @@
     ctx.fillStyle = '#6B6B8A';
     ctx.fillText('de afiliado', W - M, 132);
 
-    // Estado
     ctx.textAlign = 'left';
-    redondeado(ctx, M, 250, 360, 64, 32);
-    ctx.fillStyle = '#E8F6EE';
-    ctx.fill();
-    ctx.fillStyle = '#1E8449';
-    ctx.font = '700 30px Inter, sans-serif';
-    ctx.fillText('●  AFILIADO ACTIVO', M + 28, 293);
 
-    // Nombre
-    ctx.fillStyle = '#FFFFFF';
-    textoAjustado(ctx, credencial.apellido.toUpperCase(), M, 410, W - 2 * M, 64, '800');
-    ctx.fillStyle = '#C8B0E8';
-    textoAjustado(ctx, credencial.nombre, M, 470, W - 2 * M, 44, '500');
-
-    // DNI y N° de socio
-    ctx.fillStyle = '#C8B0E8';
-    ctx.font = '600 26px Inter, sans-serif';
-    ctx.fillText('DNI', M, 560);
-    ctx.fillText('N° DE SOCIO', W / 2 + 20, 560);
-    ctx.fillStyle = '#FFFFFF';
-    ctx.font = '700 48px Inter, sans-serif';
-    ctx.fillText(formatoDni(credencial.dni), M, 616);
-    ctx.fillText(credencial.nro_socio, W / 2 + 20, 616);
-
-    // QR sobre fondo blanco
-    var lado = 560, qx = (W - lado) / 2, qy = 680;
+    // QR sobre fondo blanco (los datos del afiliado se ven solo al escanearlo)
+    var lado = 760, qx = (W - lado) / 2, qy = 320;
     redondeado(ctx, qx - 30, qy - 30, lado + 60, lado + 60, 28);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
@@ -267,18 +236,18 @@
     // Emisión y vencimiento
     ctx.fillStyle = '#C8B0E8';
     ctx.font = '600 26px Inter, sans-serif';
-    ctx.fillText('EMITIDA', M, 1380);
-    ctx.fillText('VÁLIDA HASTA', W / 2 + 20, 1380);
+    ctx.fillText('EMITIDA', M, 1300);
+    ctx.fillText('VÁLIDA HASTA', W / 2 + 20, 1300);
     ctx.fillStyle = '#FFFFFF';
     ctx.font = '700 40px Inter, sans-serif';
-    ctx.fillText(fechaHora(credencial.emitida), M, 1432);
-    ctx.fillText(hora(credencial.vence), W / 2 + 20, 1432);
+    ctx.fillText(fechaHora(credencial.emitida), M, 1352);
+    ctx.fillText(hora(credencial.vence), W / 2 + 20, 1352);
 
     ctx.fillStyle = 'rgba(255,255,255,0.7)';
     ctx.font = '500 26px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('El comercio escanea el QR para validarla. Vale 1 hora.', W / 2, 1540);
-    ctx.fillText('SEOSEP — Sindicato de Empleados de OSEP Mendoza', W / 2, 1584);
+    ctx.fillText('El comercio escanea el QR para ver tus datos y validarla.', W / 2, 1460);
+    ctx.fillText('SEOSEP — Sindicato de Empleados de OSEP Mendoza', W / 2, 1504);
 
     return new Promise(function (resolver) { canvas.toBlob(resolver, 'image/png'); });
   }
@@ -289,7 +258,7 @@
     boton.disabled = true;
     try {
       var blob = await generarImagen();
-      var nombreArchivo = 'credencial-seosep-' + credencial.nro_socio + '.png';
+      var nombreArchivo = 'credencial-seosep.png';
       var archivo = new File([blob], nombreArchivo, { type: 'image/png' });
 
       if (navigator.canShare && navigator.canShare({ files: [archivo] })) {
