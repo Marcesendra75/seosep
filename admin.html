@@ -73,7 +73,7 @@
     <main class="admin-main">
 
       <!-- Estadísticas -->
-      <section class="admin-stats" aria-label="Resumen">
+      <section class="admin-stats" aria-label="Resumen" id="seccionStats">
         <div class="admin-stat">
           <span class="admin-stat__label">Afiliados activos</span>
           <span class="admin-stat__value" id="statActivos">—</span>
@@ -94,16 +94,27 @@
 
       <!-- Pestañas -->
       <nav class="admin-tabs" role="tablist">
-        <button type="button" class="admin-tab active" data-tab="padron" role="tab">
+        <button type="button" class="admin-tab active" data-tab="padron" role="tab" id="tabPadron">
           <i class="ph ph-users"></i> Padrón
         </button>
-        <button type="button" class="admin-tab" data-tab="importar" role="tab">
+        <button type="button" class="admin-tab" data-tab="importar" role="tab" id="tabImportar">
           <i class="ph ph-file-arrow-up"></i> Importar Excel
+        </button>
+        <button type="button" class="admin-tab" data-tab="contenido" role="tab" id="tabContenido" hidden>
+          <i class="ph ph-cards"></i> Contenido
         </button>
         <button type="button" class="admin-tab" data-tab="usuarios" role="tab" id="tabUsuarios" hidden>
           <i class="ph ph-user-gear"></i> Usuarios del panel
         </button>
+        <button type="button" class="admin-tab" data-tab="permisos" role="tab" id="tabPermisos" hidden>
+          <i class="ph ph-shield-check"></i> Permisos
+        </button>
       </nav>
+
+      <div class="admin-card" id="sinPermisos" hidden>
+        <h2 class="admin-card__title"><i class="ph ph-lock-simple"></i> Todavía no tenés tareas asignadas</h2>
+        <p class="admin-card__text">Tu usuario entró bien, pero el superadmin todavía no te habilitó ningún permiso. Pedile que te los active.</p>
+      </div>
 
       <!-- ===== PADRÓN ===== -->
       <section class="admin-panel" id="tab-padron">
@@ -221,6 +232,18 @@
         </div>
       </section>
 
+      <!-- ===== CONTENIDO DEL SITIO ===== -->
+      <section class="admin-panel" id="tab-contenido" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-segmento" id="filtroSeccion" role="group" aria-label="Filtrar por sección"></div>
+          <button type="button" class="admin-btn admin-btn--primary" id="btnNuevaCard">
+            <i class="ph ph-plus-circle"></i> Nueva card
+          </button>
+        </div>
+        <p class="admin-count" id="contenidoContador"></p>
+        <div class="admin-contenido" id="listaContenido"></div>
+      </section>
+
       <!-- ===== USUARIOS ===== -->
       <section class="admin-panel" id="tab-usuarios" hidden>
         <div class="admin-card">
@@ -251,6 +274,24 @@
         <div class="admin-card">
           <h2 class="admin-card__title">Usuarios con acceso</h2>
           <ul class="admin-users" id="listaUsuarios"></ul>
+        </div>
+      </section>
+
+      <!-- ===== PERMISOS (superadmin) ===== -->
+      <section class="admin-panel" id="tab-permisos" hidden>
+        <div class="admin-card">
+          <h2 class="admin-card__title">Permisos del rol Admin</h2>
+          <p class="admin-card__text">
+            Tildá lo que puede hacer el personal del gremio. Vos, como superadmin, tenés siempre todos los permisos.
+            Los cambios se aplican la próxima vez que el admin entre al panel o recargue la página.
+          </p>
+          <div class="admin-permisos" id="listaPermisos"></div>
+          <div class="admin-actions">
+            <span class="admin-permisos__estado" id="permisosEstado"></span>
+            <button type="button" class="admin-btn admin-btn--primary" id="btnGuardarPermisos">
+              <i class="ph ph-floppy-disk"></i> Guardar permisos
+            </button>
+          </div>
         </div>
       </section>
 
@@ -289,6 +330,50 @@
         <div class="admin-actions">
           <button type="button" class="admin-btn admin-btn--ghost" data-cerrar>Cancelar</button>
           <button type="submit" class="admin-btn admin-btn--primary" id="btnGuardarAf">
+            <i class="ph ph-floppy-disk"></i> Guardar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL CARD ===================== -->
+  <div class="admin-modal" id="modalCard" hidden>
+    <div class="admin-modal__box admin-modal__box--lg" role="dialog" aria-modal="true" aria-labelledby="modalCardTitulo">
+      <div class="admin-modal__header">
+        <h3 class="admin-modal__title" id="modalCardTitulo">Nueva card</h3>
+        <button type="button" class="admin-modal__close" data-cerrar aria-label="Cerrar"><i class="ph ph-x"></i></button>
+      </div>
+      <form class="admin-form" id="formCard" novalidate>
+        <div class="admin-field">
+          <label>¿En qué sección va?</label>
+          <div class="admin-secciones" id="cardSecciones"></div>
+        </div>
+
+        <div id="cardCampos"></div>
+
+        <div class="admin-field" id="cardFotosCampo">
+          <label id="cardFotosLabel">Fotos</label>
+          <div class="admin-fotos" id="cardFotos"></div>
+          <p class="admin-field__ayuda" id="cardFotosAyuda"></p>
+          <input type="file" id="cardFotosInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+        </div>
+
+        <div class="admin-form__row admin-form__row--checks">
+          <label class="admin-check admin-check--simple">
+            <input type="checkbox" id="cardVisible" checked />
+            <span><strong>Publicada</strong> — se ve en el sitio</span>
+          </label>
+          <label class="admin-check admin-check--simple" id="cardDestacadoCampo" hidden>
+            <input type="checkbox" id="cardDestacado" />
+            <span><strong>Destacada</strong> — aparece primera y más grande</span>
+          </label>
+        </div>
+
+        <p class="admin-msg admin-msg--error" id="cardError" hidden></p>
+        <div class="admin-actions">
+          <button type="button" class="admin-btn admin-btn--ghost" data-cerrar>Cancelar</button>
+          <button type="submit" class="admin-btn admin-btn--primary" id="btnGuardarCard">
             <i class="ph ph-floppy-disk"></i> Guardar
           </button>
         </div>

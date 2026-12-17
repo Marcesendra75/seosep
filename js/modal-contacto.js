@@ -1,98 +1,168 @@
 // ============================================================
 // modal-contacto.js — SEOSEP
-// Lógica del modal de contacto compartida para todas las páginas hijas
+// Modal de contacto compartido por todas las páginas de /pages:
+// carga EmailJS, envía la consulta al gremio y la confirmación
+// al afiliado. También maneja el menú del celular.
 // ============================================================
+(function () {
+  'use strict';
 
-document.addEventListener('DOMContentLoaded', function () {
-  ['modalContacto','modalContactoExito'].forEach(function(id){
-    var el = document.getElementById(id);
-    if (el) el.style.display = 'none';
+  var EMAILJS = {
+    publicKey: '1LehCq9-J-S3qStl6',
+    servicio: 'seosep_gmail',
+    plantillaGremio: 'seosep_consulta',
+    plantillaConfirmacion: 'seosep_confirmacion'
+  };
+  var MAIL_GREMIO = 'seosep.gremio@gmail.com';
+
+  // ── Carga de EmailJS ──────────────────────────────────────
+  var emailjsListo = new Promise(function (resolver) {
+    if (window.emailjs) {
+      try { emailjs.init({ publicKey: EMAILJS.publicKey }); } catch (e) {}
+      return resolver(true);
+    }
+    var s = document.createElement('script');
+    s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+    s.onload = function () {
+      try { emailjs.init({ publicKey: EMAILJS.publicKey }); resolver(true); } catch (e) { resolver(false); }
+    };
+    s.onerror = function () { resolver(false); };
+    document.head.appendChild(s);
   });
 
-  var toggle = document.getElementById('menuToggle');
-  var menu   = document.getElementById('mobileMenu');
-  if (toggle && menu) {
-    toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
-    menu.querySelectorAll('a').forEach(function(l){
-      l.addEventListener('click', function(){ menu.classList.remove('open'); });
-    });
+  function $(id) { return document.getElementById(id); }
+
+  // ── Abrir y cerrar ────────────────────────────────────────
+  function ocultar(id) {
+    var el = $(id);
+    if (el) { el.classList.remove('open'); el.style.display = 'none'; }
+    document.body.style.overflow = '';
   }
 
-  var mc = document.getElementById('modalContacto');
-  if (mc) mc.addEventListener('click', function(e){ if(e.target===this) cerrarModalContacto(); });
-});
+  window.abrirModalContacto = function (asunto, icono) {
+    var modal = $('modalContacto');
+    if (!modal) return;
+    var campo = $('mc-asunto');
+    if (campo && asunto) campo.value = asunto;
+    var badge = $('mcAsuntoBadge'), texto = $('mcAsuntoBadgeTexto');
+    if (badge && texto && asunto) { texto.textContent = asunto; badge.style.display = 'inline-flex'; }
+    var ic = $('mcHeaderIcon');
+    if (ic && icono) ic.className = 'ph ' + icono;
+    mostrarMsg('');
+    modal.style.removeProperty('display');
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var primero = $('mc-nombre');
+    if (primero) setTimeout(function () { primero.focus(); }, 100);
+  };
 
-document.addEventListener('keydown', function(e){
-  if(e.key==='Escape'){ cerrarModalContacto(); cerrarModalContactoExito(); }
-});
+  window.cerrarModalContacto = function () { ocultar('modalContacto'); };
+  window.cerrarModalContactoExito = function () { ocultar('modalContactoExito'); };
 
-function abrirModalContacto(asunto, icono) {
-  var modal = document.getElementById('modalContacto');
-  if (!modal) return;
-  var ai = document.getElementById('mc-asunto');
-  if (ai && asunto) ai.value = asunto;
-  var badge = document.getElementById('mcAsuntoBadge');
-  var bt    = document.getElementById('mcAsuntoBadgeTexto');
-  if (badge && bt && asunto) { bt.textContent = asunto; badge.style.display = 'inline-flex'; }
-  var hi = document.getElementById('mcHeaderIcon');
-  if (hi && icono) hi.className = 'ph ' + icono;
-  modal.style.removeProperty('display');
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-  var f = modal.querySelector('input[name="mc_nombre"]');
-  if (f) setTimeout(function(){ f.focus(); }, 100);
-}
+  function mostrarExito() {
+    ocultar('modalContacto');
+    var ex = $('modalContactoExito');
+    if (ex) { ex.style.removeProperty('display'); ex.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    var f = $('formContacto');
+    if (f) f.reset();
+    var b = $('mcAsuntoBadge');
+    if (b) b.style.display = 'none';
+  }
 
-function cerrarModalContacto() {
-  var el = document.getElementById('modalContacto');
-  if (el) { el.classList.remove('open'); el.style.display = 'none'; }
-  document.body.style.overflow = '';
-}
+  // Mensaje de error dentro del formulario
+  function mostrarMsg(texto) {
+    var form = $('formContacto');
+    if (!form) return;
+    var el = $('mcError');
+    if (!el) {
+      if (!texto) return;
+      el = document.createElement('p');
+      el.id = 'mcError';
+      el.className = 'modal-contacto__error';
+      el.setAttribute('role', 'alert');
+      var boton = $('mcBtnEnviar');
+      if (boton && boton.parentNode) boton.parentNode.insertBefore(el, boton);
+      else form.appendChild(el);
+    }
+    el.innerHTML = texto;
+    el.hidden = !texto;
+  }
 
-function cerrarModalContactoExito() {
-  var el = document.getElementById('modalContactoExito');
-  if (el) { el.classList.remove('open'); el.style.display = 'none'; }
-  document.body.style.overflow = '';
-}
+  // ── Envío ─────────────────────────────────────────────────
+  window.enviarContacto = async function (e) {
+    e.preventDefault();
+    var form = $('formContacto');
+    if (form && typeof form.reportValidity === 'function' && !form.reportValidity()) return;
 
-function enviarContacto(e) {
-  e.preventDefault();
-  var btn = document.getElementById('mcBtnEnviar');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
-  var nombre   = document.getElementById('mc-nombre').value;
-  var email    = document.getElementById('mc-email').value;
-  var telefono = document.getElementById('mc-telefono').value;
-  var asunto   = document.getElementById('mc-asunto').value;
-  var mensaje  = document.getElementById('mc-mensaje').value;
-  var ejsOk = typeof emailjs !== 'undefined';
-  if (ejsOk) {
-    emailjs.send('seosep_gmail','seosep_consulta',{
-      nombre:nombre, email:email, telefono:telefono, asunto:asunto, mensaje:mensaje
-    }).then(function(){
-      // Confirmación automática al usuario
-      emailjs.send('seosep_gmail','seosep_confirmacion',{
-        nombre:nombre, email:email,
-        mensaje:'Recibimos tu consulta sobre: '+asunto+'\n\nTe responderemos a la brevedad.\n\nSEOSEP — 2615-981528'
+    var datos = {
+      nombre: ($('mc-nombre') || {}).value || '',
+      email: ($('mc-email') || {}).value || '',
+      telefono: ($('mc-telefono') || {}).value || '',
+      asunto: ($('mc-asunto') || {}).value || 'Consulta desde el sitio',
+      mensaje: ($('mc-mensaje') || {}).value || ''
+    };
+
+    var btn = $('mcBtnEnviar');
+    var htmlBoton = btn ? btn.innerHTML : '';
+    if (btn) { btn.disabled = true; btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...'; }
+    mostrarMsg('');
+
+    try {
+      var listo = await emailjsListo;
+      if (!listo) throw new Error('EmailJS no cargó');
+      await emailjs.send(EMAILJS.servicio, EMAILJS.plantillaGremio, {
+        nombre: datos.nombre,
+        email: datos.email,
+        telefono: datos.telefono || '-',
+        asunto: datos.asunto,
+        mensaje: datos.mensaje
       });
-      mostrarExitoContacto();
-    }).catch(function(){ fallbackMailto(nombre,email,asunto,mensaje); });
-  } else { fallbackMailto(nombre,email,asunto,mensaje); }
-  btn.disabled = false;
-  btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
-}
+      // Confirmación al afiliado (si falla, la consulta igual llegó)
+      emailjs.send(EMAILJS.servicio, EMAILJS.plantillaConfirmacion, {
+        nombre: datos.nombre,
+        email: datos.email,
+        mensaje: 'Recibimos tu consulta sobre: ' + datos.asunto + '\n\nTe responderemos a la brevedad.\n\nSEOSEP — 2615-981528'
+      }).catch(function () {});
+      mostrarExito();
+    } catch (err) {
+      var asunto = encodeURIComponent('SEOSEP — ' + datos.asunto + ' — ' + datos.nombre);
+      var cuerpo = encodeURIComponent('Nombre: ' + datos.nombre + '\nEmail: ' + datos.email +
+        '\nTeléfono: ' + (datos.telefono || '-') + '\n\n' + datos.mensaje);
+      mostrarMsg('No pudimos enviar la consulta en este momento. ' +
+        '<a href="mailto:' + MAIL_GREMIO + '?subject=' + asunto + '&body=' + cuerpo + '">Enviala por mail</a> ' +
+        'o probá de nuevo en unos minutos.');
+    } finally {
+      if (btn) { btn.disabled = false; btn.innerHTML = htmlBoton; }
+    }
+  };
 
-function fallbackMailto(nombre,email,asunto,mensaje){
-  var s=encodeURIComponent('SEOSEP — '+asunto+' — '+nombre);
-  var b=encodeURIComponent('Nombre: '+nombre+'\nEmail: '+email+'\n\n'+mensaje);
-  window.open('mailto:seosep.gremio@gmail.com?subject='+s+'&body='+b);
-  mostrarExitoContacto();
-}
+  // ── Al cargar la página ───────────────────────────────────
+  function iniciar() {
+    ['modalContacto', 'modalContactoExito'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.style.display = 'none';
+    });
 
-function mostrarExitoContacto(){
-  cerrarModalContacto();
-  var ex=document.getElementById('modalContactoExito');
-  if(ex){ ex.style.removeProperty('display'); ex.classList.add('open'); document.body.style.overflow='hidden'; }
-  var f=document.getElementById('formContacto'); if(f) f.reset();
-  var b=document.getElementById('mcAsuntoBadge'); if(b) b.style.display='none';
-}
+    var mc = $('modalContacto');
+    if (mc) mc.addEventListener('click', function (e) { if (e.target === mc) window.cerrarModalContacto(); });
+    var me = $('modalContactoExito');
+    if (me) me.addEventListener('click', function (e) { if (e.target === me) window.cerrarModalContactoExito(); });
+
+    // Menú del celular (una sola vez por página)
+    var toggle = $('menuToggle'), menu = $('mobileMenu');
+    if (toggle && menu && !toggle.dataset.menuListo) {
+      toggle.dataset.menuListo = '1';
+      toggle.addEventListener('click', function () { menu.classList.toggle('open'); });
+      menu.querySelectorAll('a').forEach(function (l) {
+        l.addEventListener('click', function () { menu.classList.remove('open'); });
+      });
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { window.cerrarModalContacto(); window.cerrarModalContactoExito(); }
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
+  else iniciar();
+})();

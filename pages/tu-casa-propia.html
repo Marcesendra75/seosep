@@ -223,6 +223,9 @@
             <i class="ph ph-chat-circle-text"></i>
             Consultar por este lote
           </a>
+          <button type="button" class="compartir-wa" onclick="compartirLote()">
+            <i class="ph ph-whatsapp-logo"></i> Compartir por WhatsApp
+          </button>
         </div>
       </div>
     </div>
@@ -402,6 +405,9 @@
             <i class="ph ph-chat-circle-text"></i>
             Consultar por este modelo
           </a>
+          <button type="button" class="compartir-wa" onclick="compartirCasa()">
+            <i class="ph ph-whatsapp-logo"></i> Compartir por WhatsApp
+          </button>
         </div>
       </div>
     </div>
@@ -595,31 +601,36 @@
         <ul class="footer__list">
           <li><a href="legal.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Asesoría Legal</a></li>
           <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
+          <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
           <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
-          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+          <li><a href="salud.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Salud y Bienestar</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
         </ul>
       </div>
+
       <div class="footer__col">
         <h4 class="footer__col-title">Institución</h4>
         <ul class="footer__list">
           <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
-          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="noticias.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
           <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
-          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" rel="noopener" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
         </ul>
       </div>
+
       <div class="footer__col">
         <h4 class="footer__col-title">Contacto</h4>
         <ul class="footer__list">
-          <li><a href="tel:02610000000" class="footer__list-link"><i class="ph ph-phone"></i>0261 XXX-XXXX</a></li>
-          <li><a href="mailto:contacto@seosep.org.ar" class="footer__list-link"><i class="ph ph-envelope"></i>contacto@seosep.org.ar</a></li>
+          <li><a href="tel:2615981528" class="footer__list-link"><i class="ph ph-phone"></i>2615-981528</a></li>
+          <li><a href="mailto:seosep.gremio@gmail.com" class="footer__list-link"><i class="ph ph-envelope"></i>seosep.gremio@gmail.com</a></li>
         </ul>
       </div>
     </div>
     <div class="footer__bottom">
       <div class="footer__bottom-inner">
         <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
-        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" rel="noopener" class="footer__osep-link">Obra Social OSEP Mendoza</a>
       </div>
     </div>
   </footer>
@@ -821,7 +832,7 @@
       document.getElementById('modalLoteUbicacion').textContent = d.ubicacion;
 
       const badge = document.getElementById('modalLoteBadge');
-      badge.textContent = d.estado === 'disponible' ? 'Disponible' : 'Reservado';
+      badge.textContent = { disponible: 'Disponible', reservado: 'Reservado', vendido: 'Vendido' }[d.estado] || 'Disponible';
       badge.className = `modal-lote__badge modal-lote__badge--${d.estado}`;
 
       const specsEl = document.getElementById('modalLoteSpecs');
@@ -948,138 +959,12 @@
       }));
     });
 
-    // -------------------------------------------------------
-    // NAVBAR MOBILE
-    // -------------------------------------------------------
-    const toggle = document.getElementById('menuToggle');
-    const menu = document.getElementById('mobileMenu');
-    toggle.addEventListener('click', () => menu.classList.toggle('open'));
-    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.classList.remove('open')));
   </script>
 
-  <!-- EmailJS -->
-  <script>
-    (function () {
-      var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-      s.onload = function () {
-        try { emailjs.init('YOUR_PUBLIC_KEY'); } catch (e) {}
-      };
-      document.head.appendChild(s);
-    })();
-  </script>
+  <script src="../js/modal-contacto.js"></script>
 
-  <!-- Modal contacto -->
-  <script>
-    // Asegurar modales de contacto cerrados al cargar
-    document.addEventListener('DOMContentLoaded', function () {
-      ['modalContacto', 'modalContactoExito'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-    });
-
-    // Cerrar con ESC y click fuera
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { cerrarModalContacto(); cerrarModalContactoExito(); }
-    });
-    document.addEventListener('click', function (e) {
-      var mc = document.getElementById('modalContacto');
-      var me = document.getElementById('modalContactoExito');
-      if (mc && e.target === mc) cerrarModalContacto();
-      if (me && e.target === me) cerrarModalContactoExito();
-    });
-
-    function abrirModalContacto(asunto, icono) {
-      var modal = document.getElementById('modalContacto');
-      if (!modal) return;
-
-      // Pre-cargar asunto
-      var asuntoInput = document.getElementById('mc-asunto');
-      if (asuntoInput && asunto) asuntoInput.value = asunto;
-
-      // Badge
-      var badge = document.getElementById('mcAsuntoBadge');
-      var badgeTexto = document.getElementById('mcAsuntoBadgeTexto');
-      if (badge && badgeTexto && asunto) {
-        badgeTexto.textContent = asunto;
-        badge.style.display = 'inline-flex';
-      }
-
-      // Ícono
-      var headerIcon = document.getElementById('mcHeaderIcon');
-      if (headerIcon && icono) headerIcon.className = 'ph ' + icono;
-
-      modal.style.removeProperty('display');
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function cerrarModalContacto() {
-      var modal = document.getElementById('modalContacto');
-      if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
-      document.body.style.overflow = '';
-    }
-
-    function cerrarModalContactoExito() {
-      var modal = document.getElementById('modalContactoExito');
-      if (modal) { modal.classList.remove('open'); modal.style.display = 'none'; }
-      document.body.style.overflow = '';
-    }
-
-    function enviarContacto(e) {
-      e.preventDefault();
-      var btn = document.getElementById('mcBtnEnviar');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
-
-      var nombre   = document.getElementById('mc-nombre').value;
-      var email    = document.getElementById('mc-email').value;
-      var telefono = document.getElementById('mc-telefono').value;
-      var asunto   = document.getElementById('mc-asunto').value;
-      var mensaje  = document.getElementById('mc-mensaje').value;
-
-      var emailJSDisponible = typeof emailjs !== 'undefined';
-
-      if (emailJSDisponible) {
-        emailjs.send('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ADMIN', {
-          to_email   : 'seosep.gremio@gmail.com',
-          from_name  : nombre,
-          from_email : email,
-          mensaje    : 'Asunto: ' + asunto + '\nTeléfono: ' + telefono + '\n\n' + mensaje,
-        })
-        .then(function () { mostrarExitoContacto(); })
-        .catch(function () { usarFallbackMailto(nombre, email, asunto, mensaje); });
-      } else {
-        usarFallbackMailto(nombre, email, asunto, mensaje);
-      }
-
-      btn.disabled = false;
-      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
-    }
-
-    function usarFallbackMailto(nombre, email, asunto, mensaje) {
-      var subject = encodeURIComponent('SEOSEP — ' + asunto + ' — ' + nombre);
-      var body    = encodeURIComponent('Nombre: ' + nombre + '\nEmail: ' + email + '\n\n' + mensaje);
-      window.open('mailto:seosep.gremio@gmail.com?subject=' + subject + '&body=' + body);
-      mostrarExitoContacto();
-    }
-
-    function mostrarExitoContacto() {
-      cerrarModalContacto();
-      var exito = document.getElementById('modalContactoExito');
-      if (exito) {
-        exito.style.removeProperty('display');
-        exito.classList.add('open');
-        document.body.style.overflow = 'hidden';
-      }
-      var form = document.getElementById('formContacto');
-      if (form) form.reset();
-      var badge = document.getElementById('mcAsuntoBadge');
-      if (badge) badge.style.display = 'none';
-    }
-  </script>
-
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/contenido.js"></script>
   <script src="../js/acceso-panel.js"></script>
 
 </body>

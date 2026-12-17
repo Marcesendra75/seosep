@@ -1,6 +1,6 @@
 // ============================================================
 // admin.js — SEOSEP
-// Panel del gremio: login, padrón, importación de Excel y usuarios.
+// Panel del gremio: login, padrón, importación de Excel, contenido del sitio y usuarios.
 // Toda la seguridad la pone Supabase (roles y reglas de la base):
 // este archivo solo muestra lo que la base permite.
 // ============================================================
@@ -15,6 +15,7 @@
 
   var estado = {
     rol: null,
+    permisos: new Set(),
     email: null,
     afiliados: [],
     pagina: 1,
@@ -92,7 +93,7 @@
     });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') ['modalAfiliado', 'modalConfirmar'].forEach(cerrarModal);
+    if (e.key === 'Escape') ['modalAfiliado', 'modalCard', 'modalConfirmar'].forEach(cerrarModal);
   });
 
   function confirmar(titulo, texto, textoBoton, peligro) {
@@ -138,14 +139,37 @@
     estado.rol = res.data;
     estado.email = session.user.email;
 
+    var permisos = await sb.rpc('mis_permisos');
+    estado.permisos = new Set((permisos.data || []));
+
     $('usuarioEmail').textContent = estado.email;
     $('usuarioRol').textContent = estado.rol === 'superadmin' ? 'Superadmin' : 'Admin';
     $('usuarioRol').className = 'admin-badge' + (estado.rol === 'superadmin' ? ' admin-badge--super' : '');
-    $('tabUsuarios').hidden = estado.rol !== 'superadmin';
 
+    aplicarPermisos();
     mostrarVista('vistaPanel');
-    cargarEstadisticas();
-    cargarAfiliados();
+    if (puede('estadisticas_ver')) cargarEstadisticas();
+    if (puede('padron_ver')) cargarAfiliados();
+  }
+
+  // ── Permisos: qué ve y qué puede hacer cada usuario ───────
+  function esSuper() { return estado.rol === 'superadmin'; }
+  function puede(permiso) { return esSuper() || estado.permisos.has(permiso); }
+
+  function aplicarPermisos() {
+    $('seccionStats').hidden = !puede('estadisticas_ver');
+    $('tabPadron').hidden = !puede('padron_ver');
+    $('tabImportar').hidden = !puede('padron_importar');
+    $('tabContenido').hidden = !(puede('contenido_novedades') || puede('contenido_inmuebles') || puede('contenido_convenios'));
+    $('tabUsuarios').hidden = !esSuper();
+    $('tabPermisos').hidden = !esSuper();
+    $('btnNuevo').hidden = !puede('padron_editar');
+
+    var visibles = Array.prototype.filter.call(document.querySelectorAll('.admin-tab'), function (t) { return !t.hidden; });
+    $('sinPermisos').hidden = visibles.length > 0;
+    document.querySelector('.admin-tabs').hidden = visibles.length === 0;
+    if (visibles.length) abrirPestana(visibles[0].dataset.tab);
+    else ['padron', 'importar', 'contenido', 'usuarios', 'permisos'].forEach(function (n) { $('tab-' + n).hidden = true; });
   }
 
   $('formLogin').addEventListener('submit', async function (e) {
@@ -177,17 +201,20 @@
   });
 
   // ── Pestañas ──────────────────────────────────────────────
-  document.querySelectorAll('.admin-tab').forEach(function (tab) {
-    tab.addEventListener('click', function () {
-      var destino = tab.dataset.tab;
-      document.querySelectorAll('.admin-tab').forEach(function (t) {
-        t.classList.toggle('active', t === tab);
-      });
-      ['padron', 'importar', 'usuarios'].forEach(function (nombre) {
-        $('tab-' + nombre).hidden = nombre !== destino;
-      });
-      if (destino === 'usuarios') cargarUsuarios();
+  function abrirPestana(destino) {
+    document.querySelectorAll('.admin-tab').forEach(function (t) {
+      t.classList.toggle('active', t.dataset.tab === destino);
     });
+    ['padron', 'importar', 'contenido', 'usuarios', 'permisos'].forEach(function (nombre) {
+      $('tab-' + nombre).hidden = nombre !== destino;
+    });
+    if (destino === 'contenido') cargarContenido();
+    if (destino === 'usuarios') cargarUsuarios();
+    if (destino === 'permisos') cargarPermisos();
+  }
+
+  document.querySelectorAll('.admin-tab').forEach(function (tab) {
+    tab.addEventListener('click', function () { abrirPestana(tab.dataset.tab); });
   });
 
   // ── Estadísticas ──────────────────────────────────────────
@@ -244,7 +271,9 @@
     if (estado.pagina > totalPaginas) estado.pagina = totalPaginas;
     var inicio = (estado.pagina - 1) * POR_PAGINA;
     var pagina = lista.slice(inicio, inicio + POR_PAGINA);
-    var esSuper = estado.rol === 'superadmin';
+    var pAltaBaja = puede('padron_alta_baja');
+    var pEditar = puede('padron_editar');
+    var pBorrar = puede('padron_borrar');
 
     $('tablaAfiliados').innerHTML = pagina.map(function (a) {
       return '<tr class="' + (a.activo ? '' : 'admin-table__row--baja') + '">' +
@@ -256,11 +285,11 @@
           ? '<span class="admin-estado admin-estado--activo">Activo</span>'
           : '<span class="admin-estado admin-estado--baja">De baja</span>') + '</td>' +
         '<td class="admin-table__acciones">' +
-          (a.activo
+          (!pAltaBaja ? '' : a.activo
             ? '<button type="button" class="admin-icon-btn" data-accion="baja" data-id="' + a.id + '" title="Dar de baja"><i class="ph ph-user-minus"></i></button>'
             : '<button type="button" class="admin-icon-btn admin-icon-btn--ok" data-accion="alta" data-id="' + a.id + '" title="Dar de alta"><i class="ph ph-user-check"></i></button>') +
-          '<button type="button" class="admin-icon-btn" data-accion="editar" data-id="' + a.id + '" title="Editar"><i class="ph ph-pencil-simple"></i></button>' +
-          (esSuper
+          (pEditar ? '<button type="button" class="admin-icon-btn" data-accion="editar" data-id="' + a.id + '" title="Editar"><i class="ph ph-pencil-simple"></i></button>' : '') +
+          (pBorrar
             ? '<button type="button" class="admin-icon-btn admin-icon-btn--danger" data-accion="borrar" data-id="' + a.id + '" title="Borrar definitivamente"><i class="ph ph-trash"></i></button>'
             : '') +
         '</td>' +
@@ -321,7 +350,9 @@
   async function cambiarEstado(af, activo) {
     var res = await sb.from('afiliados').update({ activo: activo }).eq('id', af.id).select('id');
     if (res.error || !res.data || !res.data.length) {
-      toast('No se pudo actualizar. Probá de nuevo.', 'error');
+      toast(res.error && /sin_permiso/.test(res.error.message)
+        ? 'No tenés permiso para dar de alta o de baja.'
+        : 'No se pudo actualizar. Probá de nuevo.', 'error');
       return;
     }
     af.activo = activo;
@@ -333,7 +364,7 @@
   async function borrarAfiliado(af) {
     var res = await sb.from('afiliados').delete().eq('id', af.id).select('id');
     if (res.error || !res.data || !res.data.length) {
-      toast('No se pudo borrar. Solo el superadmin puede borrar afiliados.', 'error');
+      toast('No se pudo borrar. Revisá que tengas permiso para borrar afiliados.', 'error');
       return;
     }
     estado.afiliados = estado.afiliados.filter(function (a) { return a.id !== af.id; });
@@ -381,7 +412,9 @@
 
     if (res.error) {
       var msg = 'No se pudo guardar. Probá de nuevo.';
-      if (res.error.code === '23505') {
+      if (/sin_permiso/.test(res.error.message) || res.error.code === '42501') {
+        msg = 'No tenés permiso para cargar o editar afiliados.';
+      } else if (res.error.code === '23505') {
         msg = /nro_socio/.test(res.error.message)
           ? 'Ese N° de socio ya lo tiene otro afiliado.'
           : 'Ya hay un afiliado cargado con ese DNI.';
@@ -584,7 +617,9 @@
     cargando(boton, false);
 
     if (res.error || !res.data || !res.data.ok) {
-      toast('No se pudo importar. Probá de nuevo.', 'error');
+      toast(res.data && res.data.error === 'sin_permiso'
+        ? 'No tenés permiso para importar el padrón.'
+        : 'No se pudo importar. Probá de nuevo.', 'error');
       return;
     }
     var d = res.data;
@@ -662,6 +697,598 @@
     }
     toast('Se quitó el acceso a ' + email + '.', 'ok');
     cargarUsuarios();
+  });
+
+  // ── Permisos del rol admin (superadmin) ───────────────────
+  var GRUPOS_PERMISOS = [
+    ['Padrón de afiliados', [
+      ['padron_ver', 'Ver el padrón'],
+      ['padron_editar', 'Cargar y editar afiliados'],
+      ['padron_alta_baja', 'Dar de alta y de baja'],
+      ['padron_importar', 'Importar Excel'],
+      ['padron_borrar', 'Borrar afiliados definitivamente']]],
+    ['Contenido del sitio', [
+      ['contenido_novedades', 'Cargar y editar novedades'],
+      ['contenido_inmuebles', 'Cargar y editar loteos y casas'],
+      ['contenido_convenios', 'Cargar y editar convenios']]],
+    ['Diseño del sitio', [
+      ['diseno_secciones', 'Mostrar, ocultar y ordenar secciones'],
+      ['diseno_proximamente', 'Cambiar cards a Próximamente']]],
+    ['Administración', [
+      ['estadisticas_ver', 'Ver estadísticas de credenciales']]]
+  ];
+
+  async function cargarPermisos() {
+    var lista = $('listaPermisos');
+    $('permisosEstado').textContent = '';
+    var res = await sb.rpc('listar_permisos');
+    if (res.error || !res.data || !res.data.ok) {
+      lista.innerHTML = '<p class="admin-card__text">No se pudieron cargar los permisos.</p>';
+      return;
+    }
+    var actuales = res.data.admin || {};
+    lista.innerHTML = GRUPOS_PERMISOS.map(function (g) {
+      return '<div class="admin-permisos__grupo"><p class="admin-permisos__titulo">' + g[0] + '</p>' +
+        g[1].map(function (p) {
+          return '<label class="admin-permisos__item">' +
+            '<input type="checkbox" data-permiso="' + p[0] + '"' + (actuales[p[0]] ? ' checked' : '') + ' />' +
+            '<span>' + p[1] + '</span></label>';
+        }).join('') + '</div>';
+    }).join('') +
+    '<div class="admin-permisos__grupo"><p class="admin-permisos__titulo">Solo superadmin</p>' +
+      '<label class="admin-permisos__item admin-permisos__item--fijo"><i class="ph ph-lock-simple"></i>' +
+      '<span>Gestionar usuarios y permisos</span></label></div>';
+  }
+
+  $('listaPermisos').addEventListener('change', function () {
+    $('permisosEstado').textContent = 'Cambios sin guardar';
+    $('permisosEstado').className = 'admin-permisos__estado admin-permisos__estado--pendiente';
+  });
+
+  $('btnGuardarPermisos').addEventListener('click', async function () {
+    var datos = {};
+    document.querySelectorAll('#listaPermisos [data-permiso]').forEach(function (c) {
+      datos[c.dataset.permiso] = c.checked;
+    });
+    var boton = this;
+    cargando(boton, true, 'Guardando...');
+    var res = await sb.rpc('guardar_permisos', { p_permisos: datos });
+    cargando(boton, false);
+    if (res.error || !res.data || !res.data.ok) {
+      toast('No se pudieron guardar los permisos.', 'error');
+      return;
+    }
+    $('permisosEstado').textContent = 'Permisos guardados';
+    $('permisosEstado').className = 'admin-permisos__estado admin-permisos__estado--ok';
+    toast('Permisos del rol Admin guardados.', 'ok');
+  });
+
+  // ── Contenido del sitio (cards) ───────────────────────────
+  var SECCIONES = {
+    loteos:    { nombre: 'Loteos',    icono: 'ph-map-trifold', permiso: 'contenido_inmuebles', fotos: 1, pagina: 'pages/tu-casa-propia.html', param: 'lote' },
+    casas:     { nombre: 'Casas',     icono: 'ph-house-line',  permiso: 'contenido_inmuebles', fotos: 8, pagina: 'pages/tu-casa-propia.html', param: 'casa' },
+    convenios: { nombre: 'Convenios', icono: 'ph-tag',         permiso: 'contenido_convenios', fotos: 0, pagina: 'pages/convenios.html', param: null },
+    novedades: { nombre: 'Novedades', icono: 'ph-newspaper',   permiso: 'contenido_novedades', fotos: 1, pagina: 'pages/noticias.html', param: 'n' }
+  };
+
+  var SERVICIOS_LOTE = [['agua', 'Agua'], ['luz', 'Luz'], ['gas', 'Gas'], ['cloacas', 'Cloacas'], ['pavimento', 'Pavimento']];
+  var ESTADOS_LOTE = [['disponible', 'Disponible'], ['reservado', 'Reservado'], ['vendido', 'Vendido']];
+  var CATEGORIAS_NOV = [['gremial', 'Gremial'], ['paritarias', 'Paritarias'], ['salud', 'Salud'],
+    ['convenios', 'Convenios'], ['capacitacion', 'Capacitación'], ['legal', 'Legal']];
+  var ICONOS_CONV = [['ph-tag', 'Etiqueta'], ['ph-pill', 'Farmacia'], ['ph-eyeglasses', 'Óptica'],
+    ['ph-book-open', 'Educación'], ['ph-car', 'Automotor'], ['ph-shield-check', 'Seguros'],
+    ['ph-t-shirt', 'Indumentaria'], ['ph-fork-knife', 'Gastronomía'], ['ph-film-strip', 'Entretenimiento'],
+    ['ph-barbell', 'Gimnasio'], ['ph-tooth', 'Odontología'], ['ph-heartbeat', 'Salud'],
+    ['ph-airplane-tilt', 'Turismo'], ['ph-shopping-cart', 'Supermercado'], ['ph-house', 'Hogar'],
+    ['ph-wrench', 'Servicios'], ['ph-graduation-cap', 'Capacitación'], ['ph-baby', 'Infancia']];
+
+  // Campos de cada sección: [clave, etiqueta, tipo, opciones]
+  var CAMPOS = {
+    loteos: [
+      ['titulo', 'Título *', 'texto', { ph: 'Ej: Lote 350 m² — Solares de Gabrielli', req: true }],
+      ['ubicacion', 'Ubicación', 'texto', { ph: 'Ej: Luján de Cuyo, Mendoza' }],
+      ['superficie', 'Superficie (m²)', 'numero', { ph: '350' }],
+      ['estado', 'Estado', 'opciones', { lista: ESTADOS_LOTE }],
+      ['servicios', 'Servicios', 'checks', { lista: SERVICIOS_LOTE }],
+      ['descripcion', 'Descripción', 'area', { filas: 5, ph: 'Medidas, accesos, distancias, para qué es ideal...' }]
+    ],
+    casas: [
+      ['titulo', 'Título *', 'texto', { ph: 'Ej: Modelo A — 2 ambientes', req: true }],
+      ['etiqueta', 'Etiqueta', 'texto', { ph: 'Ej: Modelo A — Starter' }],
+      ['precio', 'Precio', 'texto', { ph: 'Ej: Desde u$s 32.000' }],
+      ['financiacion', 'Financiación', 'texto', { ph: 'Ej: Cuotas indexadas al salario del afiliado' }],
+      ['superficie', 'Superficie (m²)', 'numero', { ph: '60' }],
+      ['dormitorios', 'Dormitorios', 'numero', { ph: '1' }],
+      ['banos', 'Baños', 'numero', { ph: '1' }],
+      ['plazo', 'Plazo de obra (días)', 'numero', { ph: '90' }],
+      ['sistema', 'Sistema constructivo', 'texto', { ph: 'Steel Frame' }],
+      ['estructura', 'Estructura', 'texto', { ph: 'Acero galvanizado' }],
+      ['revestimiento', 'Revestimiento', 'texto', { ph: 'Placa de yeso' }],
+      ['aislacion', 'Aislación', 'texto', { ph: 'Lana de vidrio' }],
+      ['incluye', 'Qué incluye (uno por renglón)', 'lista', { filas: 5, ph: 'Aberturas de aluminio\nPisos cerámicos\n...' }]
+    ],
+    convenios: [
+      ['titulo', 'Rubro o comercio *', 'texto', { ph: 'Ej: Farmacias', req: true }],
+      ['icono', 'Ícono', 'iconos', { lista: ICONOS_CONV }],
+      ['descuento', 'Descuento', 'texto', { ph: 'Ej: 15% de descuento' }],
+      ['texto', 'Descripción', 'area', { filas: 3, ph: 'En qué consiste el beneficio y cómo usarlo' }],
+      ['comercios', 'Comercios adheridos (uno por renglón)', 'lista', { filas: 4, ph: 'Farmacia del Pueblo\nFarmacity' }]
+    ],
+    novedades: [
+      ['titulo', 'Título *', 'texto', { ph: 'Título de la nota', req: true }],
+      ['categoria', 'Categoría', 'opciones', { lista: CATEGORIAS_NOV }],
+      ['fecha', 'Fecha', 'fecha', {}],
+      ['autor', 'Autor', 'texto', { ph: 'Comisión Directiva' }],
+      ['resumen', 'Resumen (lo que se ve en la card)', 'area', { filas: 3, ph: 'Dos o tres renglones que inviten a leer la nota' }],
+      ['cuerpo', 'Nota completa', 'area', { filas: 10, ayuda: 'Dejá un renglón en blanco entre párrafos. ## al principio = subtítulo · - al principio = ítem de lista · **texto** = negrita · [texto](enlace) = link' }]
+    ]
+  };
+
+  var cont = {
+    items: [],
+    filtro: 'todas',
+    editando: null,
+    seccion: null,
+    fotos: []          // { ruta } ya subida, o { archivo, vista } nueva
+  };
+
+  function seccionesPermitidas() {
+    return Object.keys(SECCIONES).filter(function (s) { return puede(SECCIONES[s].permiso); });
+  }
+
+  function urlFoto(ruta) {
+    if (!ruta) return '';
+    if (/^https?:\/\//.test(ruta)) return ruta;
+    return sb.storage.from('contenido').getPublicUrl(ruta).data.publicUrl;
+  }
+
+  function enlaceSitio(it) {
+    var s = SECCIONES[it.seccion];
+    var url = new URL(s.pagina, location.href);
+    if (s.param) url.searchParams.set(s.param, it.id);
+    return url.href;
+  }
+
+  function hoyISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function fechaCorta(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+
+  async function cargarContenido() {
+    var permitidas = seccionesPermitidas();
+    var res = await sb.from('contenido_items').select('*').in('seccion', permitidas)
+      .order('orden', { ascending: true }).order('creado', { ascending: false });
+    if (res.error) {
+      $('listaContenido').innerHTML = '<div class="admin-empty"><i class="ph ph-warning"></i><p>No se pudo cargar el contenido. ' +
+        (res.error.code === '42P01' || res.error.code === 'PGRST205' ? 'Falta correr <strong>05_contenido.sql</strong> en Supabase.' : 'Revisá tu conexión.') + '</p></div>';
+      return;
+    }
+    cont.items = res.data || [];
+    renderFiltroSecciones();
+    renderContenido();
+  }
+
+  function renderFiltroSecciones() {
+    var permitidas = seccionesPermitidas();
+    if (permitidas.indexOf(cont.filtro) === -1) cont.filtro = 'todas';
+    var botones = [['todas', 'Todas', 'ph-squares-four']].concat(permitidas.map(function (s) {
+      return [s, SECCIONES[s].nombre, SECCIONES[s].icono];
+    }));
+    $('filtroSeccion').innerHTML = botones.map(function (b) {
+      var n = b[0] === 'todas' ? cont.items.length : cont.items.filter(function (i) { return i.seccion === b[0]; }).length;
+      return '<button type="button" class="admin-segmento__btn' + (cont.filtro === b[0] ? ' active' : '') + '" data-filtro="' + b[0] + '">' +
+        '<i class="ph ' + b[2] + '"></i> ' + b[1] + ' <span>' + n + '</span></button>';
+    }).join('');
+  }
+
+  function itemsDeSeccion(seccion) {
+    var lista = cont.items.filter(function (i) { return i.seccion === seccion; });
+    if (seccion === 'novedades') {
+      lista.sort(function (a, b) {
+        var fa = (a.datos && a.datos.fecha) || '', fb = (b.datos && b.datos.fecha) || '';
+        return fa < fb ? 1 : fa > fb ? -1 : 0;
+      });
+    } else {
+      lista.sort(function (a, b) { return a.orden - b.orden; });
+    }
+    return lista;
+  }
+
+  function resumenItem(it) {
+    var d = it.datos || {};
+    switch (it.seccion) {
+      case 'loteos': return [d.ubicacion, d.superficie ? d.superficie + ' m²' : '', (ESTADOS_LOTE.filter(function (e) { return e[0] === d.estado; })[0] || [])[1]].filter(Boolean).join(' · ');
+      case 'casas': return [d.precio, d.superficie ? d.superficie + ' m²' : '', it.fotos.length + ' foto' + (it.fotos.length === 1 ? '' : 's')].filter(Boolean).join(' · ');
+      case 'convenios': return [d.descuento, (d.comercios || []).length ? (d.comercios.length + ' comercio' + (d.comercios.length === 1 ? '' : 's')) : ''].filter(Boolean).join(' · ');
+      case 'novedades': return [fechaCorta(d.fecha), (CATEGORIAS_NOV.filter(function (c) { return c[0] === d.categoria; })[0] || [])[1]].filter(Boolean).join(' · ');
+    }
+    return '';
+  }
+
+  function renderContenido() {
+    var secciones = cont.filtro === 'todas' ? seccionesPermitidas() : [cont.filtro];
+    var total = 0, ocultas = 0;
+    var html = secciones.map(function (s) {
+      var lista = itemsDeSeccion(s);
+      total += lista.length;
+      ocultas += lista.filter(function (i) { return !i.visible; }).length;
+      var ordenable = s !== 'novedades';
+      return '<div class="admin-contenido__grupo">' +
+        '<h3 class="admin-contenido__titulo"><i class="ph ' + SECCIONES[s].icono + '"></i> ' + SECCIONES[s].nombre +
+          ' <span>' + lista.length + '</span>' +
+          (s === 'novedades' ? '<small>Se ordenan por fecha</small>' : '') + '</h3>' +
+        (lista.length ? '<ul class="admin-items">' + lista.map(function (it, i) {
+          var miniatura = it.seccion === 'convenios'
+            ? '<span class="admin-item__icono"><i class="ph ' + esc((it.datos && it.datos.icono) || 'ph-tag') + '"></i></span>'
+            : (it.fotos[0] ? '<img class="admin-item__foto" src="' + esc(urlFoto(it.fotos[0])) + '" alt="" loading="lazy" />'
+                           : '<span class="admin-item__icono"><i class="ph ph-image"></i></span>');
+          return '<li class="admin-item' + (it.visible ? '' : ' admin-item--oculta') + '">' +
+            miniatura +
+            '<div class="admin-item__info">' +
+              '<p class="admin-item__titulo">' + esc(it.titulo) +
+                (it.destacado ? ' <span class="admin-item__tag admin-item__tag--destacada"><i class="ph-fill ph-star"></i> Destacada</span>' : '') +
+                (it.visible ? '' : ' <span class="admin-item__tag">Oculta</span>') + '</p>' +
+              '<p class="admin-item__sub">' + esc(resumenItem(it)) + '</p>' +
+            '</div>' +
+            '<div class="admin-item__acciones">' +
+              (ordenable
+                ? '<button type="button" class="admin-icon-btn" data-card="subir" data-id="' + it.id + '" title="Subir"' + (i === 0 ? ' disabled' : '') + '><i class="ph ph-arrow-up"></i></button>' +
+                  '<button type="button" class="admin-icon-btn" data-card="bajar" data-id="' + it.id + '" title="Bajar"' + (i === lista.length - 1 ? ' disabled' : '') + '><i class="ph ph-arrow-down"></i></button>'
+                : '') +
+              '<button type="button" class="admin-icon-btn" data-card="visible" data-id="' + it.id + '" title="' + (it.visible ? 'Ocultar del sitio' : 'Mostrar en el sitio') + '">' +
+                '<i class="ph ' + (it.visible ? 'ph-eye' : 'ph-eye-slash') + '"></i></button>' +
+              (it.visible && SECCIONES[s].param
+                ? '<button type="button" class="admin-icon-btn admin-icon-btn--wa" data-card="compartir" data-id="' + it.id + '" title="Compartir por WhatsApp"><i class="ph ph-whatsapp-logo"></i></button>'
+                : '') +
+              '<button type="button" class="admin-icon-btn" data-card="editar" data-id="' + it.id + '" title="Editar"><i class="ph ph-pencil-simple"></i></button>' +
+              '<button type="button" class="admin-icon-btn admin-icon-btn--danger" data-card="borrar" data-id="' + it.id + '" title="Borrar"><i class="ph ph-trash"></i></button>' +
+            '</div>' +
+          '</li>';
+        }).join('') + '</ul>'
+        : '<p class="admin-contenido__vacio">Todavía no hay cards en esta sección.</p>') +
+      '</div>';
+    }).join('');
+
+    $('listaContenido').innerHTML = html || '<div class="admin-empty"><i class="ph ph-lock-simple"></i><p>No tenés secciones habilitadas.</p></div>';
+    $('contenidoContador').textContent = total + ' card' + (total === 1 ? '' : 's') + (ocultas ? ' · ' + ocultas + ' oculta' + (ocultas === 1 ? '' : 's') : '');
+    $('btnNuevaCard').hidden = !seccionesPermitidas().length;
+  }
+
+  $('filtroSeccion').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-filtro]');
+    if (!b) return;
+    cont.filtro = b.dataset.filtro;
+    renderFiltroSecciones();
+    renderContenido();
+  });
+
+  function itemPorId(id) { return cont.items.filter(function (i) { return i.id === id; })[0]; }
+
+  function errorContenido(error) {
+    if (error && /row-level security|permission/i.test(error.message || '')) return 'No tenés permiso para cambiar esta sección.';
+    return 'No se pudo guardar. Revisá tu conexión e intentá de nuevo.';
+  }
+
+  async function moverCard(it, paso) {
+    var lista = itemsDeSeccion(it.seccion);
+    var i = lista.indexOf(it), j = i + paso;
+    if (j < 0 || j >= lista.length) return;
+    lista.splice(i, 1);
+    lista.splice(j, 0, it);
+    var cambios = [];
+    lista.forEach(function (x, n) { if (x.orden !== n + 1) { x.orden = n + 1; cambios.push(x); } });
+    renderContenido();
+    var resultados = await Promise.all(cambios.map(function (x) {
+      return sb.from('contenido_items').update({ orden: x.orden }).eq('id', x.id);
+    }));
+    var fallo = resultados.filter(function (r) { return r.error; })[0];
+    if (fallo) { toast(errorContenido(fallo.error), 'error'); cargarContenido(); }
+  }
+
+  $('listaContenido').addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-card]');
+    if (!b) return;
+    var it = itemPorId(b.dataset.id);
+    if (!it) return;
+    var accion = b.dataset.card;
+
+    if (accion === 'subir') return moverCard(it, -1);
+    if (accion === 'bajar') return moverCard(it, 1);
+    if (accion === 'editar') return abrirFormCard(it);
+
+    if (accion === 'compartir') {
+      var texto = { novedades: '📰 ', casas: '🏠 ', loteos: '🏡 ' }[it.seccion] || '';
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto + it.titulo + ' — SEOSEP\n\n' + enlaceSitio(it)), '_blank', 'noopener');
+      return;
+    }
+
+    if (accion === 'visible') {
+      var res = await sb.from('contenido_items').update({ visible: !it.visible }).eq('id', it.id).select();
+      if (res.error || !res.data.length) { toast(errorContenido(res.error), 'error'); return; }
+      it.visible = !it.visible;
+      toast(it.visible ? 'La card ya se ve en el sitio.' : 'La card quedó oculta.', 'ok');
+      renderContenido();
+      return;
+    }
+
+    if (accion === 'borrar') {
+      var ok = await confirmar('¿Borrar esta card?', '"' + it.titulo + '" se borra del sitio y del panel. Si solo querés sacarla un tiempo, usá el ojito para ocultarla.', 'Borrar', true);
+      if (!ok) return;
+      var r = await sb.from('contenido_items').delete().eq('id', it.id).select();
+      if (r.error || !r.data.length) { toast(errorContenido(r.error), 'error'); return; }
+      borrarArchivos(it.fotos);
+      cont.items = cont.items.filter(function (x) { return x.id !== it.id; });
+      toast('Card borrada.', 'ok');
+      renderFiltroSecciones();
+      renderContenido();
+    }
+  });
+
+  function borrarArchivos(rutas) {
+    var propias = (rutas || []).filter(function (r) { return r && !/^https?:\/\//.test(r); });
+    if (propias.length) sb.storage.from('contenido').remove(propias);
+  }
+
+  // ── Formulario de card ────────────────────────────────────
+  function campoHTML(c, valor) {
+    var clave = c[0], etiqueta = c[1], tipo = c[2], op = c[3] || {};
+    var id = 'cc_' + clave;
+    var ph = op.ph ? ' placeholder="' + esc(op.ph) + '"' : '';
+    var req = op.req ? ' required' : '';
+    var control;
+    if (tipo === 'texto') control = '<input type="text" id="' + id + '" value="' + esc(valor) + '"' + ph + req + ' maxlength="200" />';
+    else if (tipo === 'numero') control = '<input type="number" id="' + id + '" min="0" step="1" value="' + esc(valor) + '"' + ph + ' />';
+    else if (tipo === 'fecha') control = '<input type="date" id="' + id + '" value="' + esc(valor || hoyISO()) + '" />';
+    else if (tipo === 'area' || tipo === 'lista') {
+      var texto = tipo === 'lista' && Array.isArray(valor) ? valor.join('\n') : (valor || '');
+      control = '<textarea id="' + id + '" rows="' + (op.filas || 4) + '"' + ph + '>' + esc(texto) + '</textarea>';
+    }
+    else if (tipo === 'opciones') control = '<select id="' + id + '" class="admin-select">' + op.lista.map(function (o) {
+      return '<option value="' + o[0] + '"' + (valor === o[0] ? ' selected' : '') + '>' + o[1] + '</option>';
+    }).join('') + '</select>';
+    else if (tipo === 'checks') control = '<div class="admin-chequeos" id="' + id + '">' + op.lista.map(function (o) {
+      return '<label class="admin-chequeo"><input type="checkbox" value="' + o[0] + '"' +
+        ((valor || []).indexOf(o[0]) !== -1 ? ' checked' : '') + ' /> ' + o[1] + '</label>';
+    }).join('') + '</div>';
+    else if (tipo === 'iconos') control = '<div class="admin-iconos" id="' + id + '" role="radiogroup">' + op.lista.map(function (o, n) {
+      var activo = valor ? valor === o[0] : n === 0;
+      return '<label class="admin-iconos__op" title="' + o[1] + '"><input type="radio" name="' + id + '" value="' + o[0] + '"' + (activo ? ' checked' : '') + ' />' +
+        '<i class="ph ' + o[0] + '"></i></label>';
+    }).join('') + '</div>';
+
+    var ancho = (tipo === 'area' || tipo === 'lista' || tipo === 'checks' || tipo === 'iconos' || clave === 'titulo') ? ' admin-field--ancho' : '';
+    return '<div class="admin-field' + ancho + '"><label for="' + id + '">' + etiqueta + '</label>' + control +
+      (op.ayuda ? '<p class="admin-field__ayuda">' + esc(op.ayuda) + '</p>' : '') + '</div>';
+  }
+
+  function leerCampos(seccion) {
+    var datos = {}, titulo = '';
+    CAMPOS[seccion].forEach(function (c) {
+      var clave = c[0], tipo = c[2], el = $('cc_' + clave), valor;
+      if (tipo === 'checks') valor = Array.prototype.map.call(el.querySelectorAll('input:checked'), function (i) { return i.value; });
+      else if (tipo === 'iconos') { var sel = el.querySelector('input:checked'); valor = sel ? sel.value : 'ph-tag'; }
+      else if (tipo === 'lista') valor = el.value.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
+      else if (tipo === 'numero') valor = el.value === '' ? null : Math.max(0, parseInt(el.value, 10) || 0);
+      else valor = el.value.trim();
+      if (clave === 'titulo') titulo = valor; else datos[clave] = valor;
+    });
+    return { titulo: titulo, datos: datos };
+  }
+
+  function elegirSeccion(seccion) {
+    cont.seccion = seccion;
+    var valores = cont.editando ? Object.assign({ titulo: cont.editando.titulo }, cont.editando.datos) : {};
+    if (!cont.editando && seccion === 'novedades') valores.autor = 'Comisión Directiva';
+    document.querySelectorAll('#cardSecciones [data-seccion]').forEach(function (b) {
+      b.classList.toggle('active', b.dataset.seccion === seccion);
+    });
+    $('cardCampos').innerHTML = '<div class="admin-form__grid">' + CAMPOS[seccion].map(function (c) {
+      return campoHTML(c, valores[c[0]]);
+    }).join('') + '</div>';
+
+    var max = SECCIONES[seccion].fotos;
+    $('cardFotosCampo').hidden = max === 0;
+    $('cardFotosLabel').textContent = max === 1 ? 'Foto' : 'Fotos (hasta ' + max + ')';
+    $('cardFotosAyuda').textContent = max > 1
+      ? 'La primera es la portada. Se achican solas antes de subir (JPG, PNG o WEBP).'
+      : 'Se achica sola antes de subir (JPG, PNG o WEBP).';
+    $('cardFotosInput').multiple = max > 1;
+    if (!cont.editando) cont.fotos = [];
+    else if (cont.editando.seccion !== seccion) cont.fotos = [];
+    renderFotos();
+    $('cardDestacadoCampo').hidden = seccion !== 'novedades';
+    mostrarMsg($('cardError'), '');
+  }
+
+  function abrirFormCard(it) {
+    var permitidas = seccionesPermitidas();
+    if (!permitidas.length) return;
+    cont.editando = it || null;
+    cont.fotos = it ? it.fotos.map(function (r) { return { ruta: r }; }) : [];
+    $('modalCardTitulo').textContent = it ? 'Editar card' : 'Nueva card';
+    $('cardSecciones').innerHTML = permitidas.map(function (s) {
+      var bloqueado = it && it.seccion !== s;
+      return '<button type="button" class="admin-secciones__btn" data-seccion="' + s + '"' + (bloqueado ? ' disabled' : '') + '>' +
+        '<i class="ph ' + SECCIONES[s].icono + '"></i><span>' + SECCIONES[s].nombre + '</span></button>';
+    }).join('');
+    $('cardVisible').checked = it ? it.visible : true;
+    $('cardDestacado').checked = it ? it.destacado : false;
+    var inicial = it ? it.seccion : (cont.filtro !== 'todas' ? cont.filtro : permitidas[0]);
+    elegirSeccion(inicial);
+    abrirModal('modalCard');
+    setTimeout(function () { var t = $('cc_titulo'); if (t) t.focus(); }, 50);
+  }
+
+  $('btnNuevaCard').addEventListener('click', function () { abrirFormCard(null); });
+
+  $('formCard').addEventListener('input', function () { $('cardError').hidden = true; });
+
+  $('cardSecciones').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-seccion]');
+    if (!b || b.disabled || b.dataset.seccion === cont.seccion) return;
+    elegirSeccion(b.dataset.seccion);
+  });
+
+  // ── Fotos ─────────────────────────────────────────────────
+  function renderFotos() {
+    var max = SECCIONES[cont.seccion].fotos;
+    $('cardFotos').innerHTML = cont.fotos.map(function (f, i) {
+      var src = f.vista || urlFoto(f.ruta);
+      return '<div class="admin-fotos__item">' +
+        '<img src="' + esc(src) + '" alt="" />' +
+        (i === 0 && max > 1 ? '<span class="admin-fotos__portada">Portada</span>' : '') +
+        '<div class="admin-fotos__acciones">' +
+          (i > 0 ? '<button type="button" data-foto="izq" data-i="' + i + '" title="Mover antes"><i class="ph ph-caret-left"></i></button>' : '') +
+          '<button type="button" data-foto="quitar" data-i="' + i + '" title="Quitar"><i class="ph ph-x"></i></button>' +
+        '</div>' +
+      '</div>';
+    }).join('') +
+    (cont.fotos.length < max
+      ? '<button type="button" class="admin-fotos__agregar" id="btnAgregarFoto"><i class="ph ph-image-square"></i><span>' +
+        (max === 1 ? 'Elegir foto' : 'Agregar fotos') + '</span></button>'
+      : '');
+  }
+
+  $('cardFotos').addEventListener('click', function (e) {
+    if (e.target.closest('#btnAgregarFoto')) { $('cardFotosInput').click(); return; }
+    var b = e.target.closest('[data-foto]');
+    if (!b) return;
+    var i = parseInt(b.dataset.i, 10);
+    if (b.dataset.foto === 'quitar') cont.fotos.splice(i, 1);
+    if (b.dataset.foto === 'izq') cont.fotos.splice(i - 1, 0, cont.fotos.splice(i, 1)[0]);
+    renderFotos();
+  });
+
+  $('cardFotosInput').addEventListener('change', async function (e) {
+    var max = SECCIONES[cont.seccion].fotos;
+    var archivos = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    var aceptadas = 0;
+    for (var k = 0; k < archivos.length && cont.fotos.length < max; k++) {
+      var a = archivos[k];
+      if (!/^image\/(jpeg|png|webp)$/.test(a.type)) { toast('"' + a.name + '" no es una foto JPG, PNG o WEBP.', 'error'); continue; }
+      try {
+        var blob = await achicarFoto(a);
+        cont.fotos.push({ archivo: blob, vista: URL.createObjectURL(blob) });
+        aceptadas++;
+      } catch (err) {
+        toast('No se pudo leer "' + a.name + '".', 'error');
+      }
+    }
+    if (archivos.length > aceptadas && cont.fotos.length >= max && max > 1) toast('Máximo ' + max + ' fotos por card.', 'error');
+    renderFotos();
+  });
+
+  // Achica la foto a 1600 px como máximo y la pasa a JPG
+  function achicarFoto(archivo) {
+    return new Promise(function (resolver, rechazar) {
+      var img = new Image();
+      var url = URL.createObjectURL(archivo);
+      img.onload = function () {
+        var LADO = 1600;
+        var escala = Math.min(1, LADO / Math.max(img.naturalWidth, img.naturalHeight));
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.naturalWidth * escala);
+        canvas.height = Math.round(img.naturalHeight * escala);
+        var ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(function (b) { b ? resolver(b) : rechazar(new Error('sin imagen')); }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); rechazar(new Error('no es imagen')); };
+      img.src = url;
+    });
+  }
+
+  function idUnico() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+
+  async function subirFotosNuevas(seccion) {
+    var rutas = [], subidas = [];
+    for (var i = 0; i < cont.fotos.length; i++) {
+      var f = cont.fotos[i];
+      if (f.ruta) { rutas.push(f.ruta); continue; }
+      var ruta = seccion + '/' + idUnico() + '.jpg';
+      var res = await sb.storage.from('contenido').upload(ruta, f.archivo, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+      if (res.error) { borrarArchivos(subidas); throw res.error; }
+      subidas.push(ruta);
+      rutas.push(ruta);
+    }
+    return { rutas: rutas, subidas: subidas };
+  }
+
+  $('formCard').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var seccion = cont.seccion;
+    var leido = leerCampos(seccion);
+    if (!leido.titulo) { mostrarMsg($('cardError'), 'Falta el título.', 'error'); $('cc_titulo').focus(); return; }
+    if (seccion === 'novedades' && !leido.datos.fecha) leido.datos.fecha = hoyISO();
+
+    var boton = $('btnGuardarCard');
+    cargando(boton, true, 'Guardando...');
+    mostrarMsg($('cardError'), '');
+
+    var fotos;
+    try {
+      fotos = await subirFotosNuevas(seccion);
+    } catch (err) {
+      cargando(boton, false);
+      mostrarMsg($('cardError'), /security|permission|Unauthorized/i.test(err.message || '')
+        ? 'No tenés permiso para subir fotos en esta sección.'
+        : 'No se pudieron subir las fotos. Revisá tu conexión.', 'error');
+      return;
+    }
+
+    var fila = {
+      seccion: seccion,
+      titulo: leido.titulo,
+      datos: leido.datos,
+      fotos: fotos.rutas,
+      visible: $('cardVisible').checked,
+      destacado: seccion === 'novedades' && $('cardDestacado').checked
+    };
+
+    var res;
+    if (cont.editando) {
+      res = await sb.from('contenido_items').update(fila).eq('id', cont.editando.id).select();
+    } else {
+      var ordenes = cont.items.filter(function (i) { return i.seccion === seccion; }).map(function (i) { return i.orden; });
+      fila.orden = (ordenes.length ? Math.max.apply(null, ordenes) : 0) + 1;
+      res = await sb.from('contenido_items').insert(fila).select();
+    }
+    cargando(boton, false);
+
+    if (res.error || !res.data || !res.data.length) {
+      borrarArchivos(fotos.subidas);
+      mostrarMsg($('cardError'), errorContenido(res.error), 'error');
+      return;
+    }
+
+    if (cont.editando) {
+      var quitadas = cont.editando.fotos.filter(function (r) { return fotos.rutas.indexOf(r) === -1; });
+      borrarArchivos(quitadas);
+    }
+
+    // Una sola novedad destacada a la vez
+    if (fila.destacado) {
+      await sb.from('contenido_items').update({ destacado: false })
+        .eq('seccion', 'novedades').eq('destacado', true).neq('id', res.data[0].id);
+    }
+
+    cont.fotos.forEach(function (f) { if (f.vista) URL.revokeObjectURL(f.vista); });
+    cerrarModal('modalCard');
+    toast(cont.editando ? 'Card actualizada.' : 'Card publicada' + (fila.visible ? ' en el sitio.' : ' (oculta).'), 'ok');
+    cont.editando = null;
+    cargarContenido();
   });
 
   // ── Arranque ──────────────────────────────────────────────

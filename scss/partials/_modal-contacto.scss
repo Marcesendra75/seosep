@@ -275,3 +275,21 @@
     padding: 0.875rem;
   }
 }
+
+// Error al enviar la consulta (se muestra arriba del botón)
+.modal-contacto__error {
+  font-size: $font-size-sm;
+  line-height: 1.5;
+  color: #a93226;
+  background: #fdecea;
+  border-radius: $border-radius-sm;
+  padding: 0.7rem 0.9rem;
+
+  a {
+    color: inherit;
+    font-weight: $font-weight-semibold;
+    text-decoration: underline;
+  }
+
+  &[hidden] { display: none; }
+}

@@ -463,19 +463,22 @@
           <li><a href="gestion-osep.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Gestión ante OSEP</a></li>
           <li><a href="gremial.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Acción Gremial</a></li>
           <li><a href="tu-casa-propia.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Tu Casa Propia</a></li>
-          <li><a href="turismo.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Turismo</a></li>
+          <li><a href="salud.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Salud y Bienestar</a></li>
+          <li><a href="convenios.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Convenios</a></li>
         </ul>
       </div>
+
       <div class="footer__col">
         <h4 class="footer__col-title">Institución</h4>
         <ul class="footer__list">
           <li><a href="../index.html#nosotros" class="footer__list-link"><i class="ph ph-caret-right"></i>Quiénes somos</a></li>
-          <li><a href="../index.html#noticias" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
+          <li><a href="noticias.html" class="footer__list-link"><i class="ph ph-caret-right"></i>Noticias</a></li>
           <li><a href="../index.html#afiliate" class="footer__list-link"><i class="ph ph-caret-right"></i>Afiliarte</a></li>
           <li><a href="../index.html#contacto" class="footer__list-link"><i class="ph ph-caret-right"></i>Contacto</a></li>
-          <li><a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
+          <li><a href="https://www.osepmendoza.com.ar" target="_blank" rel="noopener" class="footer__list-link"><i class="ph ph-caret-right"></i>OSEP Mendoza</a></li>
         </ul>
       </div>
+
       <div class="footer__col">
         <h4 class="footer__col-title">Contacto</h4>
         <ul class="footer__list">
@@ -487,93 +490,12 @@
     <div class="footer__bottom">
       <div class="footer__bottom-inner">
         <span class="footer__copy">© 2026 SEOSEP — Todos los derechos reservados.</span>
-        <a href="https://www.osepmendoza.com.ar" target="_blank" class="footer__osep-link">Obra Social OSEP Mendoza</a>
+        <a href="https://www.osepmendoza.com.ar" target="_blank" rel="noopener" class="footer__osep-link">Obra Social OSEP Mendoza</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      ['modalContacto','modalContactoExito'].forEach(function(id){
-        var el = document.getElementById(id);
-        if (el) el.style.display = 'none';
-      });
-      var toggle = document.getElementById('menuToggle');
-      var menu   = document.getElementById('mobileMenu');
-      if (toggle && menu) {
-        toggle.addEventListener('click', function(){ menu.classList.toggle('open'); });
-        menu.querySelectorAll('a').forEach(function(l){ l.addEventListener('click', function(){ menu.classList.remove('open'); }); });
-      }
-      document.getElementById('modalContacto').addEventListener('click', function(e){ if(e.target===this) cerrarModalContacto(); });
-    });
-
-    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ cerrarModalContacto(); cerrarModalContactoExito(); } });
-
-    function abrirModalContacto(asunto, icono) {
-      var modal = document.getElementById('modalContacto');
-      if (!modal) return;
-      var ai = document.getElementById('mc-asunto');
-      if (ai && asunto) ai.value = asunto;
-      var badge = document.getElementById('mcAsuntoBadge');
-      var bt    = document.getElementById('mcAsuntoBadgeTexto');
-      if (badge && bt && asunto) { bt.textContent = asunto; badge.style.display = 'inline-flex'; }
-      var hi = document.getElementById('mcHeaderIcon');
-      if (hi && icono) hi.className = 'ph ' + icono;
-      modal.style.removeProperty('display');
-      modal.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      var f = modal.querySelector('input[name="mc_nombre"]');
-      if (f) setTimeout(function(){ f.focus(); }, 100);
-    }
-
-    function cerrarModalContacto() {
-      var el = document.getElementById('modalContacto');
-      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
-      document.body.style.overflow = '';
-    }
-
-    function cerrarModalContactoExito() {
-      var el = document.getElementById('modalContactoExito');
-      if (el) { el.classList.remove('open'); el.style.display = 'none'; }
-      document.body.style.overflow = '';
-    }
-
-    function enviarContacto(e) {
-      e.preventDefault();
-      var btn = document.getElementById('mcBtnEnviar');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="ph ph-circle-notch"></i> Enviando...';
-      var nombre   = document.getElementById('mc-nombre').value;
-      var email    = document.getElementById('mc-email').value;
-      var telefono = document.getElementById('mc-telefono').value;
-      var asunto   = document.getElementById('mc-asunto').value;
-      var mensaje  = document.getElementById('mc-mensaje').value;
-      var ejsOk = typeof emailjs !== 'undefined';
-      if (ejsOk) {
-        emailjs.send('YOUR_SERVICE_ID','YOUR_TEMPLATE_ADMIN',{
-          to_email:'seosep.gremio@gmail.com', from_name:nombre, from_email:email,
-          mensaje:'Asunto: '+asunto+'\nTeléfono: '+telefono+'\n\n'+mensaje
-        }).then(mostrarExitoContacto).catch(function(){ fallbackMailto(nombre,email,asunto,mensaje); });
-      } else { fallbackMailto(nombre,email,asunto,mensaje); }
-      btn.disabled = false;
-      btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Enviar consulta';
-    }
-
-    function fallbackMailto(nombre,email,asunto,mensaje){
-      var s=encodeURIComponent('SEOSEP — '+asunto+' — '+nombre);
-      var b=encodeURIComponent('Nombre: '+nombre+'\nEmail: '+email+'\n\n'+mensaje);
-      window.open('mailto:seosep.gremio@gmail.com?subject='+s+'&body='+b);
-      mostrarExitoContacto();
-    }
-
-    function mostrarExitoContacto(){
-      cerrarModalContacto();
-      var ex=document.getElementById('modalContactoExito');
-      if(ex){ ex.style.removeProperty('display'); ex.classList.add('open'); document.body.style.overflow='hidden'; }
-      var f=document.getElementById('formContacto'); if(f) f.reset();
-      var b=document.getElementById('mcAsuntoBadge'); if(b) b.style.display='none';
-    }
-  </script>
+  <script src="../js/modal-contacto.js"></script>
 
   <script src="../js/acceso-panel.js"></script>
 

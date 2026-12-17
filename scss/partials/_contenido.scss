@@ -1,0 +1,119 @@
+// ============================================================
+// _contenido.scss — SEOSEP
+// Cards que se cargan desde el panel (loteos, casas, convenios, novedades)
+// ============================================================
+@use 'variables' as *;
+
+// Mientras llegan las cards de la base, no se muestran las de ejemplo
+.contenido-cargando {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lotes-grid,
+.casas-grid,
+.conv-categorias__grid,
+.noticias-grid-section__grid,
+.news__grid {
+  transition: opacity 0.25s ease;
+}
+
+// Sección sin cards visibles
+.contenido-vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: $spacing-2xl $spacing-lg;
+  color: $text-muted;
+  border: 1px dashed $border-color;
+  border-radius: $border-radius-lg;
+  background: $color-white;
+
+  i {
+    font-size: 2.5rem;
+    color: $primary-light;
+    display: block;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    font-size: $font-size-base;
+  }
+}
+
+// Estado "Vendido" de los lotes
+.lote-card__badge--vendido {
+  background: #64748b;
+  color: $color-white;
+}
+
+.modal-lote__badge--vendido {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+// Botón Compartir por WhatsApp (modales de lotes y casas)
+.compartir-wa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-xs;
+  width: 100%;
+  margin-top: $spacing-sm;
+  padding: 0.7rem 1rem;
+  font-family: inherit;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: #128c4a;
+  background: #e8f8ee;
+  border: 1px solid #bfe9cf;
+  border-radius: $border-radius;
+  cursor: pointer;
+  transition: $transition-fast;
+
+  i {
+    font-size: 1.2rem;
+  }
+
+  &:hover {
+    background: #d4f3e0;
+  }
+}
+
+// Descuento destacado en las cards de convenios
+.conv-card__descuento {
+  display: inline-block;
+  margin-bottom: $spacing-sm;
+  padding: 0.2rem 0.7rem;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
+  color: $primary;
+  background: $primary-pale;
+  border-radius: 100px;
+}
+
+// Novedades de la portada: toda la card abre la nota
+.news-card--link {
+  position: relative;
+  cursor: pointer;
+
+  .news-card__title a {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  &:hover .news-card__title a {
+    color: $primary;
+  }
+}
+
+// Enlaces dentro de las notas
+.modal-noticia__content a {
+  color: $primary;
+  font-weight: $font-weight-semibold;
+}
