@@ -247,24 +247,196 @@
   }
 
   // ── CONVENIOS ─────────────────────────────────────────────
+  var conveniosData = {};
+  window.conveniosData = conveniosData;
+
+  function hoy() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function fechaCortaConv(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || '');
+    return m ? m[3] + '/' + m[2] + '/' + m[1] : '';
+  }
+
   function renderConvenios(items) {
-    if (!items.length) { zonas.convenios.innerHTML = vacio('ph-tag', 'Muy pronto vas a ver acá los convenios vigentes.'); return; }
-    zonas.convenios.innerHTML = items.map(function (it) {
+    vaciar(conveniosData);
+    var vigentes = items.filter(function (it) {
+      var v = it.datos && it.datos.vigencia;
+      return !v || v >= hoy();
+    });
+    if (!vigentes.length) { zonas.convenios.innerHTML = vacio('ph-tag', 'Muy pronto vas a ver acá los convenios vigentes.'); return; }
+    zonas.convenios.innerHTML = vigentes.map(function (it) {
       var d = it.datos || {};
+      conveniosData[it.id] = it;
       var icono = /^ph-[a-z-]+$/.test(d.icono || '') ? d.icono : 'ph-tag';
       var comercios = (d.comercios || []).filter(Boolean);
-      return '<div class="conv-card">' +
-        (it.fotos && it.fotos[0]
-          ? '<div class="conv-card__icon conv-card__icon--logo"><img src="' + esc(foto(it.fotos[0])) + '" alt="' + esc(it.titulo) + '" loading="lazy" /></div>'
+      return '<div class="conv-card conv-card--detalle" role="button" tabindex="0" data-convenio="' + esc(it.id) + '" aria-label="Ver el convenio ' + esc(it.titulo) + '">' +
+        (d.logo
+          ? '<div class="conv-card__icon conv-card__icon--logo"><img src="' + esc(foto(d.logo)) + '" alt="' + esc(it.titulo) + '" loading="lazy" /></div>'
           : '<div class="conv-card__icon"><i class="ph ' + icono + '"></i></div>') +
         '<h3 class="conv-card__title">' + esc(it.titulo) + '</h3>' +
         (d.descuento ? '<p class="conv-card__descuento">' + esc(d.descuento) + '</p>' : '') +
         (d.texto ? '<p class="conv-card__text">' + esc(d.texto) + '</p>' : '') +
-        (comercios.length ? '<div class="conv-card__empresas">' + comercios.map(function (c) {
-          return '<span class="conv-card__empresa">' + esc(c) + '</span>';
-        }).join('') + '</div>' : '') +
+        (comercios.length ? '<div class="conv-card__empresas">' + comercios.slice(0, 4).map(function (c) {
+          return '<span class="conv-card__empresa">' + esc(c.split(/\s+[—-]\s+/)[0]) + '</span>';
+        }).join('') + (comercios.length > 4 ? '<span class="conv-card__empresa">+' + (comercios.length - 4) + '</span>' : '') + '</div>' : '') +
+        '<span class="conv-card__ver">Ver convenio <i class="ph ph-arrow-right"></i></span>' +
       '</div>';
     }).join('');
+  }
+
+  // Modal de detalle (mismo estilo que el de las casas)
+  var modalConv = null, convActual = null, convFoto = 0;
+
+  function crearModalConvenio() {
+    if (modalConv) return modalConv;
+    modalConv = document.createElement('div');
+    modalConv.className = 'modal-casa modal-conv';
+    modalConv.id = 'modalConvenio';
+    modalConv.setAttribute('role', 'dialog');
+    modalConv.setAttribute('aria-modal', 'true');
+    modalConv.setAttribute('aria-labelledby', 'modalConvTitulo');
+    modalConv.innerHTML =
+      '<div class="modal-casa__box">' +
+        '<div class="modal-casa__gallery" id="modalConvGaleria">' +
+          '<div class="modal-casa__gallery-slides" id="modalConvSlides"></div>' +
+          '<button type="button" class="modal-casa__gallery-btn modal-casa__gallery-btn--prev" id="modalConvPrev" aria-label="Foto anterior"><i class="ph ph-caret-left"></i></button>' +
+          '<button type="button" class="modal-casa__gallery-btn modal-casa__gallery-btn--next" id="modalConvNext" aria-label="Foto siguiente"><i class="ph ph-caret-right"></i></button>' +
+          '<div class="modal-casa__gallery-counter" id="modalConvContador"></div>' +
+        '</div>' +
+        '<div class="modal-casa__content" id="modalConvContenido"></div>' +
+        '<button type="button" class="modal-casa__close" id="modalConvCerrar" aria-label="Cerrar"><i class="ph ph-x"></i></button>' +
+      '</div>';
+    document.body.appendChild(modalConv);
+    modalConv.addEventListener('click', function (e) { if (e.target === modalConv) cerrarConvenio(); });
+    modalConv.querySelector('#modalConvCerrar').addEventListener('click', cerrarConvenio);
+    modalConv.querySelector('#modalConvPrev').addEventListener('click', function () { moverFotoConv(-1); });
+    modalConv.querySelector('#modalConvNext').addEventListener('click', function () { moverFotoConv(1); });
+    document.addEventListener('keydown', function (e) {
+      if (!modalConv.classList.contains('open')) return;
+      if (e.key === 'Escape') cerrarConvenio();
+      if (e.key === 'ArrowLeft') moverFotoConv(-1);
+      if (e.key === 'ArrowRight') moverFotoConv(1);
+    });
+    return modalConv;
+  }
+
+  function fotosDetalle(it) {
+    var d = it.datos || {};
+    var lista = (it.fotos || []).filter(Boolean);
+    if (!lista.length && d.logo) lista = [d.logo];
+    return lista.map(foto);
+  }
+
+  function moverFotoConv(paso) {
+    if (!convActual) return;
+    var total = fotosDetalle(convActual).length;
+    if (total < 2) return;
+    convFoto = (convFoto + paso + total) % total;
+    modalConv.querySelector('#modalConvSlides').style.transform = 'translateX(-' + (convFoto * 100) + '%)';
+    modalConv.querySelector('#modalConvContador').textContent = (convFoto + 1) + ' / ' + total;
+  }
+
+  function lista(titulo, items, icono) {
+    items = (items || []).filter(Boolean);
+    if (!items.length) return '';
+    return '<div class="modal-casa__includes">' +
+      '<p class="modal-casa__includes-title">' + titulo + '</p>' +
+      '<div class="modal-conv__lista">' + items.map(function (x) {
+        return '<div class="modal-casa__includes-item"><i class="ph ' + icono + '"></i>' + esc(x) + '</div>';
+      }).join('') + '</div>' +
+    '</div>';
+  }
+
+  function enlaceContacto(texto) {
+    var t = String(texto || '').trim();
+    if (!t) return '';
+    var url = null;
+    if (/^https?:\/\//i.test(t)) url = t;
+    else if (/^(www\.|[a-z0-9-]+\.(com|com\.ar|ar|net|org)(\/|$))/i.test(t) || /^instagram\.com\//i.test(t)) url = 'https://' + t;
+    if (url) return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
+    var tel = t.replace(/[^\d+]/g, '');
+    if (tel.length >= 7 && tel.length <= 15 && !/[a-z]/i.test(t)) return '<a href="tel:' + esc(tel) + '">' + esc(t) + '</a>';
+    return esc(t);
+  }
+
+  function abrirConvenio(id) {
+    var it = conveniosData[id];
+    if (!it) return;
+    crearModalConvenio();
+    convActual = it;
+    convFoto = 0;
+    var d = it.datos || {};
+    var fotos = fotosDetalle(it);
+    var soloLogo = !(it.fotos || []).filter(Boolean).length && !!d.logo;
+
+    modalConv.classList.toggle('modal-conv--sin-fotos', !fotos.length);
+    modalConv.classList.toggle('modal-conv--logo', soloLogo);
+    modalConv.querySelector('#modalConvSlides').style.transform = 'translateX(0)';
+    modalConv.querySelector('#modalConvSlides').innerHTML = fotos.map(function (f) {
+      return '<div class="modal-casa__gallery-slide"><img src="' + esc(f) + '" alt="' + esc(it.titulo) + '" loading="lazy" /></div>';
+    }).join('');
+    modalConv.querySelector('#modalConvPrev').hidden = fotos.length < 2;
+    modalConv.querySelector('#modalConvNext').hidden = fotos.length < 2;
+    modalConv.querySelector('#modalConvContador').hidden = fotos.length < 2;
+    modalConv.querySelector('#modalConvContador').textContent = '1 / ' + fotos.length;
+
+    var firmado = d.mostrar_firmado === false ? [] : (d.firmado || []).filter(Boolean);
+    var html =
+      '<span class="modal-casa__tag">Convenio SEOSEP</span>' +
+      '<h2 class="modal-casa__title" id="modalConvTitulo">' + esc(it.titulo) + '</h2>' +
+      (d.descuento ? '<p class="modal-casa__price">' + esc(d.descuento) + '</p>' : '') +
+      (d.vigencia ? '<p class="modal-casa__financing"><i class="ph ph-calendar-check"></i><span>Vigente hasta el ' + esc(fechaCortaConv(d.vigencia)) + '</span></p>' : '') +
+      (d.texto ? '<p class="modal-conv__texto">' + esc(d.texto) + '</p>' : '') +
+      lista('Beneficios', d.beneficios, 'ph-check-circle') +
+      lista('Locales adheridos', d.comercios, 'ph-map-pin') +
+      (d.como_usar ? '<div class="modal-casa__includes"><p class="modal-casa__includes-title">Cómo usarlo</p><p class="modal-conv__texto">' + esc(d.como_usar) + '</p></div>' : '') +
+      (d.contacto ? '<div class="modal-casa__includes"><p class="modal-casa__includes-title">Contacto del comercio</p><p class="modal-conv__texto">' + enlaceContacto(d.contacto) + '</p></div>' : '') +
+      (firmado.length
+        ? '<div class="modal-casa__includes"><p class="modal-casa__includes-title">Convenio firmado</p><div class="modal-conv__firmado">' +
+            firmado.map(function (r, i) {
+              return '<a href="' + esc(foto(r)) + '" target="_blank" rel="noopener" title="Ver hoja ' + (i + 1) + ' en grande">' +
+                '<img src="' + esc(foto(r)) + '" alt="Convenio firmado, hoja ' + (i + 1) + '" loading="lazy" /></a>';
+            }).join('') +
+          '</div></div>'
+        : '') +
+      '<a href="#" class="modal-casa__btn" id="modalConvConsultar"><i class="ph ph-chat-circle-text"></i> Consultar por este convenio</a>' +
+      '<button type="button" class="compartir-wa" id="modalConvCompartir"><i class="ph ph-whatsapp-logo"></i> Compartir por WhatsApp</button>';
+    var contenido = modalConv.querySelector('#modalConvContenido');
+    contenido.innerHTML = html;
+    contenido.scrollTop = 0;
+    contenido.querySelector('#modalConvConsultar').addEventListener('click', function (e) {
+      e.preventDefault();
+      cerrarConvenio();
+      if (window.abrirModalContacto) setTimeout(function () { window.abrirModalContacto('Convenio: ' + it.titulo, 'ph-tag'); }, 200);
+    });
+    contenido.querySelector('#modalConvCompartir').addEventListener('click', function () {
+      compartir('🏷️ Convenio SEOSEP: ' + it.titulo + (d.descuento ? ' — ' + d.descuento : ''), enlace('convenio', it.id));
+    });
+
+    modalConv.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { modalConv.querySelector('#modalConvCerrar').focus(); }, 50);
+  }
+
+  function cerrarConvenio() {
+    if (!modalConv) return;
+    modalConv.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  window.abrirConvenio = abrirConvenio;
+
+  if (zonas.convenios) {
+    zonas.convenios.addEventListener('click', function (e) {
+      var card = e.target.closest('[data-convenio]');
+      if (card) abrirConvenio(card.dataset.convenio);
+    });
+    zonas.convenios.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      var card = e.target.closest('[data-convenio]');
+      if (card) { e.preventDefault(); abrirConvenio(card.dataset.convenio); }
+    });
   }
 
   // ── NOVEDADES ─────────────────────────────────────────────
@@ -377,7 +549,8 @@
 
   // ── Abrir directo desde un enlace compartido ──────────────
   function abrirDesdeEnlace() {
-    var n = parametro('n'), l = parametro('lote'), c = parametro('casa');
+    var n = parametro('n'), l = parametro('lote'), c = parametro('casa'), cv = parametro('convenio');
+    if (cv && conveniosData[cv]) abrirConvenio(cv);
     if (n && window.noticias && window.noticias[n] && window.abrirNoticia) window.abrirNoticia(n);
     var lotes = window.lotesData || (typeof lotesData !== 'undefined' ? lotesData : null);
     var casas = window.casasData || (typeof casasData !== 'undefined' ? casasData : null);

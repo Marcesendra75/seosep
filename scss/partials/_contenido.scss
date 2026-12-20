@@ -3,6 +3,7 @@
 // Cards que se cargan desde el panel (loteos, casas, convenios, novedades)
 // ============================================================
 @use 'variables' as *;
+@use 'mixins' as *;
 
 // Mientras llegan las cards de la base, no se muestran las de ejemplo
 .contenido-cargando {
@@ -134,3 +135,101 @@
 }
 
 .conv-card:hover .conv-card__icon--logo { background: $color-white; }
+
+// ============================================================
+// Convenios: card con detalle + modal (mismo estilo que casas)
+// ============================================================
+.conv-card--detalle {
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba($primary, 0.35), $shadow-lg;
+  }
+}
+
+.conv-card__ver {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-semibold;
+  color: $primary;
+
+  i { transition: transform 0.2s ease; }
+}
+
+.conv-card--detalle:hover .conv-card__ver i { transform: translateX(4px); }
+
+.modal-conv {
+  // En celular la caja entera scrollea (foto arriba, detalle abajo)
+  .modal-casa__box {
+    position: relative;
+    overflow-y: auto;
+
+    @include respond-to(lg) { overflow: hidden; }
+  }
+
+  .modal-casa__content {
+    max-height: none;
+
+    @include respond-to(lg) { max-height: 92vh; }
+  }
+
+  .modal-casa__gallery {
+    min-height: 260px;
+
+    @include respond-to(lg) { min-height: 500px; }
+  }
+
+  // Sin fotos: una sola columna
+  &--sin-fotos {
+    .modal-casa__gallery { display: none; }
+    .modal-casa__box { max-width: 640px; grid-template-columns: 1fr; }
+    .modal-casa__close { background: $primary-pale; }
+  }
+
+  // Solo logo: se ve entero sobre fondo claro
+  &--logo {
+    .modal-casa__gallery { background: $bg-light; }
+    .modal-casa__gallery-slide img { object-fit: contain; padding: $spacing-xl; }
+  }
+
+  &__texto {
+    font-size: $font-size-base;
+    color: $text-medium;
+    line-height: 1.6;
+    margin-bottom: $spacing-lg;
+
+    a { color: $primary; font-weight: $font-weight-semibold; word-break: break-word; }
+  }
+
+  &__lista {
+    display: grid;
+    gap: $spacing-sm;
+
+    .modal-casa__includes-item { align-items: flex-start; line-height: 1.45; }
+    .modal-casa__includes-item i { margin-top: 2px; }
+  }
+
+  &__firmado {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: $spacing-sm;
+
+    a {
+      display: block;
+      aspect-ratio: 3 / 4;
+      border: 1px solid $border-color;
+      border-radius: $border-radius-sm;
+      overflow: hidden;
+      background: $bg-light;
+      transition: $transition-fast;
+
+      &:hover { border-color: $primary; box-shadow: $shadow-md; }
+    }
+
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  }
+}

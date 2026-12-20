@@ -585,6 +585,7 @@
     position: relative;
     min-height: 320px;
     background: $color-black;
+    overflow: hidden; // las fotos siguientes no tapan la ficha
 
     @include respond-to(lg) {
       min-height: 500px;

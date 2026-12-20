@@ -850,7 +850,7 @@
   var SECCIONES = {
     loteos:    { nombre: 'Loteos',    icono: 'ph-map-trifold', permiso: 'contenido_inmuebles', fotos: 1, pagina: 'pages/tu-casa-propia.html', param: 'lote' },
     casas:     { nombre: 'Casas',     icono: 'ph-house-line',  permiso: 'contenido_inmuebles', fotos: 8, pagina: 'pages/tu-casa-propia.html', param: 'casa' },
-    convenios: { nombre: 'Convenios', icono: 'ph-tag',         permiso: 'contenido_convenios', fotos: 1, pagina: 'pages/convenios.html', param: null },
+    convenios: { nombre: 'Convenios', icono: 'ph-tag',         permiso: 'contenido_convenios', fotos: 1, pagina: 'pages/convenios.html', param: 'convenio' },
     novedades: { nombre: 'Novedades', icono: 'ph-newspaper',   permiso: 'contenido_novedades', fotos: 1, pagina: 'pages/noticias.html', param: 'n' }
   };
 
@@ -893,9 +893,14 @@
     convenios: [
       ['titulo', 'Rubro o comercio *', 'texto', { ph: 'Ej: Farmacias', req: true }],
       ['icono', 'Ícono', 'iconos', { lista: ICONOS_CONV }],
-      ['descuento', 'Descuento', 'texto', { ph: 'Ej: 15% de descuento' }],
-      ['texto', 'Descripción', 'area', { filas: 3, ph: 'En qué consiste el beneficio y cómo usarlo' }],
-      ['comercios', 'Comercios adheridos (uno por renglón)', 'lista', { filas: 4, ph: 'Farmacia del Pueblo\nFarmacity' }]
+      ['descuento', 'Descuento destacado', 'texto', { ph: 'Ej: 25% de descuento' }],
+      ['texto', 'Descripción breve (se ve en la card)', 'area', { filas: 3, ph: 'En qué consiste el convenio, en dos o tres renglones' }],
+      ['beneficios', 'Beneficios (uno por renglón)', 'lista', { filas: 4, ph: '25% en armazones y cristales\n15% en lentes de contacto\nHasta 6 cuotas sin interés' }],
+      ['comercios', 'Locales adheridos (uno por renglón)', 'lista', { filas: 4, ph: 'Óptica Centro — Av. San Martín 1234, Ciudad\nÓptica Express — Godoy Cruz' }],
+      ['como_usar', 'Cómo se usa el beneficio', 'area', { filas: 2, ph: 'Presentá tu credencial digital SEOSEP y el DNI en el local.' }],
+      ['vigencia', 'Vigente hasta (opcional)', 'fecha', { opcional: true, ayuda: 'Pasada esa fecha, el convenio deja de verse en el sitio.' }],
+      ['contacto', 'Teléfono, web o Instagram del comercio (opcional)', 'texto', { ph: 'Ej: 261 555-1234 · instagram.com/opticacentro' }],
+      ['mostrar_firmado', 'Mostrar el convenio firmado en el sitio', 'check', { def: true, ayuda: 'Si lo destildás, las fotos del convenio firmado quedan guardadas solo en el panel.' }]
     ],
     novedades: [
       ['titulo', 'Título *', 'texto', { ph: 'Título de la nota', req: true }],
@@ -907,12 +912,44 @@
     ]
   };
 
+  // Zonas de fotos de cada sección (convenios tiene logo, fotos y convenio firmado)
+  var ZONAS_FOTOS = {
+    loteos: [{ clave: 'fotos', etiqueta: 'Foto', max: 1,
+      ayuda: 'Podés subirla desde la compu o elegirla de la galería (las que ya están en el Storage).' }],
+    casas: [{ clave: 'fotos', etiqueta: 'Fotos (hasta 8)', max: 8,
+      ayuda: 'La primera es la portada. Podés subirlas desde la compu o elegirlas de la galería.' }],
+    novedades: [{ clave: 'fotos', etiqueta: 'Foto', max: 1,
+      ayuda: 'Podés subirla desde la compu o elegirla de la galería (las que ya están en el Storage).' }],
+    convenios: [
+      { clave: 'logo', etiqueta: 'Logo del comercio (opcional)', max: 1,
+        ayuda: 'Se ve en la card. Si no cargás logo, se muestra el ícono.' },
+      { clave: 'fotos', etiqueta: 'Fotos del convenio (hasta 10)', max: 10,
+        ayuda: 'Locales, productos, promociones. Se ven en el detalle; la primera es la portada.' },
+      { clave: 'firmado', etiqueta: 'Convenio firmado (hasta 6 fotos)', max: 6,
+        ayuda: 'Fotos o escaneo de cada hoja del convenio firmado.' }
+    ]
+  };
+
+  function zonasDe(seccion) { return ZONAS_FOTOS[seccion] || []; }
+  function zonaInfo(clave) { return zonasDe(cont.seccion).filter(function (z) { return z.clave === clave; })[0]; }
+  function fotosVacias(seccion) {
+    var z = {};
+    zonasDe(seccion).forEach(function (x) { z[x.clave] = []; });
+    return z;
+  }
+  function todasLasFotos() {
+    var lista = [];
+    Object.keys(cont.zonas || {}).forEach(function (k) { lista = lista.concat(cont.zonas[k]); });
+    return lista;
+  }
+
   var cont = {
     items: [],
     filtro: 'todas',
     editando: null,
     seccion: null,
-    fotos: []          // { ruta } ya subida, o { archivo, vista } nueva
+    zonas: {},         // por zona: [{ ruta } ya subida, o { archivo, vista } nueva]
+    zonaActiva: 'fotos'
   };
 
   function seccionesPermitidas() {
@@ -987,7 +1024,13 @@
     switch (it.seccion) {
       case 'loteos': return [d.ubicacion, d.superficie ? d.superficie + ' m²' : '', (ESTADOS_LOTE.filter(function (e) { return e[0] === d.estado; })[0] || [])[1]].filter(Boolean).join(' · ');
       case 'casas': return [d.precio, d.superficie ? d.superficie + ' m²' : '', it.fotos.length + ' foto' + (it.fotos.length === 1 ? '' : 's')].filter(Boolean).join(' · ');
-      case 'convenios': return [d.descuento, (d.comercios || []).length ? (d.comercios.length + ' comercio' + (d.comercios.length === 1 ? '' : 's')) : ''].filter(Boolean).join(' · ');
+      case 'convenios': return [
+        d.vigencia && d.vigencia < hoyISO() ? 'VENCIDO (no se ve en el sitio)' : d.vigencia ? 'Hasta ' + fechaCorta(d.vigencia) : '',
+        d.descuento,
+        (d.comercios || []).length ? (d.comercios.length + ' local' + (d.comercios.length === 1 ? '' : 'es')) : '',
+        it.fotos.length ? it.fotos.length + ' foto' + (it.fotos.length === 1 ? '' : 's') : '',
+        (d.firmado || []).length ? 'convenio firmado ✓' : ''
+      ].filter(Boolean).join(' · ');
       case 'novedades': return [fechaCorta(d.fecha), (CATEGORIAS_NOV.filter(function (c) { return c[0] === d.categoria; })[0] || [])[1]].filter(Boolean).join(' · ');
     }
     return '';
@@ -1006,9 +1049,10 @@
           ' <span>' + lista.length + '</span>' +
           (s === 'novedades' ? '<small>Se ordenan por fecha</small>' : '') + '</h3>' +
         (lista.length ? '<ul class="admin-items">' + lista.map(function (it, i) {
-          var miniatura = it.seccion === 'convenios' && !it.fotos[0]
+          var portada = it.seccion === 'convenios' ? (it.datos && it.datos.logo) || it.fotos[0] : it.fotos[0];
+          var miniatura = it.seccion === 'convenios' && !portada
             ? '<span class="admin-item__icono"><i class="ph ' + esc((it.datos && it.datos.icono) || 'ph-tag') + '"></i></span>'
-            : (it.fotos[0] ? '<img class="admin-item__foto" src="' + esc(urlFoto(it.fotos[0])) + '" alt="" loading="lazy" />'
+            : (portada ? '<img class="admin-item__foto" src="' + esc(urlFoto(portada)) + '" alt="" loading="lazy" />'
                            : '<span class="admin-item__icono"><i class="ph ph-image"></i></span>');
           return '<li class="admin-item' + (it.visible ? '' : ' admin-item--oculta') + '">' +
             miniatura +
@@ -1085,7 +1129,7 @@
     if (accion === 'editar') return abrirFormCard(it);
 
     if (accion === 'compartir') {
-      var texto = { novedades: '📰 ', casas: '🏠 ', loteos: '🏡 ' }[it.seccion] || '';
+      var texto = { novedades: '📰 ', casas: '🏠 ', loteos: '🏡 ', convenios: '🏷️ ' }[it.seccion] || '';
       window.open('https://wa.me/?text=' + encodeURIComponent(texto + it.titulo + ' — SEOSEP\n\n' + enlaceSitio(it)), '_blank', 'noopener');
       return;
     }
@@ -1125,7 +1169,12 @@
     var control;
     if (tipo === 'texto') control = '<input type="text" id="' + id + '" value="' + esc(valor) + '"' + ph + req + ' maxlength="200" />';
     else if (tipo === 'numero') control = '<input type="number" id="' + id + '" min="0" step="1" value="' + esc(valor) + '"' + ph + ' />';
-    else if (tipo === 'fecha') control = '<input type="date" id="' + id + '" value="' + esc(valor || hoyISO()) + '" />';
+    else if (tipo === 'fecha') control = '<input type="date" id="' + id + '" value="' + esc(valor || (op.opcional ? '' : hoyISO())) + '" />';
+    else if (tipo === 'check') {
+      var marcado = valor === undefined || valor === null ? !!op.def : !!valor;
+      control = '<label class="admin-check admin-check--simple"><input type="checkbox" id="' + id + '"' + (marcado ? ' checked' : '') +
+        ' /><span>' + esc(etiqueta) + '</span></label>';
+    }
     else if (tipo === 'area' || tipo === 'lista') {
       var texto = tipo === 'lista' && Array.isArray(valor) ? valor.join('\n') : (valor || '');
       control = '<textarea id="' + id + '" rows="' + (op.filas || 4) + '"' + ph + '>' + esc(texto) + '</textarea>';
@@ -1143,8 +1192,8 @@
         '<i class="ph ' + o[0] + '"></i></label>';
     }).join('') + '</div>';
 
-    var ancho = (tipo === 'area' || tipo === 'lista' || tipo === 'checks' || tipo === 'iconos' || clave === 'titulo') ? ' admin-field--ancho' : '';
-    return '<div class="admin-field' + ancho + '"><label for="' + id + '">' + etiqueta + '</label>' + control +
+    var ancho = (tipo === 'area' || tipo === 'lista' || tipo === 'checks' || tipo === 'iconos' || tipo === 'check' || clave === 'titulo') ? ' admin-field--ancho' : '';
+    return '<div class="admin-field' + ancho + '">' + (tipo === 'check' ? '' : '<label for="' + id + '">' + etiqueta + '</label>') + control +
       (op.ayuda ? '<p class="admin-field__ayuda">' + esc(op.ayuda) + '</p>' : '') + '</div>';
   }
 
@@ -1156,6 +1205,7 @@
       else if (tipo === 'iconos') { var sel = el.querySelector('input:checked'); valor = sel ? sel.value : 'ph-tag'; }
       else if (tipo === 'lista') valor = el.value.split('\n').map(function (l) { return l.trim(); }).filter(Boolean);
       else if (tipo === 'numero') valor = el.value === '' ? null : Math.max(0, parseInt(el.value, 10) || 0);
+      else if (tipo === 'check') valor = el.checked;
       else valor = el.value.trim();
       if (clave === 'titulo') titulo = valor; else datos[clave] = valor;
     });
@@ -1173,17 +1223,7 @@
       return campoHTML(c, valores[c[0]]);
     }).join('') + '</div>';
 
-    var max = SECCIONES[seccion].fotos;
-    $('cardFotosCampo').hidden = max === 0;
-    $('cardFotosLabel').textContent = seccion === 'convenios' ? 'Logo (opcional)' : max === 1 ? 'Foto' : 'Fotos (hasta ' + max + ')';
-    $('cardFotosAyuda').textContent = max > 1
-      ? 'La primera es la portada. Podés subirlas desde la compu o elegirlas de la galería (las que ya están en el Storage).'
-      : seccion === 'convenios'
-        ? 'Si no cargás logo, se muestra el ícono. Podés subirlo o elegirlo de la galería.'
-        : 'Podés subirla desde la compu o elegirla de la galería (las que ya están en el Storage).';
-    $('cardFotosInput').multiple = max > 1;
-    if (!cont.editando) cont.fotos = [];
-    else if (cont.editando.seccion !== seccion) cont.fotos = [];
+    if (!cont.editando || cont.editando.seccion !== seccion) cont.zonas = fotosVacias(seccion);
     renderFotos();
     $('cardDestacadoCampo').hidden = seccion !== 'novedades';
     mostrarMsg($('cardError'), '');
@@ -1193,7 +1233,16 @@
     var permitidas = seccionesPermitidas();
     if (!permitidas.length) return;
     cont.editando = it || null;
-    cont.fotos = it ? it.fotos.map(function (r) { return { ruta: r }; }) : [];
+    cont.zonas = {};
+    if (it) {
+      var d = it.datos || {};
+      var aEntradas = function (lista) { return (lista || []).filter(Boolean).map(function (r) { return { ruta: r }; }); };
+      cont.zonas.fotos = aEntradas(it.fotos);
+      if (it.seccion === 'convenios') {
+        cont.zonas.logo = aEntradas(d.logo ? [d.logo] : []);
+        cont.zonas.firmado = aEntradas(d.firmado);
+      }
+    }
     $('modalCardTitulo').textContent = it ? 'Editar card' : 'Nueva card';
     $('cardSecciones').innerHTML = permitidas.map(function (s) {
       var bloqueado = it && it.seccion !== s;
@@ -1220,52 +1269,68 @@
 
   // ── Fotos ─────────────────────────────────────────────────
   function renderFotos() {
-    var max = SECCIONES[cont.seccion].fotos;
-    $('cardFotos').innerHTML = cont.fotos.map(function (f, i) {
-      var src = f.vista || urlFoto(f.ruta);
-      return '<div class="admin-fotos__item">' +
-        '<img src="' + esc(src) + '" alt="" />' +
-        (i === 0 && max > 1 ? '<span class="admin-fotos__portada">Portada</span>' : '') +
-        '<div class="admin-fotos__acciones">' +
-          (i > 0 ? '<button type="button" data-foto="izq" data-i="' + i + '" title="Mover antes"><i class="ph ph-caret-left"></i></button>' : '') +
-          '<button type="button" data-foto="quitar" data-i="' + i + '" title="Quitar"><i class="ph ph-x"></i></button>' +
+    $('cardFotosZonas').innerHTML = zonasDe(cont.seccion).map(function (z) {
+      var lista = cont.zonas[z.clave] || (cont.zonas[z.clave] = []);
+      return '<div class="admin-field admin-fotos-zona" data-zona="' + z.clave + '">' +
+        '<label>' + esc(z.etiqueta) + '</label>' +
+        '<div class="admin-fotos">' +
+          lista.map(function (f, i) {
+            var src = f.vista || urlFoto(f.ruta);
+            return '<div class="admin-fotos__item">' +
+              '<img src="' + esc(src) + '" alt="" />' +
+              (i === 0 && z.max > 1 && z.clave === 'fotos' ? '<span class="admin-fotos__portada">Portada</span>' : '') +
+              '<div class="admin-fotos__acciones">' +
+                (i > 0 ? '<button type="button" data-foto="izq" data-i="' + i + '" title="Mover antes"><i class="ph ph-caret-left"></i></button>' : '') +
+                '<button type="button" data-foto="quitar" data-i="' + i + '" title="Quitar"><i class="ph ph-x"></i></button>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+          (lista.length < z.max
+            ? '<button type="button" class="admin-fotos__agregar" data-foto="subir"><i class="ph ph-upload-simple"></i><span>Subir desde la compu</span></button>' +
+              '<button type="button" class="admin-fotos__agregar admin-fotos__agregar--galeria" data-foto="galeria"><i class="ph ph-images"></i><span>Elegir de la galería</span></button>'
+            : '') +
         '</div>' +
+        '<p class="admin-field__ayuda">' + esc(z.ayuda) + '</p>' +
       '</div>';
-    }).join('') +
-    (cont.fotos.length < max
-      ? '<button type="button" class="admin-fotos__agregar" id="btnAgregarFoto"><i class="ph ph-upload-simple"></i><span>Subir desde la compu</span></button>' +
-        '<button type="button" class="admin-fotos__agregar admin-fotos__agregar--galeria" id="btnElegirGaleria"><i class="ph ph-images"></i><span>Elegir de la galería</span></button>'
-      : '');
+    }).join('');
   }
 
-  $('cardFotos').addEventListener('click', function (e) {
-    if (e.target.closest('#btnAgregarFoto')) { $('cardFotosInput').click(); return; }
-    if (e.target.closest('#btnElegirGaleria')) { abrirGaleria(); return; }
+  $('cardFotosZonas').addEventListener('click', function (e) {
     var b = e.target.closest('[data-foto]');
-    if (!b) return;
+    var zona = e.target.closest('[data-zona]');
+    if (!b || !zona) return;
+    cont.zonaActiva = zona.dataset.zona;
+    var lista = cont.zonas[cont.zonaActiva];
+    if (b.dataset.foto === 'subir') {
+      $('cardFotosInput').multiple = zonaInfo(cont.zonaActiva).max > 1;
+      $('cardFotosInput').click();
+      return;
+    }
+    if (b.dataset.foto === 'galeria') { abrirGaleria(); return; }
     var i = parseInt(b.dataset.i, 10);
-    if (b.dataset.foto === 'quitar') cont.fotos.splice(i, 1);
-    if (b.dataset.foto === 'izq') cont.fotos.splice(i - 1, 0, cont.fotos.splice(i, 1)[0]);
+    if (b.dataset.foto === 'quitar') lista.splice(i, 1);
+    if (b.dataset.foto === 'izq') lista.splice(i - 1, 0, lista.splice(i, 1)[0]);
     renderFotos();
   });
 
   $('cardFotosInput').addEventListener('change', async function (e) {
-    var max = SECCIONES[cont.seccion].fotos;
+    var z = zonaInfo(cont.zonaActiva);
+    var lista = cont.zonas[cont.zonaActiva];
     var archivos = Array.prototype.slice.call(e.target.files || []);
     e.target.value = '';
     var aceptadas = 0;
-    for (var k = 0; k < archivos.length && cont.fotos.length < max; k++) {
+    for (var k = 0; k < archivos.length && lista.length < z.max; k++) {
       var a = archivos[k];
       if (!/^image\/(jpeg|png|webp)$/.test(a.type)) { toast('"' + a.name + '" no es una foto JPG, PNG o WEBP.', 'error'); continue; }
       try {
         var blob = await achicarFoto(a);
-        cont.fotos.push({ archivo: blob, vista: URL.createObjectURL(blob) });
+        lista.push({ archivo: blob, vista: URL.createObjectURL(blob) });
         aceptadas++;
       } catch (err) {
         toast('No se pudo leer "' + a.name + '".', 'error');
       }
     }
-    if (archivos.length > aceptadas && cont.fotos.length >= max && max > 1) toast('Máximo ' + max + ' fotos por card.', 'error');
+    if (archivos.length > aceptadas && lista.length >= z.max && z.max > 1) toast('Máximo ' + z.max + ' fotos en "' + z.etiqueta + '".', 'error');
     renderFotos();
   });
 
@@ -1289,7 +1354,8 @@
   function esImagen(nombre) { return /\.(jpe?g|png|webp|gif|avif)$/i.test(nombre); }
 
   function lugaresLibres() {
-    return SECCIONES[cont.seccion].fotos - cont.fotos.length;
+    var z = zonaInfo(cont.zonaActiva);
+    return z ? z.max - (cont.zonas[z.clave] || []).length : 0;
   }
 
   async function cargarGaleria() {
@@ -1337,7 +1403,7 @@
         '<i class="ph ' + b[2] + '"></i> ' + b[1] + ' <span>' + n + '</span></button>';
     }).join('');
 
-    var enCard = cont.fotos.map(function (f) { return f.ruta; }).filter(Boolean);
+    var enCard = todasLasFotos().map(function (f) { return f.ruta; }).filter(Boolean);
     var visibles = gal.fotos.filter(function (f) { return gal.carpeta === 'todas' || f.carpeta === gal.carpeta; });
     $('galeriaGrilla').innerHTML = visibles.length ? visibles.map(function (f) {
       var nro = gal.elegidas.indexOf(f.ruta);
@@ -1410,7 +1476,7 @@
 
   $('btnUsarGaleria').addEventListener('click', function () {
     var libres = lugaresLibres();
-    gal.elegidas.slice(0, libres).forEach(function (ruta) { cont.fotos.push({ ruta: ruta }); });
+    gal.elegidas.slice(0, libres).forEach(function (ruta) { cont.zonas[cont.zonaActiva].push({ ruta: ruta }); });
     gal.elegidas = [];
     cerrarModal('modalGaleria');
     renderFotos();
@@ -1478,17 +1544,23 @@
   }
 
   async function subirFotosNuevas(seccion) {
-    var rutas = [], subidas = [];
-    for (var i = 0; i < cont.fotos.length; i++) {
-      var f = cont.fotos[i];
-      if (f.ruta) { rutas.push(f.ruta); continue; }
-      var ruta = seccion + '/' + idUnico() + '.jpg';
-      var res = await sb.storage.from('contenido').upload(ruta, f.archivo, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
-      if (res.error) { borrarArchivos(subidas); throw res.error; }
-      subidas.push(ruta);
-      rutas.push(ruta);
+    var porZona = {}, subidas = [];
+    var zonas = zonasDe(seccion);
+    for (var z = 0; z < zonas.length; z++) {
+      var clave = zonas[z].clave;
+      var lista = cont.zonas[clave] || [];
+      porZona[clave] = [];
+      for (var i = 0; i < lista.length; i++) {
+        var f = lista[i];
+        if (f.ruta) { porZona[clave].push(f.ruta); continue; }
+        var ruta = seccion + '/' + idUnico() + '.jpg';
+        var res = await sb.storage.from('contenido').upload(ruta, f.archivo, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+        if (res.error) { borrarArchivos(subidas); throw res.error; }
+        subidas.push(ruta);
+        porZona[clave].push(ruta);
+      }
     }
-    return { rutas: rutas, subidas: subidas };
+    return { porZona: porZona, subidas: subidas };
   }
 
   $('formCard').addEventListener('submit', async function (e) {
@@ -1513,11 +1585,16 @@
       return;
     }
 
+    if (seccion === 'convenios') {
+      leido.datos.logo = (fotos.porZona.logo || [])[0] || null;
+      leido.datos.firmado = fotos.porZona.firmado || [];
+    }
+
     var fila = {
       seccion: seccion,
       titulo: leido.titulo,
       datos: leido.datos,
-      fotos: fotos.rutas,
+      fotos: fotos.porZona.fotos || [],
       visible: $('cardVisible').checked,
       destacado: seccion === 'novedades' && $('cardDestacado').checked
     };
@@ -1545,7 +1622,7 @@
         .eq('seccion', 'novedades').eq('destacado', true).neq('id', res.data[0].id);
     }
 
-    cont.fotos.forEach(function (f) { if (f.vista) URL.revokeObjectURL(f.vista); });
+    todasLasFotos().forEach(function (f) { if (f.vista) URL.revokeObjectURL(f.vista); });
     cerrarModal('modalCard');
     toast(cont.editando ? 'Card actualizada.' : 'Card publicada' + (fila.visible ? ' en el sitio.' : ' (oculta).'), 'ok');
     cont.editando = null;
