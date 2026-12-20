@@ -8,7 +8,25 @@
   'use strict';
 
   var cfg = window.SEOSEP_SUPABASE;
-  var sb = window.supabase.createClient(cfg.url, cfg.anonKey);
+
+  // La sesión del panel vive solo mientras esta página está abierta:
+  // si salís (atrás, otro link, cerrar la pestaña o recargar), hay que volver a ingresar.
+  var sesionEnMemoria = {};
+  var almacenMemoria = {
+    getItem: function (k) { return Object.prototype.hasOwnProperty.call(sesionEnMemoria, k) ? sesionEnMemoria[k] : null; },
+    setItem: function (k, v) { sesionEnMemoria[k] = v; },
+    removeItem: function (k) { delete sesionEnMemoria[k]; }
+  };
+  // Borra sesiones guardadas por versiones anteriores del panel
+  try {
+    Object.keys(localStorage).forEach(function (k) { if (/^sb-.*-auth-token/.test(k)) localStorage.removeItem(k); });
+  } catch (e) {}
+
+  var sb = window.supabase.createClient(cfg.url, cfg.anonKey, {
+    auth: { storage: almacenMemoria, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+  });
+
+  var MINUTOS_INACTIVIDAD = 30;
 
   var POR_PAGINA = 50;
   var XLSX_URL = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
@@ -85,7 +103,11 @@
 
   // ── Modales ───────────────────────────────────────────────
   function abrirModal(id) { $(id).hidden = false; document.body.style.overflow = 'hidden'; }
-  function cerrarModal(id) { $(id).hidden = true; document.body.style.overflow = ''; }
+  function cerrarModal(id) {
+    $(id).hidden = true;
+    var quedaAbierto = document.querySelector('.admin-modal:not([hidden])');
+    document.body.style.overflow = quedaAbierto ? 'hidden' : '';
+  }
 
   document.querySelectorAll('.admin-modal').forEach(function (modal) {
     modal.addEventListener('click', function (e) {
@@ -93,7 +115,12 @@
     });
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') ['modalAfiliado', 'modalCard', 'modalConfirmar'].forEach(cerrarModal);
+    if (e.key !== 'Escape') return;
+    var abiertos = document.querySelectorAll('.admin-modal:not([hidden])');
+    if (!abiertos.length) return;
+    var arriba = abiertos[abiertos.length - 1];
+    var boton = arriba.querySelector('[data-cerrar]');
+    if (boton) boton.click(); else cerrarModal(arriba.id);
   });
 
   function confirmar(titulo, texto, textoBoton, peligro) {
@@ -148,6 +175,7 @@
 
     aplicarPermisos();
     mostrarVista('vistaPanel');
+    reiniciarInactividad();
     if (puede('estadisticas_ver')) cargarEstadisticas();
     if (puede('padron_ver')) cargarAfiliados();
   }
@@ -190,14 +218,69 @@
       return;
     }
     $('loginPass').value = '';
+    $('loginPass').type = 'password';
+    $('btnVerPass').setAttribute('aria-pressed', 'false');
+    $('btnVerPass').querySelector('i').className = 'ph ph-eye';
     await entrar(res.data.session);
   });
 
-  $('btnSalir').addEventListener('click', async function () {
-    await sb.auth.signOut();
+  function limpiarPanel() {
     estado.rol = null;
+    estado.permisos = new Set();
     estado.afiliados = [];
+    ['tablaAfiliados', 'importTabla', 'listaContenido', 'listaUsuarios', 'listaPermisos', 'galeriaGrilla'].forEach(function (id) {
+      var el = $(id);
+      if (el) el.innerHTML = '';
+    });
+    document.querySelectorAll('.admin-modal').forEach(function (m) { m.hidden = true; });
+    document.body.style.overflow = '';
+  }
+
+  async function cerrarSesion(motivo) {
+    limpiarPanel();
     mostrarVista('vistaLogin');
+    if (motivo) mostrarMsg($('loginError'), motivo, 'error');
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  }
+
+  $('btnSalir').addEventListener('click', function () { cerrarSesion(); });
+
+  // Al salir de la página (atrás, otro link, cerrar pestaña) se cierra la sesión
+  window.addEventListener('pagehide', function () {
+    if (!estado.rol) return;
+    limpiarPanel();
+    mostrarVista('vistaCargando');
+    try { sb.auth.signOut({ scope: 'local' }); } catch (e) {}
+  });
+
+  // Si el navegador muestra la página guardada al volver con "adelante", se recarga de cero
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted) location.reload();
+  });
+
+  // Cierre por inactividad
+  var temporizadorInactividad = null;
+  function reiniciarInactividad() {
+    if (!estado.rol) return;
+    clearTimeout(temporizadorInactividad);
+    temporizadorInactividad = setTimeout(function () {
+      cerrarSesion('Se cerró la sesión por ' + MINUTOS_INACTIVIDAD + ' minutos sin actividad. Volvé a ingresar.');
+    }, MINUTOS_INACTIVIDAD * 60 * 1000);
+  }
+  ['click', 'keydown', 'mousemove', 'touchstart', 'scroll'].forEach(function (ev) {
+    document.addEventListener(ev, reiniciarInactividad, { passive: true });
+  });
+
+  // Ver / ocultar la contraseña
+  $('btnVerPass').addEventListener('click', function () {
+    var campo = $('loginPass');
+    var mostrar = campo.type === 'password';
+    campo.type = mostrar ? 'text' : 'password';
+    this.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+    this.setAttribute('aria-label', mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña');
+    this.title = mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña';
+    this.querySelector('i').className = 'ph ' + (mostrar ? 'ph-eye-slash' : 'ph-eye');
+    campo.focus();
   });
 
   // ── Pestañas ──────────────────────────────────────────────
@@ -767,7 +850,7 @@
   var SECCIONES = {
     loteos:    { nombre: 'Loteos',    icono: 'ph-map-trifold', permiso: 'contenido_inmuebles', fotos: 1, pagina: 'pages/tu-casa-propia.html', param: 'lote' },
     casas:     { nombre: 'Casas',     icono: 'ph-house-line',  permiso: 'contenido_inmuebles', fotos: 8, pagina: 'pages/tu-casa-propia.html', param: 'casa' },
-    convenios: { nombre: 'Convenios', icono: 'ph-tag',         permiso: 'contenido_convenios', fotos: 0, pagina: 'pages/convenios.html', param: null },
+    convenios: { nombre: 'Convenios', icono: 'ph-tag',         permiso: 'contenido_convenios', fotos: 1, pagina: 'pages/convenios.html', param: null },
     novedades: { nombre: 'Novedades', icono: 'ph-newspaper',   permiso: 'contenido_novedades', fotos: 1, pagina: 'pages/noticias.html', param: 'n' }
   };
 
@@ -923,7 +1006,7 @@
           ' <span>' + lista.length + '</span>' +
           (s === 'novedades' ? '<small>Se ordenan por fecha</small>' : '') + '</h3>' +
         (lista.length ? '<ul class="admin-items">' + lista.map(function (it, i) {
-          var miniatura = it.seccion === 'convenios'
+          var miniatura = it.seccion === 'convenios' && !it.fotos[0]
             ? '<span class="admin-item__icono"><i class="ph ' + esc((it.datos && it.datos.icono) || 'ph-tag') + '"></i></span>'
             : (it.fotos[0] ? '<img class="admin-item__foto" src="' + esc(urlFoto(it.fotos[0])) + '" alt="" loading="lazy" />'
                            : '<span class="admin-item__icono"><i class="ph ph-image"></i></span>');
@@ -1017,11 +1100,10 @@
     }
 
     if (accion === 'borrar') {
-      var ok = await confirmar('¿Borrar esta card?', '"' + it.titulo + '" se borra del sitio y del panel. Si solo querés sacarla un tiempo, usá el ojito para ocultarla.', 'Borrar', true);
+      var ok = await confirmar('¿Borrar esta card?', '"' + it.titulo + '" se borra del sitio y del panel (sus fotos quedan en la galería). Si solo querés sacarla un tiempo, usá el ojito para ocultarla.', 'Borrar', true);
       if (!ok) return;
       var r = await sb.from('contenido_items').delete().eq('id', it.id).select();
       if (r.error || !r.data.length) { toast(errorContenido(r.error), 'error'); return; }
-      borrarArchivos(it.fotos);
       cont.items = cont.items.filter(function (x) { return x.id !== it.id; });
       toast('Card borrada.', 'ok');
       renderFiltroSecciones();
@@ -1093,10 +1175,12 @@
 
     var max = SECCIONES[seccion].fotos;
     $('cardFotosCampo').hidden = max === 0;
-    $('cardFotosLabel').textContent = max === 1 ? 'Foto' : 'Fotos (hasta ' + max + ')';
+    $('cardFotosLabel').textContent = seccion === 'convenios' ? 'Logo (opcional)' : max === 1 ? 'Foto' : 'Fotos (hasta ' + max + ')';
     $('cardFotosAyuda').textContent = max > 1
-      ? 'La primera es la portada. Se achican solas antes de subir (JPG, PNG o WEBP).'
-      : 'Se achica sola antes de subir (JPG, PNG o WEBP).';
+      ? 'La primera es la portada. Podés subirlas desde la compu o elegirlas de la galería (las que ya están en el Storage).'
+      : seccion === 'convenios'
+        ? 'Si no cargás logo, se muestra el ícono. Podés subirlo o elegirlo de la galería.'
+        : 'Podés subirla desde la compu o elegirla de la galería (las que ya están en el Storage).';
     $('cardFotosInput').multiple = max > 1;
     if (!cont.editando) cont.fotos = [];
     else if (cont.editando.seccion !== seccion) cont.fotos = [];
@@ -1149,13 +1233,14 @@
       '</div>';
     }).join('') +
     (cont.fotos.length < max
-      ? '<button type="button" class="admin-fotos__agregar" id="btnAgregarFoto"><i class="ph ph-image-square"></i><span>' +
-        (max === 1 ? 'Elegir foto' : 'Agregar fotos') + '</span></button>'
+      ? '<button type="button" class="admin-fotos__agregar" id="btnAgregarFoto"><i class="ph ph-upload-simple"></i><span>Subir desde la compu</span></button>' +
+        '<button type="button" class="admin-fotos__agregar admin-fotos__agregar--galeria" id="btnElegirGaleria"><i class="ph ph-images"></i><span>Elegir de la galería</span></button>'
       : '');
   }
 
   $('cardFotos').addEventListener('click', function (e) {
     if (e.target.closest('#btnAgregarFoto')) { $('cardFotosInput').click(); return; }
+    if (e.target.closest('#btnElegirGaleria')) { abrirGaleria(); return; }
     var b = e.target.closest('[data-foto]');
     if (!b) return;
     var i = parseInt(b.dataset.i, 10);
@@ -1182,6 +1267,186 @@
     }
     if (archivos.length > aceptadas && cont.fotos.length >= max && max > 1) toast('Máximo ' + max + ' fotos por card.', 'error');
     renderFotos();
+  });
+
+  // ── Galería: fotos que ya están en el Storage ─────────────
+  var CARPETAS = {
+    galeria:   { nombre: 'Galería',   icono: 'ph-images' },
+    loteos:    { nombre: 'Loteos',    icono: 'ph-map-trifold' },
+    casas:     { nombre: 'Casas',     icono: 'ph-house-line' },
+    convenios: { nombre: 'Convenios', icono: 'ph-tag' },
+    novedades: { nombre: 'Novedades', icono: 'ph-newspaper' },
+    '':        { nombre: 'Sin carpeta', icono: 'ph-folder-simple' }
+  };
+  var gal = { fotos: [], enUso: [], carpeta: 'todas', elegidas: [] };
+
+  function carpetasPermitidas() {
+    var lista = ['galeria'].concat(seccionesPermitidas());
+    lista.push('');
+    return lista;
+  }
+
+  function esImagen(nombre) { return /\.(jpe?g|png|webp|gif|avif)$/i.test(nombre); }
+
+  function lugaresLibres() {
+    return SECCIONES[cont.seccion].fotos - cont.fotos.length;
+  }
+
+  async function cargarGaleria() {
+    $('galeriaGrilla').innerHTML = '<div class="admin-empty"><i class="ph ph-circle-notch admin-spin"></i><p>Cargando fotos...</p></div>';
+    var carpetas = carpetasPermitidas();
+    var respuestas = await Promise.all(carpetas.map(function (c) {
+      return sb.storage.from('contenido').list(c, { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } });
+    }));
+    var fotos = [];
+    var fallo = false;
+    respuestas.forEach(function (r, i) {
+      if (r.error) { fallo = true; return; }
+      (r.data || []).forEach(function (o) {
+        if (!o.id || !esImagen(o.name)) return;            // carpetas y archivos que no son fotos
+        var c = carpetas[i];
+        fotos.push({ ruta: c ? c + '/' + o.name : o.name, carpeta: c, fecha: o.created_at || '' });
+      });
+    });
+    fotos.sort(function (a, b) { return a.fecha < b.fecha ? 1 : a.fecha > b.fecha ? -1 : 0; });
+    gal.fotos = fotos;
+    gal.enUso = [];
+    if (fotos.length) {
+      var uso = await sb.rpc('fotos_en_uso', { p_rutas: fotos.map(function (f) { return f.ruta; }) });
+      if (!uso.error && Array.isArray(uso.data)) gal.enUso = uso.data;
+    }
+    if (fallo && !fotos.length) {
+      $('galeriaGrilla').innerHTML = '<div class="admin-empty"><i class="ph ph-warning"></i><p>No se pudo abrir la galería. ' +
+        'Si es la primera vez, falta correr <strong>06_galeria.sql</strong> en Supabase.</p></div>';
+      $('galeriaCarpetas').innerHTML = '';
+      return;
+    }
+    renderGaleria();
+  }
+
+  function renderGaleria() {
+    var carpetas = carpetasPermitidas().filter(function (c) {
+      return c !== '' || gal.fotos.some(function (f) { return f.carpeta === ''; });
+    });
+    if (gal.carpeta !== 'todas' && carpetas.indexOf(gal.carpeta) === -1) gal.carpeta = 'todas';
+    $('galeriaCarpetas').innerHTML = [['todas', 'Todas', 'ph-squares-four']].concat(carpetas.map(function (c) {
+      return [c, CARPETAS[c].nombre, CARPETAS[c].icono];
+    })).map(function (b) {
+      var n = b[0] === 'todas' ? gal.fotos.length : gal.fotos.filter(function (f) { return f.carpeta === b[0]; }).length;
+      return '<button type="button" class="admin-segmento__btn' + (gal.carpeta === b[0] ? ' active' : '') + '" data-carpeta="' + esc(b[0]) + '">' +
+        '<i class="ph ' + b[2] + '"></i> ' + b[1] + ' <span>' + n + '</span></button>';
+    }).join('');
+
+    var enCard = cont.fotos.map(function (f) { return f.ruta; }).filter(Boolean);
+    var visibles = gal.fotos.filter(function (f) { return gal.carpeta === 'todas' || f.carpeta === gal.carpeta; });
+    $('galeriaGrilla').innerHTML = visibles.length ? visibles.map(function (f) {
+      var nro = gal.elegidas.indexOf(f.ruta);
+      var yaEsta = enCard.indexOf(f.ruta) !== -1;
+      var usada = gal.enUso.indexOf(f.ruta) !== -1;
+      return '<div class="admin-galeria__item' + (nro !== -1 ? ' elegida' : '') + (yaEsta ? ' ya-esta' : '') + '">' +
+        '<button type="button" class="admin-galeria__foto" data-galeria="elegir" data-ruta="' + esc(f.ruta) + '"' + (yaEsta ? ' disabled' : '') +
+          ' title="' + esc(f.ruta) + '">' +
+          '<img src="' + esc(urlFoto(f.ruta)) + '" alt="" loading="lazy" />' +
+          (nro !== -1 ? '<span class="admin-galeria__nro">' + (nro + 1) + '</span>' : '') +
+          (yaEsta ? '<span class="admin-galeria__etiqueta">Ya está en la card</span>'
+                  : usada ? '<span class="admin-galeria__etiqueta admin-galeria__etiqueta--uso">En uso</span>' : '') +
+        '</button>' +
+        (!usada && !yaEsta ? '<button type="button" class="admin-galeria__borrar" data-galeria="borrar" data-ruta="' + esc(f.ruta) + '" title="Borrar del Storage"><i class="ph ph-trash"></i></button>' : '') +
+      '</div>';
+    }).join('') : '<div class="admin-empty"><i class="ph ph-images"></i><p>No hay fotos en esta carpeta. Subí una con "Subir a la galería".</p></div>';
+
+    var libres = lugaresLibres();
+    $('galeriaInfo').textContent = gal.elegidas.length
+      ? gal.elegidas.length + ' elegida' + (gal.elegidas.length === 1 ? '' : 's') + ' de ' + libres + ' posible' + (libres === 1 ? '' : 's')
+      : 'Tocá las fotos para elegirlas' + (libres > 1 ? ' (hasta ' + libres + ')' : '');
+    $('btnUsarGaleria').disabled = !gal.elegidas.length;
+  }
+
+  function abrirGaleria() {
+    if (lugaresLibres() <= 0) return;
+    gal.elegidas = [];
+    gal.carpeta = cont.seccion && carpetasPermitidas().indexOf(cont.seccion) !== -1 ? 'todas' : 'galeria';
+    abrirModal('modalGaleria');
+    cargarGaleria();
+  }
+
+  $('galeriaCarpetas').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-carpeta]');
+    if (!b) return;
+    gal.carpeta = b.dataset.carpeta;
+    renderGaleria();
+  });
+
+  $('galeriaGrilla').addEventListener('click', async function (e) {
+    var b = e.target.closest('[data-galeria]');
+    if (!b || b.disabled) return;
+    var ruta = b.dataset.ruta;
+
+    if (b.dataset.galeria === 'elegir') {
+      var i = gal.elegidas.indexOf(ruta);
+      var libres = lugaresLibres();
+      if (i !== -1) gal.elegidas.splice(i, 1);
+      else if (libres === 1) gal.elegidas = [ruta];        // una sola foto: reemplaza la elección
+      else if (gal.elegidas.length < libres) gal.elegidas.push(ruta);
+      else toast('Ya elegiste el máximo de fotos para esta card.', 'error');
+      renderGaleria();
+      return;
+    }
+
+    if (b.dataset.galeria === 'borrar') {
+      var ok = await confirmar('¿Borrar esta foto del Storage?', 'Se borra para siempre. No la usa ninguna card, así que el sitio no cambia.', 'Borrar foto', true);
+      if (!ok) return;
+      var r = await sb.storage.from('contenido').remove([ruta]);
+      if (r.error || !r.data || !r.data.length) {
+        toast('No se pudo borrar. Puede que la esté usando una card o que no tengas permiso en esa carpeta.', 'error');
+        return;
+      }
+      gal.fotos = gal.fotos.filter(function (f) { return f.ruta !== ruta; });
+      gal.elegidas = gal.elegidas.filter(function (x) { return x !== ruta; });
+      toast('Foto borrada.', 'ok');
+      renderGaleria();
+    }
+  });
+
+  $('btnUsarGaleria').addEventListener('click', function () {
+    var libres = lugaresLibres();
+    gal.elegidas.slice(0, libres).forEach(function (ruta) { cont.fotos.push({ ruta: ruta }); });
+    gal.elegidas = [];
+    cerrarModal('modalGaleria');
+    renderFotos();
+  });
+
+  $('btnSubirGaleria').addEventListener('click', function () { $('galeriaInput').click(); });
+
+  $('galeriaInput').addEventListener('change', async function (e) {
+    var archivos = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!archivos.length) return;
+    var boton = $('btnSubirGaleria');
+    cargando(boton, true, 'Subiendo...');
+    var nuevas = [];
+    for (var k = 0; k < archivos.length; k++) {
+      var a = archivos[k];
+      if (!/^image\/(jpeg|png|webp)$/.test(a.type)) { toast('"' + a.name + '" no es una foto JPG, PNG o WEBP.', 'error'); continue; }
+      try {
+        var blob = await achicarFoto(a);
+        var ruta = 'galeria/' + idUnico() + '.jpg';
+        var res = await sb.storage.from('contenido').upload(ruta, blob, { contentType: 'image/jpeg', cacheControl: '31536000', upsert: false });
+        if (res.error) throw res.error;
+        nuevas.push(ruta);
+      } catch (err) {
+        toast(/security|permission|Unauthorized/i.test((err && err.message) || '')
+          ? 'No tenés permiso para subir fotos a la galería.'
+          : 'No se pudo subir "' + a.name + '".', 'error');
+      }
+    }
+    cargando(boton, false);
+    if (!nuevas.length) return;
+    toast(nuevas.length === 1 ? 'Foto subida a la galería.' : nuevas.length + ' fotos subidas a la galería.', 'ok');
+    await cargarGaleria();
+    var libres = lugaresLibres();
+    nuevas.forEach(function (r) { if (gal.elegidas.length < libres && gal.elegidas.indexOf(r) === -1) gal.elegidas.push(r); });
+    renderGaleria();
   });
 
   // Achica la foto a 1600 px como máximo y la pasa a JPG
@@ -1273,10 +1538,6 @@
       return;
     }
 
-    if (cont.editando) {
-      var quitadas = cont.editando.fotos.filter(function (r) { return fotos.rutas.indexOf(r) === -1; });
-      borrarArchivos(quitadas);
-    }
 
     // Una sola novedad destacada a la vez
     if (fila.destacado) {
@@ -1293,7 +1554,7 @@
 
   // ── Arranque ──────────────────────────────────────────────
   sb.auth.onAuthStateChange(function (evento) {
-    if (evento === 'SIGNED_OUT') mostrarVista('vistaLogin');
+    if (evento === 'SIGNED_OUT') { clearTimeout(temporizadorInactividad); mostrarVista('vistaLogin'); }
   });
 
   iniciar();

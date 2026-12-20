@@ -254,7 +254,9 @@
       var icono = /^ph-[a-z-]+$/.test(d.icono || '') ? d.icono : 'ph-tag';
       var comercios = (d.comercios || []).filter(Boolean);
       return '<div class="conv-card">' +
-        '<div class="conv-card__icon"><i class="ph ' + icono + '"></i></div>' +
+        (it.fotos && it.fotos[0]
+          ? '<div class="conv-card__icon conv-card__icon--logo"><img src="' + esc(foto(it.fotos[0])) + '" alt="' + esc(it.titulo) + '" loading="lazy" /></div>'
+          : '<div class="conv-card__icon"><i class="ph ' + icono + '"></i></div>') +
         '<h3 class="conv-card__title">' + esc(it.titulo) + '</h3>' +
         (d.descuento ? '<p class="conv-card__descuento">' + esc(d.descuento) + '</p>' : '') +
         (d.texto ? '<p class="conv-card__text">' + esc(d.texto) + '</p>' : '') +

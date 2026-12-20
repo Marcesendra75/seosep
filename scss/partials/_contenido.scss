@@ -117,3 +117,20 @@
   color: $primary;
   font-weight: $font-weight-semibold;
 }
+
+// Logo del comercio en la card de convenio (si se cargó desde el panel)
+.conv-card__icon--logo {
+  background: $color-white;
+  border: 1px solid $border-color;
+  overflow: hidden;
+  padding: 4px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+}
+
+.conv-card:hover .conv-card__icon--logo { background: $color-white; }

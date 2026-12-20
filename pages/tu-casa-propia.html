@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
 
   <!-- CSS compilado -->
   <link rel="stylesheet" href="../css/main.css" />
@@ -34,6 +34,7 @@
         <a href="../index.html#servicios" class="navbar__link">Servicios</a>
         <a href="../index.html#nosotros" class="navbar__link">Nosotros</a>
         <a href="../index.html#noticias" class="navbar__link">Noticias</a>
+        <a href="../index.html#afiliate" class="navbar__link">Afiliarte</a>
         <a href="../index.html#contacto" class="navbar__link">Contacto</a>
       </nav>
       <a href="#" onclick="abrirModalContacto('Consulta', 'ph-chat-circle-text'); return false;" class="navbar__cta">
@@ -55,6 +56,7 @@
       <a href="../index.html#servicios">Servicios</a>
       <a href="../index.html#nosotros">Nosotros</a>
       <a href="../index.html#noticias">Noticias</a>
+      <a href="../index.html#afiliate">Afiliarte</a>
       <a href="../index.html#contacto">Contacto</a>
     </nav>
   </header>
@@ -592,8 +594,8 @@
         </p>
         <div class="footer__social">
           <a href="#" class="footer__social-link" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
-          <a href="#" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
-          <a href="#" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+          <a href="https://www.instagram.com/seosep.mza/" target="_blank" rel="noopener" class="footer__social-link" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="https://wa.me/542615981528" target="_blank" rel="noopener" class="footer__social-link" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
         </div>
       </div>
       <div class="footer__col">
@@ -822,6 +824,12 @@
     // -------------------------------------------------------
     // MODAL LOTES
     // -------------------------------------------------------
+    // Escapa texto antes de insertarlo como HTML (los datos vienen del panel)
+    function escHTML(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, c =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    }
+
     function abrirModalLote(id) {
       const d = lotesData[id];
       if (!d) return;
@@ -838,8 +846,8 @@
       const specsEl = document.getElementById('modalLoteSpecs');
       specsEl.innerHTML = d.specs.map(s =>
         `<div class="modal-lote__spec">
-          <div class="modal-lote__spec-label">${s.label.split(' ')[0] === 'Red' ? s.label : ''}</div>
-          <div class="modal-lote__spec-value"><i class="ph ${s.icon}"></i>${s.label}</div>
+          <div class="modal-lote__spec-label">${s.label.split(' ')[0] === 'Red' ? escHTML(s.label) : ''}</div>
+          <div class="modal-lote__spec-value"><i class="ph ${escHTML(s.icon)}"></i>${escHTML(s.label)}</div>
         </div>`
       ).join('');
 
@@ -873,26 +881,26 @@
       // Slides
       const slidesEl = document.getElementById('modalCasaSlides');
       slidesEl.innerHTML = d.fotos.map(f =>
-        `<div class="modal-casa__gallery-slide"><img src="${f}" alt="${d.titulo}" loading="lazy" /></div>`
+        `<div class="modal-casa__gallery-slide"><img src="${escHTML(f)}" alt="${escHTML(d.titulo)}" loading="lazy" /></div>`
       ).join('');
       actualizarGaleriaModal();
 
       document.getElementById('modalCasaTag').textContent = d.tag;
       document.getElementById('modalCasaTitulo').textContent = d.titulo;
-      document.getElementById('modalCasaPrecio').innerHTML = `${d.precio} <span>/ precio orientativo</span>`;
+      document.getElementById('modalCasaPrecio').innerHTML = `${escHTML(d.precio)} <span>/ precio orientativo</span>`;
       document.getElementById('modalCasaFinanciacion').textContent = d.financiacion;
 
       const fichaEl = document.getElementById('modalCasaFicha');
       fichaEl.innerHTML = d.ficha.map(f =>
         `<div class="modal-casa__ficha-item">
-          <div class="modal-casa__ficha-item-label">${f.label}</div>
-          <div class="modal-casa__ficha-item-value"><i class="ph ${f.icon}"></i>${f.value}</div>
+          <div class="modal-casa__ficha-item-label">${escHTML(f.label)}</div>
+          <div class="modal-casa__ficha-item-value"><i class="ph ${escHTML(f.icon)}"></i>${escHTML(f.value)}</div>
         </div>`
       ).join('');
 
       const incluyeEl = document.getElementById('modalCasaIncluye');
       incluyeEl.innerHTML = d.incluye.map(i =>
-        `<div class="modal-casa__includes-item"><i class="ph ph-check-circle"></i>${i}</div>`
+        `<div class="modal-casa__includes-item"><i class="ph ph-check-circle"></i>${escHTML(i)}</div>`
       ).join('');
 
       document.getElementById('modalCasa').classList.add('open');

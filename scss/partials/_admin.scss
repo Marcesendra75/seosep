@@ -1064,3 +1064,172 @@
 
   #btnNuevaCard { justify-content: center; }
 }
+
+// --- Galería de fotos del Storage ---
+.admin-modal__box--xl {
+  max-width: 980px;
+  height: min(820px, calc(100vh - 2rem));
+}
+
+.admin-modal__title i { color: $primary; vertical-align: -2px; }
+
+.admin-galeria {
+  @include flex-column;
+  gap: $spacing-md;
+  flex: 1;
+  min-height: 0;
+
+  &__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  &__grilla {
+    flex: 1;
+    min-height: 220px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    align-content: start;
+    gap: $spacing-sm;
+    padding: 2px;
+
+    .admin-empty { grid-column: 1 / -1; }
+  }
+
+  &__item {
+    position: relative;
+    aspect-ratio: 4 / 3;
+  }
+
+  &__foto {
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 3px solid transparent;
+    border-radius: $border-radius-sm;
+    overflow: hidden;
+    background: $bg-light;
+    cursor: pointer;
+    position: relative;
+    display: block;
+    transition: $transition-fast;
+
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    &:hover { border-color: $primary-light; }
+    &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba($primary, 0.35); }
+    &:disabled { cursor: default; opacity: 0.5; }
+  }
+
+  &__item.elegida &__foto { border-color: $primary; }
+
+  &__nro {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: $primary;
+    color: $color-white;
+    font-size: 0.75rem;
+    font-weight: $font-weight-bold;
+    @include flex-center;
+  }
+
+  &__etiqueta {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    font-size: 0.68rem;
+    font-weight: $font-weight-semibold;
+    padding: 1px 7px;
+    border-radius: 100px;
+    background: rgba($color-black, 0.65);
+    color: $color-white;
+
+    &--uso { background: rgba(#1e8449, 0.9); }
+  }
+
+  &__borrar {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: rgba($color-black, 0.6);
+    color: $color-white;
+    @include flex-center;
+    cursor: pointer;
+    opacity: 0;
+    transition: $transition-fast;
+
+    &:hover { background: #a93226; }
+    &:focus-visible { opacity: 1; }
+  }
+
+  &__item:hover &__borrar { opacity: 1; }
+
+  @media (hover: none) {
+    &__borrar { opacity: 1; }
+  }
+
+  &__pie { align-items: center; }
+
+  &__info {
+    margin-right: auto;
+    font-size: $font-size-sm;
+    color: $text-muted;
+  }
+}
+
+.admin-fotos__agregar--galeria {
+  border-style: solid;
+  border-color: $primary-pale;
+  background: $color-white;
+}
+
+@media (max-width: 599px) {
+  .admin-galeria__grilla { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+  .admin-galeria__barra { flex-direction: column; align-items: stretch; }
+  .admin-galeria__barra .admin-segmento { flex: none; }
+  #btnSubirGaleria { justify-content: center; }
+  .admin-galeria__info { width: 100%; }
+}
+
+
+// --- Contraseña con botón para ver lo que se escribe ---
+.admin-pass {
+  position: relative;
+
+  input {
+    width: 100%;
+    padding-right: 3rem;
+  }
+
+  &__ver {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: $border-radius-sm;
+    background: transparent;
+    color: $text-muted;
+    @include flex-center;
+    cursor: pointer;
+
+    i { font-size: 20px; }
+
+    &:hover { color: $primary; background: $primary-pale; }
+    &:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba($primary, 0.25); }
+    &[aria-pressed="true"] { color: $primary; }
+  }
+}

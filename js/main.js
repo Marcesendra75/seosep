@@ -141,7 +141,7 @@ function mostrarArchivos(input) {
   var lista = document.getElementById('listaArchivos');
   lista.innerHTML = archivosAdjuntos.map(function (f, i) {
     return '<div class="afil-form__upload-file">' +
-      '<i class="ph ph-file"></i>' + f.name +
+      '<i class="ph ph-file"></i>' + f.name.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }) +
       '<button type="button" onclick="quitarArchivo(' + i + ')"><i class="ph ph-x"></i></button>' +
       '</div>';
   }).join('');
